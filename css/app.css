@@ -474,3 +474,4 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
 .simrh{margin-top:18px}.simchk{list-style:none;padding:0;margin:8px 0;font-size:13px}.simchk li{padding:3px 0}.simchk li.bad{color:var(--redink)}
 .simpre{display:flex;flex-wrap:wrap;gap:6px}.simpre .chip{text-decoration:none;color:inherit;cursor:pointer}
 .simmode #check .qq{background:var(--paper2)}
+.simf2 textarea{font:12px/1.45 "JetBrains Mono",monospace;border:1.5px solid var(--line2);border-radius:9px;background:var(--card);color:inherit;padding:8px;resize:vertical;tab-size:2}.simf2 textarea.bad{border-color:var(--redink)}

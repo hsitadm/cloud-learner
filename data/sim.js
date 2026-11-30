@@ -75,6 +75,20 @@ window.CLSIM_DATA = {
     bedrock: { add: { workloads: ['DenyUnapprovedModels'] }, req: { principal: 'admin', action: 'bedrock:InvokeModel', region: 'us-east-1', model: 'meta.llama3-70b-instruct-v1:0' } },
     keys: { add: { root: ['DenyIAMUserActions'] }, req: { principal: 'admin', action: 'iam:CreateAccessKey', region: 'us-east-1' } }
   },
+  // Herencia declarativa (#sim/merge): Root, OU y cuenta. m1 y m2 son los ejemplos 1 y 2 de la guía de AWS Organizations.
+  merge: {
+    m1: [{ tags: { costcenter: { tag_key: { '@@assign': 'CostCenter' }, tag_value: { '@@assign': ['Development', 'Support'] } } } },
+      { tags: { costcenter: { tag_key: { '@@assign': 'CostCenter' }, tag_value: { '@@assign': ['Sandbox'] }, enforced_for: { '@@assign': ['redshift:*', 'dynamodb:table'] } } } }, {}],
+    m2: [{ tags: { costcenter: { tag_key: { '@@assign': 'CostCenter' }, tag_value: { '@@assign': ['Development', 'Support'] } } } },
+      { tags: { costcenter: { tag_key: { '@@assign': 'CostCenter' }, tag_value: { '@@append': ['Marketing'] }, enforced_for: { '@@append': ['redshift:*', 'dynamodb:table'] } } } }, {}],
+    m3: [{ tags: { costcenter: { tag_key: { '@@assign': 'CostCenter' }, tag_value: { '@@assign': ['Development', 'Support'] } } } },
+      { tags: { costcenter: { tag_value: { '@@append': ['Marketing'] } } } },
+      { tags: { costcenter: { tag_value: { '@@remove': ['Development', 'Marketing'] } } } }],
+    m4: [{ tags: { costcenter: { tag_key: { '@@operators_allowed_for_child_policies': ['@@none'], '@@assign': 'CostCenter' }, tag_value: { '@@operators_allowed_for_child_policies': ['@@append'], '@@assign': ['Development', 'Support'] } } } },
+      { tags: { costcenter: { tag_key: { '@@assign': 'COSTCENTER' }, tag_value: { '@@append': ['Marketing'], '@@remove': ['Support'] } } } }, {}],
+    m5: [{ ec2_attributes: { instance_metadata_defaults: { http_tokens: { '@@operators_allowed_for_child_policies': ['@@none'], '@@assign': 'required' } }, image_block_public_access: { state: { '@@assign': 'block_new_sharing' } } } },
+      {}, { ec2_attributes: { instance_metadata_defaults: { http_tokens: { '@@assign': 'optional' } } } }]
+  },
   // Retos: el estudiante arma las políticas; cada chequeo es una solicitud con el resultado esperado.
   challenges: {
     r1: { checks: [

@@ -37,3 +37,17 @@ test('escenarios en inglés', async ({ page }) => {
   await expect(page.locator('#title')).toHaveText('Policy simulator');
   await expect(page.locator('#mets')).toContainText('DenyIAMUserActions');
 });
+
+test('herencia declarativa: el Root bloquea a los hijos y editar el JSON recalcula la efectiva', async ({ page }) => {
+  const errors = await open(page, 'sim/merge-m4');
+  await expect(page.locator('#title')).toHaveText('Simulador de herencia declarativa');
+  await expect(page.locator('#check pre')).toContainText('"CostCenter"');
+  await expect(page.locator('#check pre')).toContainText('"Marketing"');
+  await expect(page.locator('#check table')).toContainText('Ignorado');
+  await page.locator('textarea[data-m="ou"]').fill('{"tags":{"costcenter":{"tag_value":{"@@append":["Finanzas"]}}}}');
+  await expect(page.locator('#check pre')).toContainText('"Finanzas"');
+  await page.locator('textarea[data-m="ou"]').fill('{ roto');
+  await expect(page.locator('#mets')).toContainText('con errores');
+  expect(await page.evaluate(() => window.__audit())).toEqual([]);
+  expect(errors).toEqual([]);
+});

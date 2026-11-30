@@ -85,17 +85,58 @@ ${lib.map(n => { const p = D.policies[n]; return `<label class="simpol"><input t
 <div class="simbtn"><button type="button" class="pop" data-a="reset">${esc(u('simReset'))}</button></div>`;
   }
 
+
+  /* ---------- Modo herencia declarativa (#sim/merge) ---------- */
+  const MG = window.CLMERGE, LV = () => [['root', 'Root'], ['ou', 'OU Workloads'], ['acct', u('simAccountWord') + ' dev']];
+  let mdocs = null;
+  function mergeScene(r) {
+    const by = name => r.notes.filter(n => n.level === name), names = LV().map(l => l[1]);
+    const badge = name => { const ns = by(name), ig = ns.filter(n => n.result !== 'applied').length, ap = ns.filter(n => n.result === 'applied').length;
+      return ns.length ? [`${ap} ✓${ig ? ' · ' + ig + ' ✗' : ''}`, ig ? 'bad' : 'ok'] : ['—']; };
+    return { e: [blk('gr', ...at(-1, -14), 'violet', 'Root', { ic: 'org', s: 2, h: 32, b: badge(names[0]) }), blk('go', ...at(9, -14), 'violet', 'OU Workloads', { ic: 'ou', s: 2, h: 32, b: badge(names[1]) }),
+      blk('ga', ...at(19, -14), 'blue', 'dev', { ic: 'acct', s: 2, h: 32, b: badge(names[2]) }), blk('eff', ...at(31, -14), 'green', u('simEffective'), { ic: 'pol', s: 2, h: 32, b: [Object.keys(r.eff).join(', ') || '{}', 'ok'] })],
+      f: [['gr', 'go', 1], ['go', 'ga', 1], ['ga', 'eff', 1]] };
+  }
+  function mergeRender() {
+    const parsed = [...document.querySelectorAll('#step textarea[data-m]')].map((t, i) => { try { const d = t.value.trim() ? JSON.parse(t.value) : {}; t.classList.remove('bad'); return { name: LV()[i][1], doc: d }; } catch (e) { t.classList.add('bad'); return { name: LV()[i][1], doc: {}, err: e.message }; } });
+    const r = MG.effective(parsed), cnt = k => r.notes.filter(n => n.result === k).length;
+    $('#mets').innerHTML = [[u('simMg_applied'), cnt('applied'), 'ok'], [u('simMg_ignored'), cnt('ignored'), cnt('ignored') ? 'bad' : ''], [u('simMg_invalid'), cnt('invalid'), cnt('invalid') ? 'bad' : ''], [u('simMg_json'), parsed.filter(p => p.err).length ? u('simMg_jsonBad') : 'OK', parsed.some(p => p.err) ? 'bad' : 'ok']]
+      .map(([lb, v, c]) => `<div class="met ${c || ''}"><small>${esc(lb)}</small><b>${esc(String(v))}</b></div>`).join('');
+    $('#cap').innerHTML = `<small>${esc(u('simCapT'))}</small>${esc(u(cnt('ignored') ? 'simMg_capIgn' : 'simMg_capOk'))}`;
+    const C = $('#check'); C.hidden = false;
+    C.innerHTML = `<h3>${esc(u('simEffective'))}</h3><p class="qlede">${esc(u('simMg_effNote'))}</p><div class="simjson"><pre><code>${esc(JSON.stringify(r.eff, null, 2))}</code></pre></div>
+<h3 class="simrh">${esc(u('simMg_steps'))}</h3><div class="tbl"><table class="simt"><thead><tr><th>${esc(u('simCol_level'))}</th><th>${esc(u('simMg_path'))}</th><th>${esc(u('simMg_op'))}</th><th>${esc(u('simCol_res'))}</th></tr></thead><tbody>${r.notes.map(n => `<tr class="${n.result === 'applied' ? 'allow' : 'deny'}"><td>${esc(n.level)}</td><td><code>${esc(n.path || '/')}</code></td><td><code>${esc((n.op || '') + (n.value !== undefined ? ' ' + JSON.stringify(n.value) : ''))}</code></td><td>${esc(u('simMg_' + n.result + '_' + n.why))}</td></tr>`).join('')}</tbody></table></div>
+${parsed.filter(p => p.err).map(p => `<p class="note" style="color:var(--redink)">${esc(p.name)}: ${esc(p.err)}</p>`).join('')}`;
+    paint(mergeScene(r), first); first = false;
+  }
+  function mergeForm() {
+    $('#step').innerHTML = `<div class="sh"><span>${esc(u('simTag'))}</span><span class="kind conceito">${esc(u('simKind'))}</span></div>
+<h2>${esc(u('simMg_h'))}</h2><p>${esc(u('simMg_intro'))}</p>
+${sel('mpreset', [['', u('simPresetPick')], ...Object.keys(D.merge).map(id => [id, u('simMg_pre_' + id)])], '', u('simPresets'))}
+${LV().map(([id, name], i) => `<label class="simf2"><span>${esc(name)}</span><textarea data-m="${id}" rows="9" spellcheck="false">${esc(Object.keys(mdocs[i]).length ? JSON.stringify(mdocs[i], null, 2) : '')}</textarea></label>`).join('')}`;
+  }
+  function openMerge(id) {
+    mdocs = JSON.parse(JSON.stringify(D.merge[id] || D.merge.m2));
+    $('#title').textContent = u('simMg_t'); $('#lede').textContent = u('simMg_lede');
+    $('#learn').innerHTML = u('simMg_goals').split('|').map(g => `<li><i></i>${esc(g)}</li>`).join('');
+    $('#dots').innerHTML = `<div class="simpre"><a class="chip" href="#sim">← ${esc(u('simMg_back'))}</a>${Object.keys(D.merge).map(p => `<a class="chip" href="#sim/merge-${p}">${esc(u('simMg_pre_' + p))}</a>`).join('')}</div>`;
+    document.title = `${u('simMg_t')} · Cloud Learner`;
+    mergeForm(); mergeRender();
+  }
+  let mq = 0;
+  $('#step').addEventListener('input', e => { if (!SIMUI.active || !e.target.dataset.m) return; clearTimeout(mq); mq = setTimeout(mergeRender, 250); });
   function update() { form(); render(); }
   const SIMUI = {
     active: false,
     open(id) {
       SIMUI.active = true; document.body.classList.add('simmode'); first = true; chRes = {};
+      if (id === 'merge' || (id || '').startsWith('merge-')) { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#chips').innerHTML = `<span class="chip a">@@assign · @@append · @@remove</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`; openMerge((id || '').slice(6)); applyUI(); return; }
       st = D.presets[id] ? S.preset(D.presets[id]) : (st || D.base());
       $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`;
       $('#title').textContent = u('simT'); $('#lede').textContent = u('simLede');
       $('#chips').innerHTML = `<span class="chip a">SCP · RCP · IAM</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`;
       $('#learn').innerHTML = u('simGoals').split('|').map(g => `<li><i></i>${esc(g)}</li>`).join('');
-      $('#trkn').textContent = ''; $('#dots').innerHTML = `<div class="simpre">${Object.keys(D.presets).map(p => `<a class="chip" href="#sim/${p}">${esc(u('simPre_' + p))}</a>`).join('')}</div>`;
+      $('#trkn').textContent = ''; $('#dots').innerHTML = `<div class="simpre"><a class="chip q" href="#sim/merge">${esc(u('simMg_go'))} →</a>${Object.keys(D.presets).map(p => `<a class="chip" href="#sim/${p}">${esc(u('simPre_' + p))}</a>`).join('')}</div>`;
       document.title = `${u('simT')} · Cloud Learner`;
       update(); applyUI();
     },
@@ -105,7 +146,9 @@ ${lib.map(n => { const p = D.policies[n]; return `<label class="simpol"><input t
   $('#step').addEventListener('change', e => {
     if (!SIMUI.active) return;
     const t = e.target, k = t.dataset.k;
+    if (t.dataset.m) return;
     if (k === 'preset') { if (t.value) location.hash = 'sim/' + t.value; return; }
+    if (k === 'mpreset') { if (t.value) location.hash = 'sim/merge-' + t.value; return; }
     if (t.dataset.p) { const a = st.attach[t.dataset.lv] = st.attach[t.dataset.lv] || []; t.checked ? a.push(t.dataset.p) : a.splice(a.indexOf(t.dataset.p), 1); }
     else if (k && k.startsWith('parent:')) st.parents[k.slice(7)] = t.value;
     else if (k === 'bucketPolicy') st.bucketPolicy = t.value;
