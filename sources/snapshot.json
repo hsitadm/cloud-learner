@@ -59,11 +59,27 @@
     "whats-new": {
       "items": [
         {
+          "title": "New features for AWS Quick include Kiro integration and a shared license",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/",
+          "date": "Mon, 30 Nov 2026 00:58:00 GMT",
+          "match": [
+            "iam identity center"
+          ]
+        },
+        {
           "title": "AWS Certificate Manager announces Essentials and Pro plans",
           "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/",
           "date": "Sun, 29 Nov 2026 22:30:00 GMT",
           "match": [
             "aws organizations"
+          ]
+        },
+        {
+          "title": "AWS simplifies trusted identity propagation (TIP) and extends it to IAM federation across analytics and storage",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-simplifies-tip-iam-analytics-and-storage/",
+          "date": "Sun, 29 Nov 2026 18:00:00 GMT",
+          "match": [
+            "iam identity center"
           ]
         },
         {
@@ -80,6 +96,14 @@
           "date": "Thu, 26 Nov 2026 17:00:00 GMT",
           "match": [
             "aws organizations"
+          ]
+        },
+        {
+          "title": "AWS IAM extends trusted identity propagation to IAM federation and IAM Roles Anywhere, and simplifies it in IAM Identity Center",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-iam/",
+          "date": "Wed, 25 Nov 2026 06:00:00 GMT",
+          "match": [
+            "iam identity center"
           ]
         }
       ]
@@ -147,6 +171,38 @@
     "ai-opt-out-syntax": {
       "hash": "01748e13255848e6",
       "chars": 9556
+    },
+    "ct-what-is": {
+      "hash": "472f8596b8f64202",
+      "chars": 6790
+    },
+    "ct-how-it-works": {
+      "hash": "c31fdd475c201ccf",
+      "chars": 6838
+    },
+    "ct-controls": {
+      "hash": "6e3eca08a09d821c",
+      "chars": 2448
+    },
+    "ct-drift": {
+      "hash": "25f5921761217666",
+      "chars": 9359
+    },
+    "ct-region-deny": {
+      "hash": "fa8a179877c164b7",
+      "chars": 3031
+    },
+    "ic-permission-sets": {
+      "hash": "266ada4f793bd1e5",
+      "chars": 7011
+    },
+    "iam-root-centralize": {
+      "hash": "79c22853e37162cb",
+      "chars": 7476
+    },
+    "iam-root-privileged-task": {
+      "hash": "f0de9acb3c6f0b26",
+      "chars": 9609
     }
   }
 }

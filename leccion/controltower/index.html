@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWS Control Tower: la landing zone y sus controles — Cloud Learner</title>
+<meta name="description" content="Cómo armar y gobernar un entorno de muchas cuentas con buenas prácticas, controles listos y una fábrica de cuentas, y qué no tocar para no romperlo. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/controltower/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/controltower/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/controltower/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="AWS Control Tower: la landing zone y sus controles">
+<meta property="og:description" content="Cómo armar y gobernar un entorno de muchas cuentas con buenas prácticas, controles listos y una fábrica de cuentas, y qué no tocar para no romperlo.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/controltower/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AWS Control Tower: la landing zone y sus controles">
+<meta name="twitter:description" content="Cómo armar y gobernar un entorno de muchas cuentas con buenas prácticas, controles listos y una fábrica de cuentas, y qué no tocar para no romperlo.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"AWS Control Tower: la landing zone y sus controles","description":"Cómo armar y gobernar un entorno de muchas cuentas con buenas prácticas, controles listos y una fábrica de cuentas, y qué no tocar para no romperlo.","url":"https://hsitadm.github.io/cloud-learner/leccion/controltower/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Landing zone e identidad · <a href="../../en/lesson/controltower/" hreflang="en">English version</a></p>
+<h1>AWS Control Tower: la landing zone y sus controles</h1>
+<p class="lede">Cómo armar y gobernar un entorno de muchas cuentas con buenas prácticas, controles listos y una fábrica de cuentas, y qué no tocar para no romperlo.</p>
+<p class="chips"><span>13 min</span><span>Intermedio</span><span>10 pasos</span></p>
+<a class="cta" href="../../?lang=es#controltower-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver por qué armar todo a mano no escala</li><li>Saber qué orquesta Control Tower</li><li>Conocer la estructura de la landing zone</li><li>Diferenciar controles preventivos, detectivos y proactivos</li><li>Crear cuentas con Account Factory</li><li>Detectar y resolver el drift</li><li>Saber qué no tocar</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Armar la organización a mano no escala</h3>
+<p>Hasta ahora armamos todo a mano: OUs, SCP, el trail de CloudTrail, AWS Config, los roles de cada cuenta. Con 5 cuentas funciona; con 50, alguien se olvida de algo.</p>
+<p>Y cada cuenta nueva hay que configurarla igual que las demás, sin errores.</p>
+<p class="nt warn"><b>Atención:</b> Lo que se configura a mano en cada cuenta tarde o temprano queda distinto en alguna.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Control Tower: el orquestador</h3>
+<p>AWS Control Tower arma y gobierna un entorno de muchas cuentas siguiendo buenas prácticas. Orquesta otros servicios: AWS Organizations, AWS Service Catalog y AWS IAM Identity Center, y levanta una landing zone en menos de una hora.</p>
+<p>Para que las cuentas no se desvíen de las buenas prácticas, aplica controles (también llamados guardrails).</p>
+<p class="nt key"><b>Idea clave:</b> Control Tower no reemplaza a Organizations: lo usa, y le agrega estructura, controles y automatización.</p></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>La landing zone: la estructura base</h3>
+<p>La landing zone es el entorno de muchas cuentas armado con buenas prácticas de seguridad y cumplimiento. Hasta la versión 3.3, incluye una OU Security con dos cuentas compartidas, Log Archive (los registros) y Audit (la auditoría), y opcionalmente una OU Sandbox.</p>
+<p>Desde la versión 4.0 de la landing zone, la OU Security ya no es obligatoria y puedes definir tu propia estructura. Las cuentas de integración de servicios tienen que estar en una misma OU directamente bajo el Root.</p>
+<p class="nt good"><b>Bueno saber:</b> Revisa qué versión de landing zone usas: cambia qué estructura es obligatoria.</p>
+<pre><code>aws controltower list-landing-zones</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Concepto</span>Tres tipos de control</h3>
+<p>Preventivos: impiden que algo pase. Se implementan con SCP y RCP. Detectivos: detectan cuando algo pasa y lo registran. Se implementan con reglas de AWS Config.</p>
+<p>Proactivos: revisan los recursos antes de crearlos, en las plantillas de CloudFormation, y si no cumplen no se crean. Se implementan con hooks de CloudFormation.</p>
+
+<table><thead><tr><th>Tipo</th><th>Cuándo actúa</th><th>Con qué</th></tr></thead><tbody><tr><td>Preventivo</td><td>Antes: bloquea la acción</td><td>SCP y RCP</td></tr><tr><td>Detectivo</td><td>Después: avisa</td><td>Reglas de AWS Config</td></tr><tr><td>Proactivo</td><td>Antes de crear con CloudFormation</td><td>Hooks de CloudFormation</td></tr></tbody></table></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Obligatorios, muy recomendados y opcionales</h3>
+<p>Cada control tiene una categoría. Los obligatorios se aplican siempre y no se pueden cambiar. Los muy recomendados y los opcionales los activas o desactivas cuando quieras, desde la consola o la API.</p>
+<p>Cada control aplica una sola regla y está escrito en lenguaje simple.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Account Factory: cuentas nuevas ya configuradas</h3>
+<p>Account Factory es una plantilla de cuenta configurable: una “máquina expendedora” de cuentas, construida sobre AWS Service Catalog.</p>
+<p>Crea e inscribe la cuenta en una OU registrada, y le aplica automáticamente los controles y las políticas. La cuenta nace igual que las demás.</p>
+<p class="nt key"><b>Idea clave:</b> Las cuentas dejan de configurarse a mano: se piden y llegan listas.</p></section>
+<section class="st"><h3><span>Paso 7 · Solución</span>El control de regiones de Control Tower</h3>
+<p>Control Tower trae dos controles para negar regiones: AWS-GR_REGION_DENY se configura en los ajustes de la landing zone y aplica a toda ella; CT.MULTISERVICE.PV.1 se aplica a las OUs que elijas.</p>
+<p>Es la receta de regiones de este curso, administrada por Control Tower.</p>
+<p class="nt warn"><b>Atención:</b> Antes de activarlo, asegúrate de no tener recursos en esas regiones: después no vas a poder acceder a ellos.</p></section>
+<section class="st"><h3><span>Paso 8 · Problema</span>Drift: cuando la realidad se aleja</h3>
+<p>El drift es la diferencia entre lo que Control Tower configuró y lo que hay ahora. Ejemplos: mover una cuenta entre OUs, sacar una cuenta de la organización, modificar o despegar una SCP administrada.</p>
+<p>Control Tower revisa todos los días sus SCP, RCP y políticas declarativas administradas, y avisa por notificaciones de Amazon SNS que se juntan en la cuenta Audit.</p>
+<p class="nt warn"><b>Atención:</b> Si mueves una cuenta de OU, los controles basados en SCP y en reglas de Config de la OU anterior no se quitan solos: hay que quitarlos a mano.</p></section>
+<section class="st"><h3><span>Paso 9 · Trade-off</span>Trade-off: qué no tocar</h3>
+<p>No borres las OUs que la landing zone necesita ni los roles AWSControlTowerAdmin, AWSControlTowerCloudTrailRole y AWSControlTowerStackSetRole: Control Tower te va a pedir restablecer (reset) la landing zone antes de dejarte hacer otra cosa.</p>
+<p>No edites las SCP administradas (aws-guardrails-*). Tus propias recetas van en SCP aparte, adjuntas a tus OUs.</p>
+<p class="nt key"><b>Idea clave:</b> Control Tower administra sus piezas; tus políticas conviven al lado, sin pisar las suyas.</p></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: Control Tower en una tabla</h3>
+<p>Control Tower te da la estructura, los controles y la fábrica de cuentas. Tú decides qué controles opcionales activar y qué políticas propias agregar.</p>
+
+<table><thead><tr><th>Pieza</th><th>Para qué</th></tr></thead><tbody><tr><td>Landing zone</td><td>Estructura base de cuentas y OUs</td></tr><tr><td>Controles</td><td>Preventivos (SCP/RCP), detectivos (Config), proactivos (hooks)</td></tr><tr><td>Account Factory</td><td>Cuentas nuevas ya configuradas</td></tr><tr><td>Drift</td><td>Avisa cuando algo se desvía</td></tr><tr><td>Dashboard</td><td>Cuentas, controles y recursos que no cumplen</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#controltower-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/backupia/" rel="prev">Lección anterior: Backup y exclusión de IA: dos declarativas clave</a><a href="../../leccion/identidad/" rel="next">Siguiente lección: IAM Identity Center y acceso root centralizado</a></nav>
+</main>
+</body>
+</html>

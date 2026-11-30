@@ -178,6 +178,70 @@
           ]
         },
         {
+          "id": "ct-what-is",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html",
+          "lessons": [
+            "controltower"
+          ]
+        },
+        {
+          "id": "ct-how-it-works",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/controltower/latest/userguide/how-control-tower-works.html",
+          "lessons": [
+            "controltower"
+          ]
+        },
+        {
+          "id": "ct-controls",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/controltower/latest/userguide/how-controls-work.html",
+          "lessons": [
+            "controltower"
+          ]
+        },
+        {
+          "id": "ct-drift",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/controltower/latest/userguide/drift.html",
+          "lessons": [
+            "controltower"
+          ]
+        },
+        {
+          "id": "ct-region-deny",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/controltower/latest/userguide/region-deny.html",
+          "lessons": [
+            "controltower"
+          ]
+        },
+        {
+          "id": "ic-permission-sets",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html",
+          "lessons": [
+            "identidad"
+          ]
+        },
+        {
+          "id": "iam-root-centralize",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-enable-root-access.html",
+          "lessons": [
+            "identidad"
+          ]
+        },
+        {
+          "id": "iam-root-privileged-task",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html",
+          "lessons": [
+            "identidad"
+          ]
+        },
+        {
           "id": "whats-new",
           "type": "rss",
           "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
@@ -189,7 +253,9 @@
             "tag polic",
             "backup polic",
             "AWS Control Tower",
-            "organization polic"
+            "organization polic",
+            "IAM Identity Center",
+            "root access"
           ]
         }
       ]

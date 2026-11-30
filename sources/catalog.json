@@ -92,6 +92,33 @@
         "status": "planned",
         "lesson": null
       }
+    },
+    "topics": {
+      "CONTROL_TOWER": {
+        "name": "AWS Control Tower",
+        "status": "covered",
+        "lesson": "controltower"
+      },
+      "IAM_IDENTITY_CENTER": {
+        "name": "IAM Identity Center",
+        "status": "covered",
+        "lesson": "identidad"
+      },
+      "CENTRALIZED_ROOT_ACCESS": {
+        "name": "Centralized root access",
+        "status": "covered",
+        "lesson": "identidad"
+      },
+      "DELEGATED_ADMIN": {
+        "name": "Delegated administrator",
+        "status": "planned",
+        "lesson": null
+      },
+      "DATA_PERIMETER": {
+        "name": "Data perimeter (SCP + RCP + VPC endpoint policies)",
+        "status": "planned",
+        "lesson": null
+      }
     }
   }
 }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAM Identity Center y acceso root centralizado — Cloud Learner</title>
+<meta name="description" content="Que las personas entren con credenciales temporales desde un solo lugar, y que las cuentas miembro no tengan contraseña de root que robar. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/identidad/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/identidad/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/identidad/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="IAM Identity Center y acceso root centralizado">
+<meta property="og:description" content="Que las personas entren con credenciales temporales desde un solo lugar, y que las cuentas miembro no tengan contraseña de root que robar.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/identidad/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IAM Identity Center y acceso root centralizado">
+<meta name="twitter:description" content="Que las personas entren con credenciales temporales desde un solo lugar, y que las cuentas miembro no tengan contraseña de root que robar.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"IAM Identity Center y acceso root centralizado","description":"Que las personas entren con credenciales temporales desde un solo lugar, y que las cuentas miembro no tengan contraseña de root que robar.","url":"https://hsitadm.github.io/cloud-learner/leccion/identidad/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Landing zone e identidad · <a href="../../en/lesson/identidad/" hreflang="en">English version</a></p>
+<h1>IAM Identity Center y acceso root centralizado</h1>
+<p class="lede">Que las personas entren con credenciales temporales desde un solo lugar, y que las cuentas miembro no tengan contraseña de root que robar.</p>
+<p class="chips"><span>12 min</span><span>Intermedio</span><span>9 pasos</span></p>
+<a class="cta" href="../../?lang=es#identidad-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver el problema de los usuarios IAM en cada cuenta</li><li>Saber qué hace IAM Identity Center</li><li>Asignar permission sets a grupos y cuentas</li><li>Entrar con credenciales temporales</li><li>Ver el riesgo del usuario root</li><li>Centralizar el acceso root</li><li>Hacer tareas privilegiadas sin root</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Un usuario IAM por persona y por cuenta</h3>
+<p>Ana tiene un usuario IAM en dev, otro en prod y otro en data, cada uno con su contraseña o su llave de acceso. Cuando Ana se va de la empresa, hay que acordarse de borrarlo en todas.</p>
+<p>Y cada cuenta tiene además su usuario root, con acceso total.</p>
+<p class="nt warn"><b>Atención:</b> Usuarios IAM repartidos significan credenciales de larga duración repartidas: justo lo que se filtra en los incidentes.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>IAM Identity Center: un solo lugar para entrar</h3>
+<p>IAM Identity Center conecta a las personas de la empresa con las cuentas AWS y con aplicaciones administradas por AWS, como Kiro y AWS Quick.</p>
+<p>Puedes conectar tu proveedor de identidad actual y sincronizar usuarios y grupos, o crearlos directamente en Identity Center.</p>
+<p class="nt key"><b>Idea clave:</b> Una persona, una identidad, un lugar donde darle y quitarle acceso.</p></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>Permission sets: plantillas de permisos</h3>
+<p>Un permission set es una plantilla con una o más políticas de IAM, por ejemplo DatabaseAdmin con permisos para RDS, DynamoDB y Aurora.</p>
+<p>Al asignar un permission set a un grupo en varias cuentas, Identity Center crea en cada cuenta un rol de IAM con esas políticas. Si cambias el permission set, actualiza los roles en todas.</p>
+<p class="nt key"><b>Idea clave:</b> Grupo + permission set + cuentas: tres datos y el acceso queda igual en todas partes.</p>
+<pre><code>aws sso-admin create-account-assignment --instance-arn arn:aws:sso:::instance/ssoins-1234 --target-id 111122223333 --target-type AWS_ACCOUNT --permission-set-arn arn:aws:sso:::permissionSet/ssoins-1234/ps-abcd --principal-type GROUP --principal-id dba-group-id</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Entrar con credenciales temporales</h3>
+<p>Ana entra por el portal de Identity Center o con la CLI (aws sso login) y asume el rol de la cuenta que necesita. Recibe credenciales temporales que vencen solas.</p>
+<p>Ese rol vive en una cuenta miembro, así que las SCP de la organización lo limitan como a cualquier otro.</p>
+<p class="nt good"><b>Bueno saber:</b> Junto con la receta que prohíbe las llaves de IAM de larga duración, este es el reemplazo: nadie necesita una access key personal.</p>
+<pre><code>aws sso login --profile prod-dba</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Problema</span>El usuario root: la llave maestra de cada cuenta</h3>
+<p>Cada cuenta miembro tiene su propio usuario root, con permiso para hacer cualquier cosa en esa cuenta. Si alguien obtiene su contraseña, o el acceso al correo con el que se recupera, tiene la cuenta entera.</p>
+<p>Con decenas de cuentas, hay decenas de contraseñas de root que cuidar.</p>
+<p class="nt warn"><b>Atención:</b> El usuario root de una cuenta miembro también lo limitan las SCP, pero sigue siendo la credencial más poderosa de la cuenta.</p></section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Solución: centralizar el acceso root</h3>
+<p>Con el acceso root centralizado, desde la cuenta de administración (o el administrador delegado de IAM) puedes borrar las credenciales root de las cuentas miembro: contraseña, llaves de acceso, certificados de firma y MFA.</p>
+<p>Las cuentas nuevas que crees en la organización nacen sin credenciales root, y las cuentas miembro no pueden entrar como root ni recuperar su contraseña.</p>
+<p class="nt key"><b>Idea clave:</b> Sin contraseña de root, no hay contraseña de root que robar.</p>
+<pre><code>aws iam enable-organizations-root-credentials-management</code></pre></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>Tareas privilegiadas sin entrar como root</h3>
+<p>Algunas tareas antes necesitaban el root. Ahora, la cuenta de administración o el administrador delegado, con un usuario o rol que tenga sts:AssumeRoot, abre una sesión privilegiada corta, limitada a una tarea.</p>
+<p>Por ejemplo: borrar una bucket policy de S3 o una política de cola de SQS mal escritas que bloquean a todos, o borrar o reactivar las credenciales root de una cuenta. No se puede llamar a sts:AssumeRoot con credenciales de root.</p>
+
+<pre><code>aws sts assume-root --target-principal 111122223333 --task-policy-arn arn=arn:aws:iam::aws:policy/root-task/S3UnlockBucketPolicy</code></pre></section>
+<section class="st"><h3><span>Paso 8 · Trade-off</span>Trade-off: tareas que solo el root puede hacer</h3>
+<p>Algunas tareas solo se pueden hacer entrando como root. Para esos casos, desde una tarea privilegiada se permite recuperar la contraseña: la persona que tiene el correo del root de esa cuenta la restablece y entra.</p>
+<p>Cuando termina la tarea, AWS recomienda volver a borrar las credenciales root.</p>
+<p class="nt warn"><b>Atención:</b> El correo del usuario root de cada cuenta sigue siendo importante: protégelo como una credencial más.</p></section>
+<section class="st"><h3><span>Paso 9 · Resumen</span>Resumen: identidades sin secretos permanentes</h3>
+<p>Las personas entran por Identity Center con credenciales temporales, y las cuentas miembro no tienen credenciales root.</p>
+
+<table><thead><tr><th>Antes</th><th>Ahora</th></tr></thead><tbody><tr><td>Usuario IAM por cuenta</td><td>Identity Center + permission sets</td></tr><tr><td>Llaves de acceso personales</td><td>Credenciales temporales</td></tr><tr><td>Contraseña root en cada cuenta</td><td>Acceso root centralizado</td></tr><tr><td>Entrar como root para arreglar una bucket policy</td><td>Sesión privilegiada con sts:AssumeRoot</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#identidad-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/controltower/" rel="prev">Lección anterior: AWS Control Tower: la landing zone y sus controles</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAM Identity Center and centralized root access — Cloud Learner</title>
+<meta name="description" content="People sign in with temporary credentials from one place, and member accounts have no root password to steal. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/identidad/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/identidad/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/identidad/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="IAM Identity Center and centralized root access">
+<meta property="og:description" content="People sign in with temporary credentials from one place, and member accounts have no root password to steal.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/identidad/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IAM Identity Center and centralized root access">
+<meta name="twitter:description" content="People sign in with temporary credentials from one place, and member accounts have no root password to steal.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"IAM Identity Center and centralized root access","description":"People sign in with temporary credentials from one place, and member accounts have no root password to steal.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/identidad/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Landing zone and identity · <a href="../../../leccion/identidad/" hreflang="es">Versión en español</a></p>
+<h1>IAM Identity Center and centralized root access</h1>
+<p class="lede">People sign in with temporary credentials from one place, and member accounts have no root password to steal.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>9 steps</span></p>
+<a class="cta" href="../../../?lang=en#identidad-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See the problem with IAM users in each account</li><li>Know what IAM Identity Center does</li><li>Assign permission sets to groups and accounts</li><li>Sign in with temporary credentials</li><li>See the risk of the root user</li><li>Centralize root access</li><li>Do privileged tasks without root</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>One IAM user per person and per account</h3>
+<p>Ana has an IAM user in dev, another in prod and another in data, each with its own password or access key. When Ana leaves the company, someone has to remember to delete all of them.</p>
+<p>And each account also has its root user, with full access.</p>
+<p class="nt warn"><b>Watch out:</b> IAM users everywhere mean long-term credentials everywhere: exactly what leaks in incidents.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>IAM Identity Center: one place to sign in</h3>
+<p>IAM Identity Center connects the company’s people to AWS accounts and to AWS managed applications, such as Kiro and AWS Quick.</p>
+<p>You can connect your existing identity provider and sync users and groups, or create them directly in Identity Center.</p>
+<p class="nt key"><b>Key idea:</b> One person, one identity, one place to grant and revoke access.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>Permission sets: permission templates</h3>
+<p>A permission set is a template with one or more IAM policies, for example DatabaseAdmin with permissions for RDS, DynamoDB and Aurora.</p>
+<p>When you assign a permission set to a group across several accounts, Identity Center creates an IAM role with those policies in each account. If you change the permission set, it updates the roles everywhere.</p>
+<p class="nt key"><b>Key idea:</b> Group + permission set + accounts: three inputs and access is the same everywhere.</p>
+<pre><code>aws sso-admin create-account-assignment --instance-arn arn:aws:sso:::instance/ssoins-1234 --target-id 111122223333 --target-type AWS_ACCOUNT --permission-set-arn arn:aws:sso:::permissionSet/ssoins-1234/ps-abcd --principal-type GROUP --principal-id dba-group-id</code></pre></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Signing in with temporary credentials</h3>
+<p>Ana signs in through the Identity Center portal or the CLI (aws sso login) and assumes the role in the account she needs. She gets temporary credentials that expire on their own.</p>
+<p>That role lives in a member account, so the organization’s SCPs limit it like any other.</p>
+<p class="nt good"><b>Good to know:</b> Together with the recipe that forbids long-term IAM keys, this is the replacement: nobody needs a personal access key.</p>
+<pre><code>aws sso login --profile prod-dba</code></pre></section>
+<section class="st"><h3><span>Step 5 · Problem</span>The root user: each account’s master key</h3>
+<p>Every member account has its own root user, allowed to do anything in that account. If someone gets its password, or access to the email used to recover it, they own the whole account.</p>
+<p>With dozens of accounts, there are dozens of root passwords to protect.</p>
+<p class="nt warn"><b>Watch out:</b> SCPs also limit a member account’s root user, but it is still the most powerful credential in the account.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Solution: centralize root access</h3>
+<p>With centralized root access, from the management account (or the IAM delegated administrator) you can delete the root credentials of member accounts: password, access keys, signing certificates and MFA.</p>
+<p>New accounts you create in the organization have no root credentials, and member accounts cannot sign in as root or recover its password.</p>
+<p class="nt key"><b>Key idea:</b> No root password means no root password to steal.</p>
+<pre><code>aws iam enable-organizations-root-credentials-management</code></pre></section>
+<section class="st"><h3><span>Step 7 · Concept</span>Privileged tasks without signing in as root</h3>
+<p>Some tasks used to need root. Now the management account or the delegated administrator, with a user or role that has sts:AssumeRoot, opens a short privileged session scoped to one task.</p>
+<p>For example: deleting a badly written S3 bucket policy or SQS queue policy that locks everyone out, or deleting or re-enabling an account’s root credentials. You cannot call sts:AssumeRoot with root credentials.</p>
+
+<pre><code>aws sts assume-root --target-principal 111122223333 --task-policy-arn arn=arn:aws:iam::aws:policy/root-task/S3UnlockBucketPolicy</code></pre></section>
+<section class="st"><h3><span>Step 8 · Trade-off</span>Trade-off: tasks only root can do</h3>
+<p>Some tasks can only be done by signing in as root. For those cases, a privileged task can allow password recovery: the person with that account’s root email resets it and signs in.</p>
+<p>When the task is done, AWS recommends deleting the root credentials again.</p>
+<p class="nt warn"><b>Watch out:</b> Each account’s root email is still important: protect it like any other credential.</p></section>
+<section class="st"><h3><span>Step 9 · Summary</span>Summary: identities with no permanent secrets</h3>
+<p>People sign in through Identity Center with temporary credentials, and member accounts have no root credentials.</p>
+
+<table><thead><tr><th>Before</th><th>Now</th></tr></thead><tbody><tr><td>An IAM user per account</td><td>Identity Center + permission sets</td></tr><tr><td>Personal access keys</td><td>Temporary credentials</td></tr><tr><td>A root password in each account</td><td>Centralized root access</td></tr><tr><td>Signing in as root to fix a bucket policy</td><td>Privileged session with sts:AssumeRoot</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#identidad-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/controltower/" rel="prev">Previous lesson: AWS Control Tower: the landing zone and its controls</a></nav>
+</main>
+</body>
+</html>

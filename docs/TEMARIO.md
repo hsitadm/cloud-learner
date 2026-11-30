@@ -41,7 +41,15 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 | `UPGRADE_ROLLOUT_POLICY` | Planificada | Actualizaciones automáticas escalonadas |
 | `NETWORK_SECURITY_DIRECTOR_POLICY` | Planificada | AWS Shield Network Security Director |
 
-## Módulo 05 · Casos reales (planificado)
+## Módulo 05 · Landing zone e identidad
+
+| Lección | Estado | Qué enseña |
+|---|---|---|
+| `controltower` AWS Control Tower | ✅ | Qué orquesta, la landing zone (y el cambio de la versión 4.0), controles preventivos/detectivos/proactivos y sus categorías, Account Factory, control de regiones, drift y qué no tocar |
+| `identidad` IAM Identity Center y acceso root centralizado | ✅ | Permission sets y asignaciones, credenciales temporales, borrar credenciales root de las cuentas miembro, tareas privilegiadas con `sts:AssumeRoot` |
+| Administrador delegado | Planificada | Delegar la gestión fuera de la cuenta de administración |
+
+## Módulo 06 · Casos reales (planificado)
 
 Bloquear regiones, proteger la línea base de seguridad, perímetro de datos con RCP, etiquetado obligatorio, errores comunes (bloquearse a uno mismo, romper roles vinculados a servicios).
 
