@@ -101,4 +101,28 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/identidad/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/identidad/"/>
   </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/leccion/delegado/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/delegado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/delegado/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/en/lesson/delegado/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/delegado/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/delegado/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/leccion/perimetro/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/perimetro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/perimetro/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/en/lesson/perimetro/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/perimetro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/perimetro/"/>
+  </url>
 </urlset>

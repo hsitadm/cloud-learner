@@ -257,6 +257,30 @@
             "IAM Identity Center",
             "root access"
           ]
+        },
+        {
+          "id": "orgs-delegate-policies",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_delegate_policies.html",
+          "lessons": [
+            "delegado"
+          ]
+        },
+        {
+          "id": "orgs-delegated-admin",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_delegated_admin.html",
+          "lessons": [
+            "delegado"
+          ]
+        },
+        {
+          "id": "data-perimeter-examples",
+          "type": "page",
+          "url": "https://raw.githubusercontent.com/aws-samples/data-perimeter-policy-examples/main/README.md",
+          "lessons": [
+            "perimetro"
+          ]
         }
       ]
     }

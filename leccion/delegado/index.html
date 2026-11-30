@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrador delegado: vaciar la cuenta de administración — Cloud Learner</title>
+<meta name="description" content="Cómo sacar el trabajo diario de la cuenta de administración, delegando la gestión de políticas y de servicios en otra cuenta, sin darle más poder del necesario. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/delegado/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/delegado/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/delegado/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Administrador delegado: vaciar la cuenta de administración">
+<meta property="og:description" content="Cómo sacar el trabajo diario de la cuenta de administración, delegando la gestión de políticas y de servicios en otra cuenta, sin darle más poder del necesario.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/delegado/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Administrador delegado: vaciar la cuenta de administración">
+<meta name="twitter:description" content="Cómo sacar el trabajo diario de la cuenta de administración, delegando la gestión de políticas y de servicios en otra cuenta, sin darle más poder del necesario.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Administrador delegado: vaciar la cuenta de administración","description":"Cómo sacar el trabajo diario de la cuenta de administración, delegando la gestión de políticas y de servicios en otra cuenta, sin darle más poder del necesario.","url":"https://hsitadm.github.io/cloud-learner/leccion/delegado/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT9M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Landing zone e identidad · <a href="../../en/lesson/delegado/" hreflang="en">English version</a></p>
+<h1>Administrador delegado: vaciar la cuenta de administración</h1>
+<p class="lede">Cómo sacar el trabajo diario de la cuenta de administración, delegando la gestión de políticas y de servicios en otra cuenta, sin darle más poder del necesario.</p>
+<p class="chips"><span>9 min</span><span>Intermedio</span><span>7 pasos</span></p>
+<a class="cta" href="../../?lang=es#delegado-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver por qué no conviene hacer todo desde la cuenta de administración</li><li>Diferenciar los dos tipos de delegación</li><li>Delegar la gestión de políticas con una política de recurso</li><li>Registrar un administrador delegado de un servicio</li><li>Saber qué permisos recibe y qué riesgos tiene</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Todo pasa por la cuenta de administración</h3>
+<p>El equipo de seguridad administra SCP, GuardDuty, Security Hub y el backup entrando a la cuenta de administración. Cada vez más personas necesitan acceso a ella.</p>
+<p>Pero las SCP no limitan a los usuarios ni roles de la cuenta de administración. Cuanta más gente trabaja ahí, más grande es el riesgo.</p>
+<p class="nt warn"><b>Atención:</b> AWS recomienda usar la cuenta de administración solo para las tareas que la necesitan y guardar los recursos en cuentas miembro.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Dos formas de delegar</h3>
+<p>Delegación de políticas de Organizations: desde la cuenta de administración se crea una política de recurso (resource-based delegation policy) que permite a una cuenta miembro ver la organización y administrar ciertos tipos de políticas.</p>
+<p>Administrador delegado de un servicio: muchos servicios integrados con Organizations permiten registrar una cuenta miembro como administradora del servicio para toda la organización. Antes hay que activar el trusted access del servicio.</p>
+
+<table><thead><tr><th>Delegación</th><th>Cómo</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Políticas de Organizations</td><td>Política de recurso (put-resource-policy)</td><td>La cuenta security administra las SCP</td></tr><tr><td>Servicio de AWS</td><td>register-delegated-administrator</td><td>La cuenta audit administra GuardDuty</td></tr></tbody></table></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Delegar la gestión de políticas, de a poco</h3>
+<p>La política de delegación dice qué acciones de Organizations puede hacer la cuenta delegada. Lo mínimo es poder navegar la estructura: Describe y List de la organización, OUs, cuentas y políticas.</p>
+<p>Después se agregan, por ejemplo, crear, leer, actualizar y borrar SCP. Adjuntarlas o despegarlas (AttachPolicy y DetachPolicy) son permisos aparte: si no los delegas, la cuenta puede escribir políticas pero no aplicarlas.</p>
+<p class="nt warn"><b>Atención:</b> Esa delegación permite cambiar políticas creadas por cualquier cuenta de la organización, incluida la de administración. Dala con el alcance justo.</p>
+<pre><code>aws organizations put-resource-policy --content file://delegacion-scp.json</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Registrar un administrador delegado de un servicio</h3>
+<p>Con trusted access activo, registras la cuenta audit como administradora delegada de GuardDuty, Security Hub o Inspector. Desde ahí se ven los hallazgos de toda la organización.</p>
+<p>Ya lo usamos en otras lecciones: IAM para el acceso root centralizado, y Backup para administrar las políticas de backup.</p>
+<p class="nt key"><b>Idea clave:</b> El equipo de seguridad trabaja en su cuenta, no en la de administración.</p>
+<pre><code>aws organizations register-delegated-administrator --account-id 444444444444 --service-principal guardduty.amazonaws.com</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Qué permisos recibe una cuenta delegada</h3>
+<p>Cada servicio le da a su administrador delegado los permisos de ese servicio. Además, la cuenta recibe acciones de solo lectura de Organizations, como DescribeAccount, DescribeCreateAccountStatus, DescribeEffectivePolicy y DescribeHandshake.</p>
+<p>No recibe el poder de crear cuentas ni de administrar toda la organización.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Trade-off</span>Trade-off: a la cuenta delegada sí la limitan las SCP</h3>
+<p>La cuenta delegada es una cuenta miembro: las SCP y las RCP sí la afectan. Es una ventaja frente a trabajar en la cuenta de administración.</p>
+<p>Pero si le delegas adjuntar políticas al Root, esa cuenta puede cambiar las reglas de toda la organización. Protégela como a la de administración: pocos accesos, MFA y sus propias SCP de protección.</p>
+<p class="nt warn"><b>Atención:</b> Delegar no reduce el poder: lo mueve. Delega solo lo que cada equipo necesita.</p></section>
+<section class="st"><h3><span>Paso 7 · Resumen</span>Resumen: cada cosa en su cuenta</h3>
+<p>La cuenta de administración queda para la organización y la facturación; la seguridad y las políticas se administran desde cuentas delegadas, limitadas por las SCP.</p>
+
+<table><thead><tr><th>Cuenta</th><th>Hace</th></tr></thead><tbody><tr><td>Administración</td><td>Organizations, facturación, delegar</td></tr><tr><td>Audit / security</td><td>Servicios de seguridad, políticas delegadas</td></tr><tr><td>Cargas de trabajo</td><td>Aplicaciones y datos</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#delegado-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/identidad/" rel="prev">Lección anterior: IAM Identity Center y acceso root centralizado</a><a href="../../leccion/perimetro/" rel="next">Siguiente lección: Perímetro de datos: identidades, recursos y redes de confianza</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perímetro de datos: identidades, recursos y redes de confianza — Cloud Learner</title>
+<meta name="description" content="Cómo combinar SCP, RCP y políticas de VPC endpoint para que solo tus identidades usen tus recursos desde tus redes. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/perimetro/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/perimetro/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/perimetro/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Perímetro de datos: identidades, recursos y redes de confianza">
+<meta property="og:description" content="Cómo combinar SCP, RCP y políticas de VPC endpoint para que solo tus identidades usen tus recursos desde tus redes.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/perimetro/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Perímetro de datos: identidades, recursos y redes de confianza">
+<meta name="twitter:description" content="Cómo combinar SCP, RCP y políticas de VPC endpoint para que solo tus identidades usen tus recursos desde tus redes.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Perímetro de datos: identidades, recursos y redes de confianza","description":"Cómo combinar SCP, RCP y políticas de VPC endpoint para que solo tus identidades usen tus recursos desde tus redes.","url":"https://hsitadm.github.io/cloud-learner/leccion/perimetro/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Políticas de autorización · <a href="../../en/lesson/perimetro/" hreflang="en">English version</a></p>
+<h1>Perímetro de datos: identidades, recursos y redes de confianza</h1>
+<p class="lede">Cómo combinar SCP, RCP y políticas de VPC endpoint para que solo tus identidades usen tus recursos desde tus redes.</p>
+<p class="chips"><span>14 min</span><span>Avanzado</span><span>9 pasos</span></p>
+<a class="cta" href="../../?lang=es#perimetro-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Reconocer las tres formas de sacar datos</li><li>Conocer los tres perímetros</li><li>Saber qué tipo de política aplica cada uno</li><li>Armar el perímetro de identidad, de recurso y de red</li><li>Manejar las excepciones sin romper servicios</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Tres formas de que los datos salgan</h3>
+<p>Un externo lee tus datos porque una política de recurso le abrió la puerta. Una identidad tuya copia datos a un bucket de otra organización. Alguien usa una llave robada desde una red que no es tuya.</p>
+<p>Cada una necesita un control distinto.</p>
+<p class="nt warn"><b>Atención:</b> Proteger solo una puerta deja abiertas las otras dos.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Identidad, recurso y red</h3>
+<p>Un perímetro de datos es un conjunto de controles preventivos para que solo tus identidades de confianza accedan a tus recursos de confianza desde las redes esperadas.</p>
+<p>Identidades de confianza: los roles y usuarios de tus cuentas, o servicios de AWS que actúan por ti. Recursos de confianza: los de tus cuentas, o de servicios de AWS que actúan por ti. Redes esperadas: tus centros de datos y tus VPCs, o las redes de servicios de AWS que actúan por ti.</p>
+<p class="nt key"><b>Idea clave:</b> Es la definición del repositorio oficial aws-samples/data-perimeter-policy-examples.</p></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>Tres tipos de política, aplicadas en tres lugares</h3>
+<p>Las SCP se aplican sobre tus identidades, las RCP sobre tus recursos y las políticas de VPC endpoint sobre tu red.</p>
+
+<table><thead><tr><th>Objetivo</th><th>Se aplica en</th><th>Política</th></tr></thead><tbody><tr><td>Solo identidades de confianza usan mis recursos</td><td>Recurso</td><td>RCP</td></tr><tr><td>Mis identidades solo usan recursos de confianza</td><td>Identidad</td><td>SCP</td></tr><tr><td>Mis identidades solo acceden desde redes esperadas</td><td>Identidad</td><td>SCP</td></tr><tr><td>Mis recursos solo se acceden desde redes esperadas</td><td>Recurso</td><td>RCP</td></tr><tr><td>Desde mi red, solo identidades y recursos de confianza</td><td>Red</td><td>Política de VPC endpoint</td></tr></tbody></table></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Perímetro de identidad: solo tus identidades</h3>
+<p>Es la RCP de la lección anterior: niega el acceso a tus recursos cuando aws:PrincipalOrgID no es el de tu organización. Así, aunque una política de recurso diga Principal: &quot;*&quot;, los de afuera no entran.</p>
+</section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Perímetro de recurso: solo tus recursos</h3>
+<p>Una SCP niega que tus identidades accedan a recursos cuando aws:ResourceOrgID no es el de tu organización. Así, una identidad tuya, o una llave robada, no puede copiar datos a un bucket de otra organización.</p>
+<p class="nt key"><b>Idea clave:</b> El perímetro de identidad cuida la entrada; el de recurso cuida la salida.</p></section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Perímetro de red: solo desde tus redes</h3>
+<p>Una SCP niega las acciones cuando la solicitud no viene de tus redes, con condiciones como aws:SourceVpc o aws:VpceOrgID. Una RCP equivalente protege tus recursos del mismo modo.</p>
+<p>Con eso, una llave robada no sirve desde la computadora de un atacante.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>Políticas de VPC endpoint: el control en la red</h3>
+<p>Una política de VPC endpoint decide qué identidades y qué recursos se pueden usar a través de ese endpoint. Así, desde tu red solo se llega a recursos de confianza, aunque alguien tenga credenciales de otra organización.</p>
+<p>El repositorio oficial trae una política por defecto para los servicios que no tienen un ejemplo propio.</p>
+</section>
+<section class="st"><h3><span>Paso 8 · Trade-off</span>Trade-off: servicios, socios y datos públicos</h3>
+<p>Los servicios de AWS que actúan por ti (por ejemplo, CloudTrail escribiendo en tu bucket) no tienen tu aws:PrincipalOrgID: hay que exceptuarlos, por ejemplo con aws:PrincipalIsAWSService. También los socios de confianza y los datos que quieres públicos.</p>
+<p>Cada servicio tiene consideraciones propias: el repositorio oficial tiene una guía por servicio. Antes de aplicar, haz un análisis de impacto.</p>
+<p class="nt warn"><b>Atención:</b> Un perímetro sin excepciones bien pensadas rompe integraciones de AWS y de socios.</p></section>
+<section class="st"><h3><span>Paso 9 · Resumen</span>Resumen: el perímetro completo</h3>
+<p>Las tres capas juntas cubren las tres fugas: los de afuera no entran, los de adentro no sacan datos a recursos ajenos, y las credenciales solo sirven desde tus redes.</p>
+
+<table><thead><tr><th>Fuga</th><th>Control</th></tr></thead><tbody><tr><td>Un externo lee tus datos</td><td>RCP: aws:PrincipalOrgID</td></tr><tr><td>Copiar a un bucket ajeno</td><td>SCP: aws:ResourceOrgID + política de VPC endpoint</td></tr><tr><td>Llave usada desde afuera</td><td>SCP y RCP: aws:SourceVpc / aws:VpceOrgID</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#perimetro-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/delegado/" rel="prev">Lección anterior: Administrador delegado: vaciar la cuenta de administración</a></nav>
+</main>
+</body>
+</html>

@@ -111,13 +111,13 @@
       },
       "DELEGATED_ADMIN": {
         "name": "Delegated administrator",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "delegado"
       },
       "DATA_PERIMETER": {
         "name": "Data perimeter (SCP + RCP + VPC endpoint policies)",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "perimetro"
       }
     }
   }

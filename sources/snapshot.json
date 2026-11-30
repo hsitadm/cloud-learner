@@ -203,6 +203,18 @@
     "iam-root-privileged-task": {
       "hash": "f0de9acb3c6f0b26",
       "chars": 9609
+    },
+    "orgs-delegate-policies": {
+      "hash": "3d26dbc733cbe54f",
+      "chars": 1603
+    },
+    "orgs-delegated-admin": {
+      "hash": "e5d271b49299e6cc",
+      "chars": 3468
+    },
+    "data-perimeter-examples": {
+      "hash": "81353859138f2ea0",
+      "chars": 22214
     }
   }
 }
