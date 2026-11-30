@@ -120,6 +120,18 @@ declarativas:{min:14,lvl:'int',mod:3,steps:[
 {k:'solucao',s:()=>({e:[G.mg(['guardrail v3','ok']),G.root(['bedrock policy','ok']),G.ou(),G.acc(),RX.t('m1','up','us-east-1','green','loop',['guardrail ✓','ok']),RX.t('m2','mid','eu-west-1','yellow','loop',[tl('needsOwn')]),RX.t('m3','dn',tl('anyModel'),'green','loop',['InvokeModel','ok'])],f:[['ga','m1',1],['ga','m2',1],['ga','m3',1]]})},
 {k:'tradeoff',cmd:'aws organizations describe-effective-policy --policy-type DECLARATIVE_POLICY_EC2 --target-id 111122223333',s:()=>({e:[RX.dev(),G.root(['detach','bad']),G.ou(),G.acc(),RX.t('md','up','http_tokens','yellow','srv',[tl('rollback')]),RX.t('ami','mid','AMI','yellow','box',[tl('rollback')]),RX.t('vpc','dn','VPC · IGW','yellow','globe',[tl('rollback')])],f:[['ga','md',1],['ga','ami',1],['ga','vpc',1]]})},
 {k:'resumo',s:()=>({e:[MGMT(),ROOT(['SCP · RCP · '+tl('declar')]),...ORG({s0:'hi',s1:'hi',s2:'hi'})],l:[['mgmt','root'],...ROOTL()]})}
+]},
+/* ---------- Lección 6: Backup y exclusión de IA ---------- */
+backupia:{min:11,lvl:'int',mod:3,steps:[
+{k:'contexto',s:()=>({e:[MGMT(),ROOT(),...ORG({devb:[tl('noBackup'),'bad'],prdb:['backup?','bad'],dev:'web',prd:'web'})],l:[['mgmt','root'],...ROOTL()]})},
+{k:'conceito',s:()=>({e:[G.root(['backup policy']),G.ou(),G.acc(),RX.t('rul','up','rules','yellow','cal',['cron · vault']),RX.t('reg','mid','regions','green','region',['us-east-1']),RX.t('sel','dn','selections','blue','db',['tag + IAM role'])],f:[['gr','go',1],['go','ga',1],['ga','rul',1],['ga','reg',1],['ga','sel',1]]})},
+{k:'solucao',cmd:'aws organizations describe-effective-policy --policy-type BACKUP_POLICY --target-id 111122223333',s:()=>({e:[MGMT(),ROOT(['DynamoDB · '+tl('daily'),'ok']),...ORG({devb:[tl('weekly'),'ok'],prdb:[tl('daily'),'ok']})],l:[['mgmt','root'],...ROOTL()],f:[['root','ou2',1]]})},
+{k:'tradeoff',s:()=>({e:[G.root(['rules + regions']),G.ou(['selections']),G.acc(),RX.t('vault','up','vault','red','lock',[tl('missing'),'bad']),RX.t('role','mid','IAM role','red','key',[tl('missing'),'bad']),RX.t('eff','dn',tl('effective'),'red','pol',[tl('notBacked'),'bad'])],f:[['gr','go',1],['go','ga',1],['ga','vault',1,'bad'],['ga','role',1,'bad'],['ga','eff',1,'bad']]})},
+{k:'conceito',s:()=>({e:[G.root(['@@operators: ["@@assign"]','ok']),G.ou(['schedule: @@assign ✓','ok']),G.acc(['@@remove ✗','bad']),RX.t('eff','mid',tl('effective'),'green','pol',[tl('complete'),'ok'])],f:[['gr','go',1],['go','ga',1,'bad'],['ga','eff',1]]})},
+{k:'contexto',s:()=>({e:[RX.dev(),G.acc(),RX.t('ai','up','AI service','violet','loop',['Rekognition · Lex…']),RX.t('st','mid',tl('improve'),'yellow','db',[tl('otherRegion'),'bad'])],f:[['dev','ga',1],['ga','ai',1],['ai','st',1,'bad']]})},
+{k:'solucao',cmd:'aws organizations describe-effective-policy --policy-type AISERVICES_OPT_OUT_POLICY --target-id 111122223333',s:()=>({e:[G.root(['default: optOut','ok']),G.ou(),G.acc(),RX.t('cmp','up','comprehend','green','loop',['optOut · @@none','ok']),RX.t('rek','mid','rekognition','yellow','loop',['optIn']),RX.t('fut','dn',tl('futureSvc'),'green','loop',['optOut','ok'])],f:[['gr','go',1],['go','ga',1],['ga','cmp',1],['ga','rek',1],['ga','fut',1]]})},
+{k:'tradeoff',s:()=>({e:[G.root(['default: optOut','ok']),G.ou(),G.acc(),RX.t('hist','up',tl('history'),'grey','db',[tl('deleted'),'bad']),RX.t('reg','mid',tl('allRegions'),'green','region',['✓','ok']),RX.t('svc','dn',tl('serviceData'),'blue','db',[tl('kept'),'ok'])],f:[['gr','go',1],['go','ga',1],['ga','hist',1,'bad'],['ga','reg',1],['ga','svc',1]]})},
+{k:'resumo',s:()=>({e:[MGMT(),ROOT(['Backup · AI opt-out','ok']),...ORG({s0:'hi',s1:'hi',s2:'hi',devb:[tl('weekly'),'ok'],prdb:[tl('daily'),'ok']})],l:[['mgmt','root'],...ROOTL()]})}
 ]}
 };};
-window.LESSON_ORDER=['org','scp','rcp','recetas','declarativas'];
+window.LESSON_ORDER=['org','scp','rcp','recetas','declarativas','backupia'];

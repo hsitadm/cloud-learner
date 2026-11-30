@@ -131,6 +131,22 @@
     "bedrock-policies": {
       "hash": "96120d42def3b1d0",
       "chars": 2678
+    },
+    "backup-policies": {
+      "hash": "0669b235c23d54f4",
+      "chars": 4428
+    },
+    "backup-syntax": {
+      "hash": "a70760af8986e944",
+      "chars": 44740
+    },
+    "ai-opt-out": {
+      "hash": "f0fd307aa3f5653b",
+      "chars": 2777
+    },
+    "ai-opt-out-syntax": {
+      "hash": "01748e13255848e6",
+      "chars": 9556
     }
   }
 }

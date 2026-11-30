@@ -65,4 +65,16 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/declarativas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/declarativas/"/>
   </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/leccion/backupia/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/backupia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/backupia/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/en/lesson/backupia/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/backupia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/backupia/"/>
+  </url>
 </urlset>

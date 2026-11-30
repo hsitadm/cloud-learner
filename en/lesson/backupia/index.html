@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backup and AI opt-out: two key declarative policies — Cloud Learner</title>
+<meta name="description" content="Back up data in every account without relying on each team, and decide in one place whether AWS AI services can use your content. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/backupia/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/backupia/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/backupia/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Backup and AI opt-out: two key declarative policies">
+<meta property="og:description" content="Back up data in every account without relying on each team, and decide in one place whether AWS AI services can use your content.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/backupia/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Backup and AI opt-out: two key declarative policies">
+<meta name="twitter:description" content="Back up data in every account without relying on each team, and decide in one place whether AWS AI services can use your content.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Backup and AI opt-out: two key declarative policies","description":"Back up data in every account without relying on each team, and decide in one place whether AWS AI services can use your content.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/backupia/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Declarative policies · <a href="../../../leccion/backupia/" hreflang="es">Versión en español</a></p>
+<h1>Backup and AI opt-out: two key declarative policies</h1>
+<p class="lede">Back up data in every account without relying on each team, and decide in one place whether AWS AI services can use your content.</p>
+<p class="chips"><span>11 min</span><span>Intermediate</span><span>9 steps</span></p>
+<a class="cta" href="../../../?lang=en#backupia-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See why backup cannot depend on each team</li><li>Know the parts of a backup policy</li><li>Set the baseline on the Root and adjust per OU</li><li>Avoid incomplete effective policies</li><li>Opt out of AI services, including future ones</li><li>Know what happens when you opt out</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Each team decides its backup… or forgets</h3>
+<p>In the dev account nobody configured backups for the DynamoDB tables. In prod someone did, but nobody knows how often or in which Regions.</p>
+<p>The day someone deletes a table by mistake, the backup is the only thing that matters.</p>
+<p class="nt warn"><b>Watch out:</b> If backup depends on each team remembering, somewhere it will be missing.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>A backup policy builds the whole plan</h3>
+<p>A backup policy combines in JSON the same things as an AWS Backup plan: rules (when to back up and which vault to store in), regions (where) and selections (which resources, by tag, and the IAM role AWS Backup uses).</p>
+<p>Organizations merges the Root, OU and account policies into an effective backup policy that tells AWS Backup what to back up in that account.</p>
+
+<table><thead><tr><th>Element</th><th>Required</th><th>What for</th></tr></thead><tbody><tr><td>rules</td><td>Yes</td><td>Frequency, window and vault</td></tr><tr><td>regions</td><td>Yes</td><td>Protected Regions</td></tr><tr><td>selections</td><td>Yes</td><td>Resources (by tag) and IAM role</td></tr><tr><td>advanced_backup_settings</td><td>No</td><td>Special options, such as VSS on Windows</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 3 · Solution</span>Solution: the baseline on the Root, tweaks per OU</h3>
+<p>On the Root you define that every DynamoDB table is backed up, with a default frequency. Each OU adjusts what it needs: for example, the development OU once a week and the production OU once a day.</p>
+<p>New accounts inherit the backup as soon as they join the OU.</p>
+<p class="nt key"><b>Key idea:</b> Backup stops being each team’s task and becomes a property of the organization.</p>
+<pre><code>aws organizations describe-effective-policy --policy-type BACKUP_POLICY --target-id 111122223333</code></pre></section>
+<section class="st"><h3><span>Step 4 · Trade-off</span>Trade-off: an incomplete effective policy backs up nothing</h3>
+<p>You can write partial policies (for example, rules and regions on the Root and selections on the OU). But if an account’s effective policy is missing a required element, AWS Backup considers it invalid and does not back up those resources.</p>
+<p>Also, the IAM role and the vaults must exist in each account and each Region before the plan runs. AWS recommends creating them with CloudFormation StackSets.</p>
+<p class="nt warn"><b>Watch out:</b> A policy that “looks right” on the Root may back up nothing in an account missing the vault or the role.</p></section>
+<section class="st"><h3><span>Step 5 · Concept</span>Complete policies and control operators</h3>
+<p>The alternative AWS suggests: make every backup policy complete and valid on its own, with defaults higher up, and use child control operators to decide what can be changed below.</p>
+<p>For example, the Root allows only @@assign: the OU can change the frequency, but the account cannot remove the selection with @@remove.</p>
+<p class="nt good"><b>Good to know:</b> Try it in the declarative inheritance simulator: write the Root, OU and account, and look at the effective policy.</p></section>
+<section class="st"><h3><span>Step 6 · Context</span>AI services may use your content</h3>
+<p>AWS AI services may use and store customer content to improve the service: fixing issues, measuring performance or training models. For that, content may be stored in another Region.</p>
+<p>Many companies, for compliance or privacy, need to opt out in all their accounts.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Solution</span>Solution: opt out on the Root, including what is coming</h3>
+<p>An AI services opt-out policy on the Root with default set to optOut opts the whole organization out of every AI service, including those AWS launches in the future.</p>
+<p>You can pin a service with @@operators_allowed_for_child_policies set to @@none (for example, comprehend) and make optIn exceptions (for example, rekognition) that OUs can change. Careful: the values are case-sensitive.</p>
+<p class="nt key"><b>Key idea:</b> default: optOut is how you avoid updating the policy every time a new service comes out.</p>
+<pre><code>aws organizations describe-effective-policy --policy-type AISERVICES_OPT_OUT_POLICY --target-id 111122223333</code></pre></section>
+<section class="st"><h3><span>Step 8 · Trade-off</span>Trade-off: what happens when you opt out</h3>
+<p>When you opt out, the service deletes the historical content it had stored to improve the service. Content it needs to provide the service to you is not deleted.</p>
+<p>The preference is recorded in every Region where those services operate, even the disabled ones.</p>
+<p class="nt warn"><b>Watch out:</b> If a team relied on that improvement (for example, for personalization), coordinate first: deleted history does not come back.</p></section>
+<section class="st"><h3><span>Step 9 · Summary</span>Summary: data protection from the organization</h3>
+<p>Backup ensures data can be recovered; AI opt-out decides whether AWS can use it to improve its services. Both are defined once and inherited.</p>
+
+<table><thead><tr><th>Policy</th><th>Key</th><th>Watch out</th></tr></thead><tbody><tr><td>Backup</td><td>Root with the baseline, OUs with tweaks</td><td>Incomplete effective = no backup; vault and role in each account</td></tr><tr><td>AI opt-out</td><td>default: optOut on the Root</td><td>Deletes history; exact capitalization</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#backupia-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/declarativas/" rel="prev">Previous lesson: Declarative policies: configure instead of chasing APIs</a></nav>
+</main>
+</body>
+</html>

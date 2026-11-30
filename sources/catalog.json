@@ -23,8 +23,8 @@
       "BACKUP_POLICY": {
         "name": "Backup policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "backupia"
       },
       "TAG_POLICY": {
         "name": "Tag policies",
@@ -41,8 +41,8 @@
       "AISERVICES_OPT_OUT_POLICY": {
         "name": "AI services opt-out policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "backupia"
       },
       "SECURITYHUB_POLICY": {
         "name": "Security Hub policies",

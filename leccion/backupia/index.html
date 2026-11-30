@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backup y exclusión de IA: dos declarativas clave — Cloud Learner</title>
+<meta name="description" content="Respaldar los datos de todas las cuentas sin depender de cada equipo, y decidir en un solo lugar si los servicios de IA de AWS pueden usar tu contenido. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/backupia/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/backupia/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/backupia/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Backup y exclusión de IA: dos declarativas clave">
+<meta property="og:description" content="Respaldar los datos de todas las cuentas sin depender de cada equipo, y decidir en un solo lugar si los servicios de IA de AWS pueden usar tu contenido.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/backupia/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Backup y exclusión de IA: dos declarativas clave">
+<meta name="twitter:description" content="Respaldar los datos de todas las cuentas sin depender de cada equipo, y decidir en un solo lugar si los servicios de IA de AWS pueden usar tu contenido.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Backup y exclusión de IA: dos declarativas clave","description":"Respaldar los datos de todas las cuentas sin depender de cada equipo, y decidir en un solo lugar si los servicios de IA de AWS pueden usar tu contenido.","url":"https://hsitadm.github.io/cloud-learner/leccion/backupia/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Políticas declarativas · <a href="../../en/lesson/backupia/" hreflang="en">English version</a></p>
+<h1>Backup y exclusión de IA: dos declarativas clave</h1>
+<p class="lede">Respaldar los datos de todas las cuentas sin depender de cada equipo, y decidir en un solo lugar si los servicios de IA de AWS pueden usar tu contenido.</p>
+<p class="chips"><span>11 min</span><span>Intermedio</span><span>9 pasos</span></p>
+<a class="cta" href="../../?lang=es#backupia-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver por qué el backup no puede depender de cada equipo</li><li>Conocer las partes de una política de backup</li><li>Definir la base en el Root y ajustar por OU</li><li>Evitar políticas efectivas incompletas</li><li>Excluirte de los servicios de IA, también de los futuros</li><li>Saber qué pasa al excluirte</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Cada equipo decide su backup… o se olvida</h3>
+<p>En la cuenta dev nadie configuró backups de las tablas de DynamoDB. En prod sí, pero nadie sabe con qué frecuencia ni en qué regiones.</p>
+<p>El día que alguien borra una tabla por error, el backup es lo único que importa.</p>
+<p class="nt warn"><b>Atención:</b> Si el backup depende de que cada equipo se acuerde, en algún lugar va a faltar.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Una política de backup arma el plan completo</h3>
+<p>Una política de backup combina en JSON lo mismo que un plan de AWS Backup: rules (cuándo respaldar y en qué vault guardar), regions (dónde) y selections (qué recursos, por etiqueta, y el rol de IAM que usa AWS Backup).</p>
+<p>Organizations combina las políticas del Root, las OUs y la cuenta en una política de backup efectiva que le dice a AWS Backup qué respaldar en esa cuenta.</p>
+
+<table><thead><tr><th>Elemento</th><th>Obligatorio</th><th>Para qué</th></tr></thead><tbody><tr><td>rules</td><td>Sí</td><td>Frecuencia, ventana y vault</td></tr><tr><td>regions</td><td>Sí</td><td>Regiones protegidas</td></tr><tr><td>selections</td><td>Sí</td><td>Recursos (por etiqueta) y rol de IAM</td></tr><tr><td>advanced_backup_settings</td><td>No</td><td>Opciones especiales, como VSS en Windows</td></tr></tbody></table></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Solución: la base en el Root, ajustes por OU</h3>
+<p>En el Root defines que todas las tablas de DynamoDB se respaldan, con una frecuencia por defecto. En cada OU se ajusta lo que haga falta: por ejemplo, la OU de desarrollo una vez por semana y la de producción una vez por día.</p>
+<p>Las cuentas nuevas heredan el backup apenas entran a la OU.</p>
+<p class="nt key"><b>Idea clave:</b> El backup deja de ser una tarea de cada equipo y pasa a ser una propiedad de la organización.</p>
+<pre><code>aws organizations describe-effective-policy --policy-type BACKUP_POLICY --target-id 111122223333</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Trade-off</span>Trade-off: una política efectiva incompleta no respalda nada</h3>
+<p>Se pueden escribir políticas parciales (por ejemplo, rules y regions en el Root y selections en la OU). Pero si la política efectiva de una cuenta queda sin algún elemento obligatorio, AWS Backup la considera inválida y no respalda esos recursos.</p>
+<p>Además, el rol de IAM y los vaults tienen que existir en cada cuenta y en cada región antes de que el plan corra. AWS recomienda crearlos con CloudFormation StackSets.</p>
+<p class="nt warn"><b>Atención:</b> Una política que “se ve bien” en el Root puede no respaldar nada en una cuenta a la que le falta el vault o el rol.</p></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Políticas completas y operadores de control</h3>
+<p>La alternativa que propone AWS: que cada política de backup sea completa y válida por sí sola, con valores por defecto arriba, y usar los operadores de control de hijos para decidir qué se puede cambiar abajo.</p>
+<p>Por ejemplo, el Root permite solo @@assign: la OU puede cambiar la frecuencia, pero la cuenta no puede quitar la selección con @@remove.</p>
+<p class="nt good"><b>Bueno saber:</b> Pruébalo en el simulador de herencia declarativa: escribe el Root, la OU y la cuenta, y mira la política efectiva.</p></section>
+<section class="st"><h3><span>Paso 6 · Contexto</span>Los servicios de IA pueden usar tu contenido</h3>
+<p>Los servicios de IA de AWS pueden usar y guardar contenido de los clientes para mejorar el servicio: resolver problemas, medir el rendimiento o entrenar modelos. Para eso, el contenido puede guardarse en otra región.</p>
+<p>Muchas empresas, por cumplimiento o privacidad, necesitan excluirse en todas sus cuentas.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Solución: excluirse en el Root, también de lo que venga</h3>
+<p>Una política de exclusión de servicios de IA en el Root con default en optOut excluye a toda la organización de todos los servicios de IA, incluidos los que AWS lance en el futuro.</p>
+<p>Puedes fijar un servicio con @@operators_allowed_for_child_policies en @@none (por ejemplo, comprehend) y hacer excepciones con optIn (por ejemplo, rekognition) que las OUs pueden cambiar. Ojo: los valores distinguen mayúsculas y minúsculas.</p>
+<p class="nt key"><b>Idea clave:</b> default: optOut es la forma de no tener que actualizar la política cada vez que sale un servicio nuevo.</p>
+<pre><code>aws organizations describe-effective-policy --policy-type AISERVICES_OPT_OUT_POLICY --target-id 111122223333</code></pre></section>
+<section class="st"><h3><span>Paso 8 · Trade-off</span>Trade-off: qué pasa al excluirte</h3>
+<p>Al excluirte, el servicio borra el contenido histórico que había guardado para mejorar el servicio. El contenido que necesita para darte el servicio no se borra.</p>
+<p>La preferencia se registra en todas las regiones donde operan esos servicios, incluso en las que están desactivadas.</p>
+<p class="nt warn"><b>Atención:</b> Si un equipo dependía de esa mejora (por ejemplo, para personalización), coordinalo antes: el historial borrado no vuelve.</p></section>
+<section class="st"><h3><span>Paso 9 · Resumen</span>Resumen: protección de datos desde la organización</h3>
+<p>Backup asegura que los datos se puedan recuperar; la exclusión de IA decide si AWS puede usarlos para mejorar sus servicios. Las dos se definen una vez y se heredan.</p>
+
+<table><thead><tr><th>Política</th><th>Clave</th><th>Cuidado</th></tr></thead><tbody><tr><td>Backup</td><td>Root con la base, OUs con ajustes</td><td>Efectiva incompleta = sin backup; vault y rol en cada cuenta</td></tr><tr><td>Exclusión de IA</td><td>default: optOut en el Root</td><td>Borra el historial; mayúsculas exactas</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#backupia-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/declarativas/" rel="prev">Lección anterior: Políticas declarativas: configurar sin perseguir APIs</a></nav>
+</main>
+</body>
+</html>

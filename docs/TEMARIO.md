@@ -34,9 +34,8 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 | Lección / tipo (API) | Estado | Qué enseña |
 |---|---|---|
 | `declarativas` Políticas declarativas | ✅ | SCP/RCP vs declarativas, los 13 tipos, EC2 (IMDSv2, AMIs, VPC BPA) y su riesgo, operadores de herencia, bloquear a los hijos, tag policies con `enforced_for`, Bedrock con Guardrails, despegar |
-| `BACKUP_POLICY` | Planificada | Planes de backup en toda la organización |
+| `backupia` Backup y exclusión de IA | ✅ | Partes de la política de backup, base en el Root y ajustes por OU, política efectiva incompleta, vault y rol en cada cuenta; exclusión de IA con `default: optOut`, servicios fijados y qué se borra |
 | `S3_POLICY` | Planificada | Configuración de S3 a escala |
-| `AISERVICES_OPT_OUT_POLICY` | Planificada | Exclusión del uso de datos por servicios de IA |
 | `CHATBOT_POLICY` | Planificada | Acceso desde Slack y Microsoft Teams |
 | `SECURITYHUB_POLICY`, `SECURITYHUB_CSPM_POLICY`, `INSPECTOR_POLICY`, `GUARDDUTY_POLICY` | Planificada | Servicios de seguridad centralizados |
 | `UPGRADE_ROLLOUT_POLICY` | Planificada | Actualizaciones automáticas escalonadas |
