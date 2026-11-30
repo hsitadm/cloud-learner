@@ -50,10 +50,15 @@ El sitio también abre directo desde el disco (`index.html`).
 
 ## Créditos y licencia
 
-El motor de diagramas viene de [Kubernetes Visual](https://github.com/andrentfs/kubernetes-visual), de André Luiz, bajo licencia MIT; el código de este repositorio también es MIT ([LICENSE](LICENSE)). AWS y sus servicios son marcas de Amazon.com, Inc.; este proyecto es independiente y no está afiliado a AWS.
+Creado por **Manchola** — [LinkedIn](https://www.linkedin.com/in/hector-sandoval-78197178).
+
+- **Contenido** (textos, diagramas, temario): [CC BY 4.0](LICENSE-CONTENT.md). Puedes reutilizarlo dando crédito así: “Cloud Learner, por Manchola — https://www.linkedin.com/in/hector-sandoval-78197178”.
+- **Código**: [MIT](LICENSE). El motor de diagramas viene de [Kubernetes Visual](https://github.com/andrentfs/kubernetes-visual), de André Luiz, también MIT. AWS y sus servicios son marcas de Amazon.com, Inc.; este proyecto es independiente y no está afiliado a AWS.
 
 ---
 
 ## English
 
 Learn the cloud **by seeing it**: animated, step-by-step isometric diagrams. First module: **AWS Cloud Governance** (AWS Organizations and its policies). Spanish is the default language; switch with **ES/EN**. A weekly workflow checks official sources and opens a PR proposing what to add, review or retire. Run `make test` to test and `make watch` to check the sources.
+
+Created by Manchola ([LinkedIn](https://www.linkedin.com/in/hector-sandoval-78197178)). Content: [CC BY 4.0](LICENSE-CONTENT.md), credited as “Cloud Learner, by Manchola — https://www.linkedin.com/in/hector-sandoval-78197178”. Code: [MIT](LICENSE).

@@ -31,7 +31,7 @@ function page(lang, id, i, { order, S, TXT }) {
   const desc = `${L.lede} ${s.desc}`.trim();
   const app = `${UP[lang]}?lang=${lang}#${id}-1`;
   const nav = (k, label) => k >= 0 && k < order.length ? `<a href="${UP[lang]}${PATH[lang](order[k])}" rel="${k < i ? 'prev' : 'next'}">${label}: ${esc(T.les[order[k]].t)}</a>` : '';
-  const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: L.t, description: L.lede, url, inLanguage: s.htmlLang, isAccessibleForFree: true, timeRequired: `PT${sc.min}M`, educationalLevel: T.lv[sc.lvl], learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: 'Cloud Learner', url: BASE } };
+  const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: L.t, description: L.lede, url, inLanguage: s.htmlLang, isAccessibleForFree: true, timeRequired: `PT${sc.min}M`, educationalLevel: T.lv[sc.lvl], learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: 'Cloud Learner', url: BASE }, author: { '@type': 'Person', name: 'Manchola', url: 'https://www.linkedin.com/in/hector-sandoval-78197178' }, license: 'https://creativecommons.org/licenses/by/4.0/' };
   const steps = L.steps.map((st, k) => `<section class="st"><h3><span>${s.step} ${k + 1} · ${esc(T.kinds[sc.steps[k].k] || '')}</span>${esc(st.h)}</h3>
 ${(st.p || []).map(p => `<p>${esc(p)}</p>`).join('\n')}
 ${['key', 'good', 'warn'].filter(f => st[f]).map(f => `<p class="nt ${f}"><b>${s[f]}:</b> ${esc(st[f])}</p>`).join('\n')}${st.tbl ? `\n<table><thead><tr>${st.tbl.h.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${st.tbl.r.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}${sc.steps[k].cmd ? `\n<pre><code>${esc(sc.steps[k].cmd)}</code></pre>` : ''}</section>`).join('\n');
@@ -42,6 +42,7 @@ ${['key', 'good', 'warn'].filter(f => st[f]).map(f => `<p class="nt ${f}"><b>${s
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+<meta name="author" content="Manchola">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="${STR.es.htmlLang}" href="${BASE + PATH.es(id)}">

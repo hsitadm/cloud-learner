@@ -6,4 +6,4 @@
 - **Motor de actualización:** `scripts/watch-sources.mjs` propone; no cambia lecciones. Al trabajar un PR de "Revisión de fuentes", resuelve cada punto (escribir, ajustar, retirar o descartar con motivo) y deja `catalog.json` coherente.
 - **Lecciones:** escenas en `data/scenes.js` (sin texto, usa `tl()`), textos en `i18n/*.js`, mismo número de pasos y leyendas. Después de cambiar lecciones: `node scripts/gen-lesson-pages.mjs` y `npm test`. El E2E falla si una flecha atraviesa un bloque.
 - Estilo del texto: frases cortas, ejemplos concretos, una idea por paso, sin jerga innecesaria; los nombres de servicios y APIs van tal cual en inglés.
-- Créditos: el motor viene de Kubernetes Visual (MIT, André Luiz). Mantener el aviso en `LICENSE`.
+- Créditos y licencias: contenido CC BY 4.0 (`LICENSE-CONTENT.md`, crédito “Cloud Learner, por Manchola” con enlace a su LinkedIn); código MIT (`LICENSE`), con el aviso del motor original (Kubernetes Visual, André Luiz). No quitar ninguno de los dos.
