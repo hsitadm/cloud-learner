@@ -17,9 +17,17 @@ La fuente de verdad del estado de cada tema es [`sources/catalog.json`](../sourc
 | Lección | Estado | Qué enseña |
 |---|---|---|
 | `scp` SCP: el techo de permisos | ✅ | IAM ∩ SCP, FullAWSAccess, Allow en cada nivel, Deny gana, lista de denegación vs. de permitidos, a quién no afectan, cómo probar |
-| RCP: el techo de los recursos | Planificada | Perímetro de datos: quién de afuera puede usar tus recursos; SCP + RCP juntas |
+| `rcp` RCP: el techo de los recursos | ✅ | RCPFullAWSAccess, solo Deny, perímetro de datos con `aws:PrincipalOrgID`, HTTPS obligatorio, servicios soportados, SCP vs RCP |
 
-## Módulo 03 · Políticas declarativas
+## Módulo 03 · SCP en la práctica
+
+| Lección | Estado | Qué enseña |
+|---|---|---|
+| `recetas` SCP en la práctica: recetas y riesgos | ✅ | Incidente de llave expuesta; recetas del repositorio oficial [aws-samples/service-control-policy-examples](https://github.com/aws-samples/service-control-policy-examples): regiones (con servicios globales y variante CRIS), tipos de instancia por OU, sin llaves de IAM de larga duración, modelos aprobados de Bedrock y llaves de API LONG_TERM, proteger la organización y la seguridad; cómo desplegar sin bloquearse |
+| Perímetro de datos completo | Planificada | SCP + RCP + políticas de VPC endpoints ([aws-samples/data-perimeter-policy-examples](https://github.com/aws-samples/data-perimeter-policy-examples)) |
+| Usuario root centralizado | Planificada | Gestión centralizada del acceso root de las cuentas miembro |
+
+## Módulo 04 · Políticas declarativas
 
 Tienen otra herencia: operadores `@@assign`, `@@append`, `@@remove` y la **política efectiva** por cuenta. Afectan también a la cuenta de administración.
 
@@ -38,9 +46,13 @@ Tienen otra herencia: operadores `@@assign`, `@@append`, `@@remove` y la **polí
 | `UPGRADE_ROLLOUT_POLICY` | Actualizaciones automáticas escalonadas |
 | `NETWORK_SECURITY_DIRECTOR_POLICY` | Aparece en la API pero todavía no en la guía del usuario: confirmar antes de escribir |
 
-## Módulo 04 · Casos reales (planificado)
+## Módulo 05 · Casos reales (planificado)
 
 Bloquear regiones, proteger la línea base de seguridad, perímetro de datos con RCP, etiquetado obligatorio, errores comunes (bloquearse a uno mismo, romper roles vinculados a servicios).
+
+## Ponte a prueba
+
+Cada lección termina con escenarios de opción múltiple, con explicación de por qué (`quiz` en `i18n/es.js` y `i18n/en.js`). La paridad ES/EN verifica que las respuestas coincidan.
 
 ## Ejercicios (planificado)
 

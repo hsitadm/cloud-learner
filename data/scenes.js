@@ -30,6 +30,20 @@ const G={dev:b=>blk('dev',...at(-11,-14),'orange','dev',{ic:'user',s:2,h:30,b:b?
  mg:b=>blk('mg',...at(5,-1),'orange',tl('mgmt'),{ic:'acct',s:2,h:30,b:b?b:null})};
 const CH=(bad)=>{const f=[['dev','gr',1],['gr','go',1],['go','ga',1]];if(bad==='ou')f[1][3]='bad';return f};
 
+/* Cadena de la RCP: la solicitud llega a un recurso y se evalúan las RCP de la organización DUEÑA del recurso. */
+const RC={ext:b=>blk('ext',...at(-11,-6),'red',tl('external'),{ic:'user',s:2,h:30,b:b?b:null}),
+ dev:b=>blk('dev',...at(-11,-22),'orange','dev',{ic:'user',s:2,h:30,b:b?b:null}),
+ s3:b=>blk('s3',...at(31,-14),'yellow','S3 bucket',{ic:'db',s:2,h:32,b:b?b:null}),
+ ec2:b=>blk('ec2',...at(31,-26),'grey','EC2',{ic:'srv',s:1.8,h:28,b:b?b:null}),
+ key:b=>blk('key',...at(31,-3),'green','KMS',{ic:'key',s:1.8,h:28,b:b?b:null})};
+const RCH=(who,bad)=>[[who,'gr',1,bad],['gr','go',1,bad],['go','ga',1,bad],['ga','s3',1,bad]].map(f=>f[3]?f:f.slice(0,3));
+
+/* Recetas: quien pide → Root → OU → cuenta → destinos a la derecha (arriba, medio, abajo). */
+const RX={atk:b=>blk('atk',...at(-11,-14),'red',tl('attacker'),{ic:'key',s:2,h:30,b:b?b:null}),
+ dev:b=>blk('dev',...at(-11,-14),'orange','dev',{ic:'user',s:2,h:30,b:b?b:null}),
+ t:(id,pos,lb,c,ic,b)=>blk(id,...at(31,pos==='up'?-28:pos==='dn'?0:-14),c,lb,{ic,s:1.8,h:28,b:b?b:null})};
+const RXC=(who,bad)=>[[who,'gr',1],['gr','go',1],['go','ga',1]].map((f,i)=>bad===i?[...f,'bad']:f);
+
 return {
 /* ---------- Lección 1: la organización ---------- */
 org:{min:9,lvl:'beg',mod:0,steps:[
@@ -62,6 +76,35 @@ scp:{min:12,lvl:'beg',mod:1,steps:[
 {k:'tradeoff',s:()=>({e:[G.mg([tl('noScp'),'bad']),G.dev(),G.root(['DenyOtherRegions','bad']),G.ou(),G.acc(),G.r1(),G.r2(['✓','bad'])],f:[...CH(),['ga','r1',1],['mg','r2',2,'bad']]})},
 {k:'conceito',cmd:'aws iam generate-organizations-access-report --entity-path o-a1b2c3/r-ab12/ou-ab12-work',s:()=>({e:[G.dev(),G.root(['FullAWSAccess','ok']),blk('go',...at(9,-14),'violet','OU Test',{ic:'ou',s:2,h:32,b:[tl('newScp')]}),G.acc(['FullAWSAccess','ok'],'sandbox'),G.r1(),G.r2()],f:[...CH(),['ga','r1',1],['ga','r2',1]]})},
 {k:'resumo',s:()=>({e:[G.dev(['IAM']),G.root(['FullAWSAccess','ok']),G.ou(['DenyOtherRegions','bad']),G.acc(['FullAWSAccess','ok']),G.r1(['✓','ok']),G.r2(['Deny','bad'])],f:[...CH(),['ga','r1',1],['ga','r2',1,'bad']]})}
+]},
+/* ---------- Lección 3: RCP ---------- */
+rcp:{min:12,lvl:'int',mod:1,steps:[
+{k:'contexto',cmd:'aws s3api get-bucket-policy --bucket loja-datos',s:()=>({e:[RC.dev(),RC.ext([tl('partner')]),RC.s3(['bucket policy'])],f:[['dev','s3',1],['ext','s3',1]]})},
+{k:'problema',s:()=>({e:[RC.dev(),RC.ext(['Principal: *','bad']),RC.s3([tl('exposed'),'bad']),G.acc(['SCP'])],f:[['ext','s3',2,'bad'],['dev','ga',1]]})},
+{k:'conceito',s:()=>({e:[RC.dev(),RC.ext(),G.root(['RCP']),G.ou(['RCP']),G.acc(['RCP']),RC.s3()],l:[['gr','go'],['go','ga'],['ga','s3']]})},
+{k:'conceito',cmd:'aws organizations list-policies --filter RESOURCE_CONTROL_POLICY',s:()=>({e:[RC.dev(),RC.ext(),G.root(['RCPFullAWSAccess','ok']),G.ou(['RCPFullAWSAccess','ok']),G.acc(['RCPFullAWSAccess','ok']),RC.s3()],f:[...RCH('dev'),['ext','gr',1]]})},
+{k:'solucao',cmd:'aws organizations attach-policy --policy-id p-dataperimeter --target-id r-ab12',s:()=>({e:[RC.dev(['aws:PrincipalOrgID ✓','ok']),RC.ext(['aws:PrincipalOrgID ✗','bad']),G.root(['DenyOutsideOrg','bad']),G.ou(),G.acc(),RC.s3(['✓','ok'])],f:[...RCH('dev'),['ext','gr',2,'bad']]})},
+{k:'conceito',s:()=>({e:[RC.dev(),RC.ext(['root user','bad']),G.root(['RCPFullAWSAccess','ok']),G.ou(['DenyOutsideOrg','bad']),G.acc(),RC.s3()],f:[...RCH('dev'),['ext','gr',1],['gr','go',1,'bad']]})},
+{k:'conceito',s:()=>({e:[RC.dev(),G.root(['DenyOutsideOrg','bad']),G.ou(),G.acc(),RC.s3(['RCP ✓','ok']),RC.key(['RCP ✓','ok']),RC.ec2([tl('noRcp')])],f:[...RCH('dev'),['ga','key',1],['ga','ec2',1]]})},
+{k:'solucao',s:()=>({e:[RC.dev(['HTTP','bad']),G.root(['DenyInsecure','bad']),G.ou(),G.acc(),RC.s3()],f:[['dev','gr',2,'bad']]})},
+{k:'tradeoff',s:()=>({e:[G.mg(['S3']),RC.dev(['service-linked role']),G.root(['DenyOutsideOrg','bad']),G.ou(),G.acc(),RC.s3(['✓','ok']),RC.key(['AWS managed key'])],f:[...RCH('dev'),['ga','key',1]]})},
+{k:'conceito',s:()=>({e:[RC.dev(),RC.ext(),G.root(['RCPFullAWSAccess','ok']),blk('go',...at(9,-14),'violet','OU Test',{ic:'ou',s:2,h:32,b:[tl('newRcp')]}),G.acc(null,'sandbox'),RC.s3()],f:[...RCH('dev'),['ext','gr',1]]})},
+{k:'resumo',s:()=>({e:[RC.dev(['SCP: '+tl('yourIds')]),RC.ext(['RCP: '+tl('yourRes')]),G.root(['SCP · RCP']),G.ou(),G.acc(),RC.s3(['✓','ok'])],f:[...RCH('dev'),['ext','gr',1,'bad']]})}
+]},
+/* ---------- Lección 4: SCP en la práctica ---------- */
+recetas:{min:15,lvl:'int',mod:2,steps:[
+{k:'contexto',s:()=>({e:[RX.atk(['AKIA…','bad']),G.acc([tl('leaked')]),RX.t('r1','up','us-east-1','green','region'),RX.t('big','mid','p5.48xlarge','red','srv',['GPU × 8','bad']),RX.t('r2','dn','sa-east-1','red','region',[tl('unused'),'bad'])],f:[['atk','ga',2,'bad'],['ga','big',2,'bad'],['ga','r2',2,'bad']]})},
+{k:'conceito',s:()=>({e:[RX.atk(['AKIA…','bad']),G.root(['SCP']),G.ou(['SCP']),G.acc(['SCP']),RX.t('r1','up','us-east-1','green','region'),RX.t('big','mid','p5.48xlarge','grey','srv'),RX.t('r2','dn','sa-east-1','grey','region')],f:RXC('atk')})},
+{k:'solucao',cmd:'aws organizations attach-policy --policy-id p-regions --target-id r-ab12',s:()=>({e:[RX.dev(),G.root(['DenyOtherRegions','bad']),G.ou(),G.acc(),RX.t('r1','up','us-east-1','green','region',['✓','ok']),RX.t('iam','mid','IAM','blue','key',['global ✓','ok']),RX.t('r2','dn','sa-east-1','red','region',['Deny','bad'])],f:[...RXC('dev'),['ga','r1',1],['ga','iam',1],['ga','r2',1,'bad']]})},
+{k:'tradeoff',s:()=>({e:[RX.dev(),G.root(['DenyOtherRegions','bad']),G.ou(),G.acc(),RX.t('cf','up','CloudFront','yellow','globe',['NotAction','ok']),RX.t('iam','mid','IAM','blue','key',['NotAction','ok']),RX.t('br','dn','Bedrock CRIS','violet','loop',['?','bad'])],f:[...RXC('dev'),['ga','cf',1],['ga','iam',1],['ga','br',1,'bad']]})},
+{k:'solucao',cmd:'aws ec2 run-instances --instance-type p5.48xlarge --image-id ami-0abc',s:()=>({e:[RX.dev(),G.root(),G.ou(['DenyLargeInstances','bad']),G.acc(),RX.t('sm','up','t3.medium','green','srv',['✓','ok']),RX.t('big','mid','p5.48xlarge','red','srv',['Deny','bad']),RX.t('x','dn','u-24tb1.metal','red','srv',['Deny','bad'])],f:[...RXC('dev'),['ga','sm',1],['ga','big',1,'bad'],['ga','x',1,'bad']]})},
+{k:'tradeoff',s:()=>({e:[blk('dev',...at(-11,-14),'orange','ML',{ic:'user',s:2,h:30,b:['g6.12xlarge']}),G.root(),blk('go',...at(9,-14),'violet','OU ML',{ic:'ou',s:2,h:32,b:[tl('ownPolicy'),'ok']}),G.acc(null,'ml'),RX.t('gpu','mid','g6.12xlarge','green','srv',['✓','ok']),RX.t('asg','up','Auto Scaling','blue','loop',[tl('checkTypes')])],f:[...RXC('dev'),['ga','gpu',1],['ga','asg',1]]})},
+{k:'solucao',s:()=>({e:[RX.atk(['iam:CreateAccessKey','bad']),G.root(['DenyIAMUserActions','bad']),G.ou(),G.acc(),RX.t('sso','up','IAM Identity Center','green','user',[tl('tempCreds'),'ok']),RX.t('ak','mid','access key','red','key',['Deny','bad']),RX.t('br','dn','break-glass','orange','lock',['ArnNotLike','ok'])],f:[['atk','gr',2,'bad'],['ga','sso',1]]})},
+{k:'solucao',s:()=>({e:[RX.dev(),G.root(),G.ou(['DenyUnapprovedModels','bad']),G.acc(),RX.t('m1','up',tl('approved'),'green','loop',['✓','ok']),RX.t('m2','mid',tl('unapproved'),'red','loop',['NotResource','bad']),RX.t('k','dn','API key','red','key',['LONG_TERM','bad'])],f:[...RXC('dev'),['ga','m1',1],['ga','m2',1,'bad'],['ga','k',1,'bad']]})},
+{k:'tradeoff',s:()=>({e:[RX.dev([tl('newModel')]),G.root(),G.ou(['DenyUnapprovedModels','bad']),G.acc(),RX.t('m1','up',tl('approved'),'green','loop',['✓','ok']),RX.t('m3','mid',tl('newModel'),'yellow','loop',[tl('waitApproval'),'bad']),RX.t('pr','dn','inference profile','violet','loop',['ARN?'])],f:[...RXC('dev'),['ga','m1',1],['ga','m3',1,'bad'],['ga','pr',1]]})},
+{k:'solucao',cmd:'aws organizations leave-organization',s:()=>({e:[RX.atk(['admin','bad']),G.root(['DenyLeaveOrg · DenyStopLogging','bad']),G.ou(),G.acc(),RX.t('org','up','Organizations','violet','org',['LeaveOrganization','bad']),RX.t('trail','mid','CloudTrail','yellow','log',['StopLogging','bad']),RX.t('gd','dn','GuardDuty','green','shield',['Delete*','bad'])],f:[['atk','gr',2,'bad']]})},
+{k:'tradeoff',s:()=>({e:[RX.dev(),G.root(['FullAWSAccess','ok']),blk('go',...at(9,-14),'violet','OU Test',{ic:'ou',s:2,h:32,b:[tl('newScp')]}),G.acc(null,'sandbox'),RX.t('br','up','break-glass','orange','lock',[tl('exempt'),'ok']),RX.t('ct','mid','CloudTrail','yellow','log',['AccessDenied']),RX.t('iac','dn','IaC · git','blue','log',[tl('reviewed'),'ok'])],f:[...RXC('dev'),['ga','ct',1]]})},
+{k:'resumo',s:()=>({e:[RX.dev(),G.root(['Regions · IAM · Org','bad']),G.ou(['Instances · Bedrock','bad']),G.acc(),RX.t('r1','up','us-east-1','green','region',['✓','ok']),RX.t('sm','mid','t3.medium','green','srv',['✓','ok']),RX.t('m1','dn',tl('approved'),'green','loop',['✓','ok'])],f:[...RXC('dev'),['ga','r1',1],['ga','sm',1],['ga','m1',1]]})}
 ]}
 };};
-window.LESSON_ORDER=['org','scp'];
+window.LESSON_ORDER=['org','scp','rcp','recetas'];

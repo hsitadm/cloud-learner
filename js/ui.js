@@ -52,6 +52,17 @@ function openFly(mi,focus=true){
  if(focus)(f.querySelector('.les.on')||f.querySelector('.les')).focus({preventScroll:true});
 }
 function closeFly(back){const f=$('#fly');if(!f||f.hidden)return;f.hidden=true;const mi=FLY;FLY=-1;document.querySelectorAll('#rail .rb[data-m]').forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false')});if(back)$(`#rail .rb[data-m="${mi}"]`)?.focus({preventScroll:true})}
+
+/* ---------- Ponte a prueba: escenarios al final de cada lección ---------- */
+let QA={};try{QA=JSON.parse(localStorage.getItem('cl-quiz')||'{}')}catch(e){}
+function renderQuiz(les,show){const C=$('#check'),Q=les.quiz;if(!C)return;C.hidden=!(show&&Q&&Q.length);if(C.hidden)return;
+ const ans=QA[les.id]||{},n=Q.length,done=Object.keys(ans).length,c=Q.filter((q,i)=>ans[i]===q.ok).length;
+ C.innerHTML=`<h3>${esc(U_('qT'))}<span class="qsc">${done?esc(U_('qScore').replace('{c}',c).replace('{n}',n)):''}</span></h3><p class="qlede">${esc(U_('qLede'))}</p>`+
+  Q.map((q,i)=>{const a=ans[i],has=a!=null;return`<div class="qq${has?(a===q.ok?' ok':' bad'):''}"><p class="qn"><b>${i+1}.</b> ${esc(q.q)}</p><div class="qo">${q.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}" ${has?'disabled':''} class="${has&&j===q.ok?'right':''}${has&&j===a&&a!==q.ok?' wrong':''}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div>${has?`<p class="qe"><b>${esc(U_(a===q.ok?'qRight':'qWrong'))}</b> ${esc(q.e)}</p>`:''}</div>`}).join('')+
+  (done?`<button type="button" class="lk qr" data-qr="1">${esc(U_('qRetry'))}</button>`:'')}
+$('#check').addEventListener('click',e=>{const les=L[cur[0]],b=e.target.closest('button[data-q]');
+ if(b){(QA[les.id]=QA[les.id]||{})[+b.dataset.q]=+b.dataset.o}else if(e.target.closest('[data-qr]')){delete QA[les.id]}else return;
+ try{localStorage.setItem('cl-quiz',JSON.stringify(QA))}catch(err){}renderQuiz(les,true)});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const SV_SPARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
@@ -70,7 +81,7 @@ function show(){PEND=null;const hv=location.hash.slice(1);setView('learn');$('#s
  const inMod=L.filter(l=>l.mod===les.mod),pos=inMod.indexOf(les)+1;
  $('#crumb').innerHTML=`0${les.mod+1}. ${TX().mods[les.mod]} <span style="margin:0 6px">/</span> <b>${U_('lesson')} ${pos} ${U_('of')} ${inMod.length}</b>`;
  $('#title').textContent=les.title;$('#lede').textContent=les.lede;
- $('#chips').innerHTML=`<span class="chip a">◷ ${les.min} min</span><span class="chip b">▮ ${les.lvl}</span><span class="chip c">☰ ${les.steps.length} ${U_('steps')}</span>`+'';
+ $('#chips').innerHTML=`<span class="chip a">◷ ${les.min} min</span><span class="chip b">▮ ${les.lvl}</span><span class="chip c">☰ ${les.steps.length} ${U_('steps')}</span>`+(les.quiz?`<a class="chip q" href="#${les.id}-${les.steps.length}">✓ ${les.quiz.length} · ${esc(U_('qGo'))}</a>`:'');
  $('#mets').innerHTML=les.ml.map((lb,i)=>{let v=st.m[i]||'—',t='';if(v[0]==='!'){t='bad';v=v.slice(1)}else if(v[0]==='+'){t='ok';v=v.slice(1)}return`<div class="met ${t}"><small>${micon(lb)}${esc(lb)}</small><b>${esc(v)}</b></div>`}).join('');
  $('#trkn').textContent=`${U_('step')} ${si+1} ${U_('of')} ${les.steps.length}`;
  const dots=$('#dots');dots.innerHTML=les.steps.map((s,i)=>`<div class="dot ${i===si?'on':i<si?'past':''}"><button type="button" data-s="${i}" aria-label="${U_('step')} ${i+1}: ${esc(s.n)}">${i+1}</button><em>${esc(s.n)}</em></div>`).join('');
@@ -83,7 +94,7 @@ function show(){PEND=null;const hv=location.hash.slice(1);setView('learn');$('#s
   (st.chg?`<div class="chg"><small>${U_('changed')}</small><ul>${st.chg.map(([s,t])=>`<li><i class="${s==='+'?'p':s==='-'?'m':'t'}">${s==='~'?'↝':s}</i>${esc(t)}</li>`).join('')}</ul></div>`:'')+
   (st.cmd?`<div class="cmd"><code>${esc(st.cmd)}</code>${window.K8STERM&&K8STERM.has(les.id)?`<button type="button" id="runT" title="${esc(K8STERM.T().run)}">▶</button>`:''}<button type="button" id="copy">${U_('copy')}</button></div>`:'');
  requestAnimationFrame(fitDia);
- $('#cap').innerHTML=st.c?`<small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>${U_('inDiagram')}</small>${esc(st.c)}`:'';$('#learn').innerHTML=les.goals.map(([g,at])=>`<li class="${si+1>=at?'ok':''}"><i>${si+1>=at?'✓':''}</i>${esc(g)}</li>`).join('');
+ $('#cap').innerHTML=st.c?`<small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>${U_('inDiagram')}</small>${esc(st.c)}`:'';renderQuiz(les,si===les.steps.length-1);$('#learn').innerHTML=les.goals.map(([g,at])=>`<li class="${si+1>=at?'ok':''}"><i>${si+1>=at?'✓':''}</i>${esc(g)}</li>`).join('');
  const last=si===les.steps.length-1,end=last&&li===L.length-1,nl=end?U_('end'):last?`${U_('nextLesson')}: ${L[li+1].title}`:`${U_('next')}: ${les.steps[si+1].n}`;
  ['#prev','#prev2'].forEach(q=>$(q).disabled=li===0&&si===0);['#next','#next2'].forEach(q=>$(q).disabled=end);
  $('#nextL').textContent=nl;$('#nextL2').textContent=nl;

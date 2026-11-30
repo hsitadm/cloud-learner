@@ -83,6 +83,30 @@
           ]
         }
       ]
+    },
+    "rcp-evaluation": {
+      "hash": "1b338e0c17f10b4e",
+      "chars": 2884
+    },
+    "rcp-syntax": {
+      "hash": "f29fb7c7bc3b4c47",
+      "chars": 7752
+    },
+    "scp-examples-index": {
+      "hash": "c268993fa7a46cb7",
+      "chars": 8108
+    },
+    "scp-example-regions": {
+      "hash": "446f224713875eb7",
+      "chars": 1043
+    },
+    "scp-example-bedrock": {
+      "hash": "94fcf7457a6c7297",
+      "chars": 7144
+    },
+    "scp-example-iam": {
+      "hash": "ee531de7253a9902",
+      "chars": 3944
     }
   }
 }

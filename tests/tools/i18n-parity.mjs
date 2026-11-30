@@ -30,6 +30,11 @@ for (const id of lessons) {
     if ((s.p || []).length !== (t.p || []).length) errors.push(`les.${id}[${i + 1}].p: parágrafos ${s.p.length}×${t.p.length}`);
     if ((s.m || []).length !== (t.m || []).length) errors.push(`les.${id}[${i + 1}].m: métricas diferentes`);
   });
+  const qa = a.quiz || [], qb = b.quiz || [];
+  if (qa.length !== qb.length) errors.push(`les.${id}.quiz: ${qa.length} preguntas en ES, ${qb.length} en EN`);
+  qa.forEach((q, i) => { const r = qb[i]; if (!r) return;
+    if (q.ok !== r.ok || q.o.length !== r.o.length) errors.push(`les.${id}.quiz[${i + 1}]: opciones o respuesta distintas`);
+    if (!(q.ok >= 0 && q.ok < q.o.length) || !q.e) errors.push(`les.${id}.quiz[${i + 1}]: respuesta inválida o sin explicación`); });
   const ca = (es.cap || {})[id], cb = (en.cap || {})[id];
   if ((ca || []).length !== (cb || []).length) errors.push(`cap.${id}: legendas ${ca?.length}×${cb?.length}`);
 }

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCP en la práctica: recetas y riesgos — Cloud Learner</title>
+<meta name="description" content="Las SCP que más se usan en organizaciones reales, qué incidente evita cada una y qué puede romper si la aplicas sin cuidado. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/recetas/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/recetas/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/recetas/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="SCP en la práctica: recetas y riesgos">
+<meta property="og:description" content="Las SCP que más se usan en organizaciones reales, qué incidente evita cada una y qué puede romper si la aplicas sin cuidado.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/recetas/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SCP en la práctica: recetas y riesgos">
+<meta name="twitter:description" content="Las SCP que más se usan en organizaciones reales, qué incidente evita cada una y qué puede romper si la aplicas sin cuidado.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"SCP en la práctica: recetas y riesgos","description":"Las SCP que más se usan en organizaciones reales, qué incidente evita cada una y qué puede romper si la aplicas sin cuidado.","url":"https://hsitadm.github.io/cloud-learner/leccion/recetas/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / SCP en la práctica · <a href="../../en/lesson/recetas/" hreflang="en">English version</a></p>
+<h1>SCP en la práctica: recetas y riesgos</h1>
+<p class="lede">Las SCP que más se usan en organizaciones reales, qué incidente evita cada una y qué puede romper si la aplicas sin cuidado.</p>
+<p class="chips"><span>15 min</span><span>Intermedio</span><span>12 pasos</span></p>
+<a class="cta" href="../../?lang=es#recetas-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Entender por qué las SCP reducen el impacto de un incidente</li><li>Bloquear regiones sin romper servicios globales</li><li>Limitar los tipos de instancia por OU</li><li>Cortar las llaves de acceso de larga duración</li><li>Controlar qué modelos de Bedrock se usan</li><li>Proteger la organización y la base de seguridad</li><li>Desplegar recetas sin bloquearte a ti mismo</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Una llave expuesta, una factura enorme</h3>
+<p>Un desarrollador sube por error una llave de acceso (access key) de IAM a un repositorio público. En minutos, un bot la encuentra.</p>
+<p>Con esa llave se lanzan instancias con GPU, las más caras, en regiones que la empresa nunca usa y nadie mira, para minar criptomonedas. Es un patrón muy repetido en incidentes reales.</p>
+<p class="nt warn"><b>Atención:</b> Una llave de larga duración con permisos amplios convierte un descuido en un incidente de seguridad y de costos.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Las SCP no evitan la filtración: achican el daño</h3>
+<p>Ninguna SCP impide que alguien suba una llave a internet. Lo que sí hacen es limitar qué puede hacer esa llave dentro de tus cuentas, aunque tenga permisos de administrador.</p>
+<p>Las recetas de esta lección vienen del repositorio oficial de ejemplos de SCP de AWS (aws-samples/service-control-policy-examples). Todas usan lista de denegación: dejan FullAWSAccess y agregan Deny.</p>
+<p class="nt key"><b>Idea clave:</b> Las SCP reducen el radio de impacto. La respuesta al incidente sigue siendo desactivar la llave, investigar y detectar, por ejemplo con GuardDuty.</p></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Receta 1: solo las regiones que usas</h3>
+<p>Niega toda acción cuando aws:RequestedRegion no está en tu lista (por ejemplo, us-east-1). Si la empresa nunca trabaja en sa-east-1, nadie, ni una llave robada, puede crear nada ahí.</p>
+<p>El ejemplo oficial exceptúa un rol privilegiado con la condición aws:PrincipalARN, para que el equipo de plataforma pueda actuar en una emergencia.</p>
+<p class="nt key"><b>Idea clave:</b> Las regiones que no usas son el lugar favorito de un atacante: nadie mira ahí.</p>
+<pre><code>aws organizations attach-policy --policy-id p-regions --target-id r-ab12</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Trade-off</span>Riesgo: romper los servicios globales</h3>
+<p>Algunos servicios son globales y responden desde una región fija: IAM, Organizations, CloudFront, Route 53, Support y otros. Si los niegas por región, dejan de funcionar.</p>
+<p>Por eso el ejemplo oficial usa NotAction con una lista de servicios globales excluidos. Y si usas la inferencia entre regiones de Bedrock (cross-Region inference), la solicitud puede ir a otras regiones: AWS publica una variante de esta receta que la contempla.</p>
+<p class="nt warn"><b>Atención:</b> Copia la lista de NotAction del ejemplo oficial y revísala de vez en cuando: un servicio global que falta se rompe en todas tus cuentas.</p></section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Receta 2: nada de instancias gigantes</h3>
+<p>Niega ec2:RunInstances sobre instancias cuando ec2:InstanceType no está en la lista de tipos aprobados. En la OU de desarrollo, por ejemplo, solo familias pequeñas.</p>
+<p>Una llave robada ya no puede lanzar una p5.48xlarge con 8 GPU, y un error de tipeo tampoco te deja una instancia de memoria gigante encendida todo el fin de semana.</p>
+
+<pre><code>aws ec2 run-instances --instance-type p5.48xlarge --image-id ami-0abc</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Trade-off</span>Riesgo: bloquear a quien sí lo necesita</h3>
+<p>El equipo de machine learning necesita GPU. Si la receta está en el Root, lo bloqueas a él también.</p>
+<p>Aplícala por OU: estricta en sandbox y desarrollo, con su propia lista en la OU de ML. Y revisa Auto Scaling, EKS y otros servicios que lanzan instancias por ti: si piden un tipo fuera de la lista, fallan.</p>
+<p class="nt warn"><b>Atención:</b> Ten un proceso de excepción claro (mover la cuenta a otra OU o ampliar la lista) antes de aplicar la receta, no después del primer reclamo.</p></section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Receta 3: sin llaves de larga duración</h3>
+<p>La causa del incidente fue una llave de acceso de un usuario IAM. El ejemplo oficial “Deny critical IAM user actions” niega crear y modificar usuarios IAM, sus llaves de acceso y credenciales específicas de servicio (como las llaves de API de Bedrock), salvo para un rol privilegiado.</p>
+<p>Las personas entran con IAM Identity Center y las aplicaciones usan roles: en los dos casos, credenciales temporales que vencen solas.</p>
+<p class="nt key"><b>Idea clave:</b> La mejor llave filtrada es la que nunca existió.</p></section>
+<section class="st"><h3><span>Paso 8 · Solución</span>Receta 4: solo los modelos aprobados de Bedrock</h3>
+<p>Niega bedrock:InvokeModel, InvokeModelWithResponseStream y PutFoundationModelEntitlement para cualquier modelo que no esté en tu lista, usando NotResource con los ARN de los modelos aprobados.</p>
+<p>Suma otra SCP oficial: negar bedrock:CallWithBearerToken cuando bedrock:bearerTokenType es LONG_TERM, para que nadie use llaves de API de Bedrock de larga duración.</p>
+<p class="nt good"><b>Bueno saber:</b> Así controlas costos, cumplimiento y qué datos salen hacia qué modelo, sin revisar cuenta por cuenta.</p></section>
+<section class="st"><h3><span>Paso 9 · Trade-off</span>Riesgo: la lista se queda vieja</h3>
+<p>Cuando sale un modelo nuevo, queda bloqueado hasta que lo agregas a la lista. Para los equipos se siente como “Bedrock no funciona”.</p>
+<p>Si usas perfiles de inferencia (inference profiles), revisa que la política contemple los recursos que realmente se autorizan en la llamada, o vas a bloquear lo que querías permitir.</p>
+<p class="nt warn"><b>Atención:</b> Define quién aprueba modelos nuevos y en cuánto tiempo, y prueba la política con una llamada real antes de llevarla a producción.</p></section>
+<section class="st"><h3><span>Paso 10 · Solución</span>Receta 5: proteger la organización y la seguridad</h3>
+<p>Niega organizations:LeaveOrganization: una cuenta miembro no puede irse de la organización y escapar de todas tus políticas.</p>
+<p>Y niega los cambios a los servicios de seguridad: detener CloudTrail, borrar detectores de GuardDuty, apagar AWS Config. El repositorio oficial tiene una carpeta entera de ejemplos para esto.</p>
+<p class="nt key"><b>Idea clave:</b> Si un atacante logra ser administrador de una cuenta, lo primero que intenta es apagar lo que lo vigila.</p>
+<pre><code>aws organizations leave-organization</code></pre></section>
+<section class="st"><h3><span>Paso 11 · Trade-off</span>Trade-off: cómo aplicar recetas sin romper nada</h3>
+<p>Prueba en una OU de prueba y sube de a poco. Exceptúa un rol de emergencia (break-glass) con aws:PrincipalARN en cada receta, guarda las políticas en git (infraestructura como código) y revisa los AccessDenied de CloudTrail después de cada cambio.</p>
+<p>Cada destino admite hasta 10 SCP de hasta 10.240 caracteres: agrupa recetas parecidas en una misma política.</p>
+<p class="nt warn"><b>Atención:</b> El error más caro es bloquearte a ti mismo: sin un rol exceptuado, una receta mal escrita puede dejar a todo el equipo afuera.</p></section>
+<section class="st"><h3><span>Paso 12 · Resumen</span>Resumen: recetas, riesgos y mitigación</h3>
+<p>Cada receta cierra una puerta que un incidente real suele usar. Aplícalas con su mitigación, no solas.</p>
+
+<table><thead><tr><th>Receta</th><th>Evita</th><th>Riesgo</th><th>Mitigación</th></tr></thead><tbody><tr><td>Regiones</td><td>Recursos en regiones sin control</td><td>Servicios globales, CRIS</td><td>NotAction, variante CRIS</td></tr><tr><td>Tipos de instancia</td><td>Instancias gigantes</td><td>Equipos que sí las usan</td><td>Lista por OU</td></tr><tr><td>Llaves de IAM</td><td>Llaves de larga duración</td><td>Automatizaciones viejas</td><td>Roles y credenciales temporales</td></tr><tr><td>Modelos de Bedrock</td><td>Modelos no aprobados</td><td>Modelos nuevos bloqueados</td><td>Proceso de aprobación</td></tr><tr><td>Org y seguridad</td><td>Salir de la org, apagar logs</td><td>Bloquear al equipo de seguridad</td><td>Rol exceptuado</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#recetas-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/rcp/" rel="prev">Lección anterior: RCP: el techo de los recursos</a></nav>
+</main>
+</body>
+</html>

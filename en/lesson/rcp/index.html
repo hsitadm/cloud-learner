@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RCPs: the resource ceiling — Cloud Learner</title>
+<meta name="description" content="How to protect your organization’s resources from outsiders, even when a resource policy opens the door. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/rcp/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/rcp/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/rcp/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="RCPs: the resource ceiling">
+<meta property="og:description" content="How to protect your organization’s resources from outsiders, even when a resource policy opens the door.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/rcp/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RCPs: the resource ceiling">
+<meta name="twitter:description" content="How to protect your organization’s resources from outsiders, even when a resource policy opens the door.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"RCPs: the resource ceiling","description":"How to protect your organization’s resources from outsiders, even when a resource policy opens the door.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/rcp/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Authorization policies · <a href="../../../leccion/rcp/" hreflang="es">Versión en español</a></p>
+<h1>RCPs: the resource ceiling</h1>
+<p class="lede">How to protect your organization’s resources from outsiders, even when a resource policy opens the door.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>11 steps</span></p>
+<a class="cta" href="../../../?lang=en#rcp-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See why SCPs do not protect you from outsiders</li><li>Understand what an RCP limits</li><li>Know what RCPFullAWSAccess does and why you only write Deny</li><li>Build a data perimeter with aws:PrincipalOrgID</li><li>Know which services and resources it does not apply to</li><li>Choose between SCPs and RCPs</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>A bucket shared with a partner</h3>
+<p>The dev account stores data in an S3 bucket. The bucket policy gives read access to Ana, from the internal team, and to a partner working from another AWS account outside the organization.</p>
+<p>Resource-based policies decide who can reach each resource, even from other accounts.</p>
+
+<pre><code>aws s3api get-bucket-policy --bucket loja-datos</code></pre></section>
+<section class="st"><h3><span>Step 2 · Problem</span>Someone opened the door too far</h3>
+<p>While testing, someone changed the bucket policy to Principal: &quot;*&quot;. Now any identity in any AWS account can read the data.</p>
+<p>The SCP does not help: it limits what identities in your accounts do, not who comes from outside.</p>
+<p class="nt warn"><b>Watch out:</b> A single badly written resource policy can expose data to the world, and the SCP does not stop it.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>An RCP sets the ceiling on resources</h3>
+<p>A resource control policy (RCP) defines the maximum permissions available for resources in member accounts. Like an SCP, it never grants permissions.</p>
+<p>It is evaluated with the RCPs of the organization that owns the resource, at every level: the Root, each OU and the account where the resource lives. And it applies to whoever asks, inside or outside.</p>
+<p class="nt key"><b>Key idea:</b> SCP: the ceiling on what your identities do. RCP: the ceiling on what can be done with your resources.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>By default: RCPFullAWSAccess, and Deny only</h3>
+<p>When RCPs are enabled, AWS attaches RCPFullAWSAccess to the Root, each OU and each account, and it cannot be detached. It lets everything through, so nothing changes until you add your own RCPs.</p>
+<p>RCPs you write can only use Effect: Deny. The Principal must be &quot;*&quot;, and you choose who it applies to with conditions. The action cannot be &quot;*&quot; alone: you must name the service, for example &quot;s3:*&quot;.</p>
+<p class="nt good"><b>Good to know:</b> Each target accepts up to 5 RCPs and each one can be up to 5,120 characters.</p>
+<pre><code>aws organizations list-policies --filter RESOURCE_CONTROL_POLICY</code></pre></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Solution: deny anyone outside your organization</h3>
+<p>An RCP on the Root denies access to S3 when aws:PrincipalOrgID, the organization ID of the caller, is not yours. That key is only present when the caller belongs to an organization.</p>
+<p>Ana gets through. The outsider is blocked even though the bucket policy says Principal: &quot;*&quot;. To avoid breaking AWS services that write to your buckets (such as CloudTrail), aws:PrincipalIsAWSService is usually exempted.</p>
+<p class="nt key"><b>Key idea:</b> This is called a data perimeter: only your identities use your resources, without relying on every resource policy being written correctly.</p>
+<pre><code>aws organizations attach-policy --policy-id p-dataperimeter --target-id r-ab12</code></pre></section>
+<section class="st"><h3><span>Step 6 · Concept</span>A Deny at any level, for anyone</h3>
+<p>Just like SCPs, one Deny anywhere in the resource’s path is enough to block the action.</p>
+<p>The RCP applies to every caller, including the root user of another account and identities from other organizations.</p>
+<p class="nt key"><b>Key idea:</b> An RCP looks at where the resource lives, not at who is asking.</p></section>
+<section class="st"><h3><span>Step 7 · Concept</span>Only some services support RCPs</h3>
+<p>RCPs apply to a subset of services, among them Amazon S3, AWS KMS, AWS STS, Amazon SQS, AWS Secrets Manager, Amazon DynamoDB and Amazon ECR. The list keeps growing: check it in the documentation.</p>
+<p>For a service that is not on the list, such as Amazon EC2, the RCP has no effect.</p>
+<p class="nt warn"><b>Watch out:</b> Before relying on an RCP, check that the service is on the list of supported services.</p></section>
+<section class="st"><h3><span>Step 8 · Solution</span>Another classic RCP: require encrypted connections</h3>
+<p>An RCP can deny any action on your buckets when aws:SecureTransport is false, that is, when the request does not come over HTTPS.</p>
+<p>That way it does not depend on every bucket having that rule in its own policy.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: what an RCP does not limit</h3>
+<p>RCPs do not affect resources in the management account, nor calls made by service-linked roles.</p>
+<p>They also do not apply to AWS managed keys in KMS, which AWS creates and uses on your behalf.</p>
+<p class="nt warn"><b>Watch out:</b> Once again the management account is outside: do not keep data there.</p></section>
+<section class="st"><h3><span>Step 10 · Concept</span>Test from the bottom up</h3>
+<p>AWS recommends not attaching RCPs to the Root without testing them. Start with test accounts, then move up to lower OUs, and only at the end to the Root.</p>
+<p>To measure the impact, look for AccessDenied errors in CloudTrail logs.</p>
+</section>
+<section class="st"><h3><span>Step 11 · Summary</span>Summary: SCPs and RCPs, two complementary ceilings</h3>
+<p>Together they cover both sides: what your identities can do and what can be done with your resources.</p>
+<p class="nt good"><b>Good to know:</b> A typical data perimeter combines both: the SCP stops your identities from using outside resources; the RCP stops outsiders from using your resources.</p>
+<table><thead><tr><th></th><th>SCP</th><th>RCP</th></tr></thead><tbody><tr><td>Limits</td><td>Your identities (IAM)</td><td>Your resources</td></tr><tr><td>Applies to callers</td><td>Only identities in your accounts</td><td>Anyone, inside or outside</td></tr><tr><td>Default policy</td><td>FullAWSAccess (can be removed)</td><td>RCPFullAWSAccess (cannot be removed)</td></tr><tr><td>Your own statements</td><td>Allow or Deny</td><td>Deny only</td></tr><tr><td>Services</td><td>All</td><td>A subset</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#rcp-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/scp/" rel="prev">Previous lesson: SCPs: the permissions ceiling</a><a href="../../../en/lesson/recetas/" rel="next">Next lesson: SCPs in practice: recipes and risks</a></nav>
+</main>
+</body>
+</html>

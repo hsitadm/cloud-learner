@@ -441,3 +441,19 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
 @keyframes fx-fail{0%{opacity:1;transform:scale(.7)}45%{opacity:1;transform:scale(1.2)}to{opacity:0;transform:scale(2.2)}}
 @keyframes fx-x{0%,45%{opacity:1}to{opacity:0}}
 #motionB[aria-pressed="true"]{background:var(--green)}
+
+/* Ponte a prueba */
+.check h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.check .qsc{font:700 12px "JetBrains Mono",monospace;color:var(--k8s);text-transform:none;letter-spacing:0}
+.check .qlede{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.qq{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--paper2)}
+.qq.ok{border-color:var(--green3)}.qq.bad{border-color:var(--redink)}
+.qn{margin:0 0 8px;font-size:14px;line-height:1.45}
+.qo{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.qo button{all:unset;cursor:pointer;padding:7px 10px;border:1.5px solid var(--line2);border-radius:9px;font-size:13.5px;line-height:1.35;background:var(--card);transition:background .15s,border-color .15s}
+.qo button:hover:not(:disabled){border-color:var(--ink)}.qo button:focus-visible{outline:3px solid var(--k8s);outline-offset:2px}
+.qo button:disabled{cursor:default;opacity:.75}.qo button.right{opacity:1;background:var(--green);border-color:var(--green3)}.qo button.wrong{opacity:1;background:var(--red);border-color:var(--redink)}
+.qe{margin:8px 0 0;font-size:13.5px;line-height:1.5}
+.check .qr{all:unset;cursor:pointer;font-weight:700;font-size:13px;text-decoration:underline;color:var(--k8s)}
+.chip.q{text-decoration:none;color:inherit;background:var(--green)}
+.card.check{padding:18px 20px}

@@ -4,13 +4,114 @@
     "aws-governance": {
       "name": "Gobierno Cloud AWS",
       "sources": [
-        { "id": "orgs-policy-types-api", "type": "enum", "url": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html", "pattern": "Valid Values:\\s*([A-Z0-9_ |]+)", "catalog": "policyTypes" },
-        { "id": "orgs-policy-pages", "type": "links", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html", "pattern": "orgs_manage_policies_[a-z0-9_-]+\\.html" },
-        { "id": "orgs-policies-overview", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html", "lessons": ["org"] },
-        { "id": "scp-page", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html", "lessons": ["scp"] },
-        { "id": "scp-evaluation", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html", "lessons": ["scp"] },
-        { "id": "rcp-page", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html", "lessons": [] },
-        { "id": "whats-new", "type": "rss", "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/", "keywords": ["AWS Organizations", "service control polic", "resource control polic", "declarative polic", "tag polic", "backup polic", "AWS Control Tower", "organization polic"] }
+        {
+          "id": "orgs-policy-types-api",
+          "type": "enum",
+          "url": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html",
+          "pattern": "Valid Values:\\s*([A-Z0-9_ |]+)",
+          "catalog": "policyTypes"
+        },
+        {
+          "id": "orgs-policy-pages",
+          "type": "links",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html",
+          "pattern": "orgs_manage_policies_[a-z0-9_-]+\\.html"
+        },
+        {
+          "id": "orgs-policies-overview",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html",
+          "lessons": [
+            "org"
+          ]
+        },
+        {
+          "id": "scp-page",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "lessons": [
+            "scp"
+          ]
+        },
+        {
+          "id": "scp-evaluation",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html",
+          "lessons": [
+            "scp"
+          ]
+        },
+        {
+          "id": "rcp-page",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html",
+          "lessons": [
+            "rcp"
+          ]
+        },
+        {
+          "id": "rcp-evaluation",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_evaluation.html",
+          "lessons": [
+            "rcp"
+          ]
+        },
+        {
+          "id": "rcp-syntax",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_syntax.html",
+          "lessons": [
+            "rcp"
+          ]
+        },
+        {
+          "id": "scp-examples-index",
+          "type": "page",
+          "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/README.md",
+          "lessons": [
+            "recetas"
+          ]
+        },
+        {
+          "id": "scp-example-regions",
+          "type": "page",
+          "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/Region-controls/Deny-access-to-AWS-based-on-the-requested-AWS-region.json",
+          "lessons": [
+            "recetas"
+          ]
+        },
+        {
+          "id": "scp-example-bedrock",
+          "type": "page",
+          "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/Service-specific-controls/README.md",
+          "lessons": [
+            "recetas"
+          ]
+        },
+        {
+          "id": "scp-example-iam",
+          "type": "page",
+          "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/Privileged-access-controls/README.md",
+          "lessons": [
+            "recetas"
+          ]
+        },
+        {
+          "id": "whats-new",
+          "type": "rss",
+          "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+          "keywords": [
+            "AWS Organizations",
+            "service control polic",
+            "resource control polic",
+            "declarative polic",
+            "tag polic",
+            "backup polic",
+            "AWS Control Tower",
+            "organization polic"
+          ]
+        }
       ]
     }
   }
