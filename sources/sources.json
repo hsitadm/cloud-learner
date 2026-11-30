@@ -98,6 +98,54 @@
           ]
         },
         {
+          "id": "declarative-overview",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative_policies.html",
+          "lessons": [
+            "declarativas"
+          ]
+        },
+        {
+          "id": "declarative-operators",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/policy-operators.html",
+          "lessons": [
+            "declarativas"
+          ]
+        },
+        {
+          "id": "declarative-inheritance-examples",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/inheritance-examples.html",
+          "lessons": [
+            "declarativas"
+          ]
+        },
+        {
+          "id": "ec2-policy-syntax",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ec2_syntax.html",
+          "lessons": [
+            "declarativas"
+          ]
+        },
+        {
+          "id": "tag-policies",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html",
+          "lessons": [
+            "declarativas"
+          ]
+        },
+        {
+          "id": "bedrock-policies",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_bedrock.html",
+          "lessons": [
+            "declarativas"
+          ]
+        },
+        {
           "id": "whats-new",
           "type": "rss",
           "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Políticas declarativas: configurar sin perseguir APIs — Cloud Learner</title>
+<meta name="description" content="Cómo dejar fija la configuración de EC2, etiquetas o Bedrock en toda la organización, y cómo se combinan las políticas con @@assign, @@append y @@remove. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/declarativas/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/declarativas/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/declarativas/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Políticas declarativas: configurar sin perseguir APIs">
+<meta property="og:description" content="Cómo dejar fija la configuración de EC2, etiquetas o Bedrock en toda la organización, y cómo se combinan las políticas con @@assign, @@append y @@remove.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/declarativas/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Políticas declarativas: configurar sin perseguir APIs">
+<meta name="twitter:description" content="Cómo dejar fija la configuración de EC2, etiquetas o Bedrock en toda la organización, y cómo se combinan las políticas con @@assign, @@append y @@remove.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Políticas declarativas: configurar sin perseguir APIs","description":"Cómo dejar fija la configuración de EC2, etiquetas o Bedrock en toda la organización, y cómo se combinan las políticas con @@assign, @@append y @@remove.","url":"https://hsitadm.github.io/cloud-learner/leccion/declarativas/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Políticas declarativas · <a href="../../en/lesson/declarativas/" hreflang="en">English version</a></p>
+<h1>Políticas declarativas: configurar sin perseguir APIs</h1>
+<p class="lede">Cómo dejar fija la configuración de EC2, etiquetas o Bedrock en toda la organización, y cómo se combinan las políticas con @@assign, @@append y @@remove.</p>
+<p class="chips"><span>14 min</span><span>Intermedio</span><span>12 pasos</span></p>
+<a class="cta" href="../../?lang=es#declarativas-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver por qué hay configuraciones que una SCP no cubre bien</li><li>Entender qué hace una política declarativa</li><li>Fijar la configuración de EC2 en toda la organización</li><li>Combinar políticas con @@assign, @@append y @@remove</li><li>Bloquear cambios de las políticas hijas</li><li>Estandarizar etiquetas y aplicar guardrails de Bedrock</li><li>Saber qué pasa al despegar una política</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Lo que importa es cómo quedó configurado</h3>
+<p>En las cuentas hay instancias que aceptan IMDSv1, AMIs compartidas públicamente y VPCs con salida directa a internet. No es que alguien haya hecho una llamada prohibida: es la configuración la que quedó mal.</p>
+<p>Con SCP habría que negar cada API que cambia esas opciones, y cuando AWS agrega una API nueva, el control queda con un hueco.</p>
+<p class="nt warn"><b>Atención:</b> Perseguir APIs con Deny es frágil para proteger configuraciones: cada servicio nuevo o API nueva es una puerta que hay que acordarse de cerrar.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Una política declarativa fija la configuración</h3>
+<p>Una política declarativa declara cómo tiene que estar configurado un servicio, y AWS la aplica en el plano de control del propio servicio, sin depender de qué API se llame.</p>
+<p>La configuración se mantiene cuando el servicio agrega funciones o APIs nuevas, cuando entran cuentas nuevas a la organización y cuando se crean recursos nuevos.</p>
+<p class="nt key"><b>Idea clave:</b> Las SCP y RCP dicen quién puede hacer qué. Las declarativas dicen cómo tiene que quedar el servicio.</p>
+<table><thead><tr><th></th><th>SCP</th><th>RCP</th><th>Declarativa</th></tr></thead><tbody><tr><td>Para qué</td><td>Permisos de identidades</td><td>Permisos sobre recursos</td><td>Configuración del servicio</td></tr><tr><td>Cómo</td><td>Techo a nivel de API</td><td>Techo a nivel de API</td><td>Configuración aplicada por el servicio</td></tr><tr><td>¿Afecta a service-linked roles?</td><td>No</td><td>No</td><td>Sí</td></tr></tbody></table></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>Una familia grande, y afecta a la cuenta de administración</h3>
+<p>La guía de AWS Organizations lista hoy estos tipos: EC2, Backup, Tag, aplicaciones de chat, exclusión de servicios de IA, Security Hub, Security Hub CSPM, Bedrock, Inspector, upgrade rollout, S3, Shield Network Security Director y GuardDuty.</p>
+<p>A diferencia de las SCP y las RCP, las políticas declarativas sí afectan a la cuenta de administración, y permiten ver la política efectiva de cada OU o cuenta.</p>
+<p class="nt good"><b>Bueno saber:</b> La lista crece seguido: el motor de actualización de este curso la revisa cada semana contra la API.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Solución: la base de EC2 en una sola política</h3>
+<p>Una política de EC2 empieza con la clave ec2_attributes. Por ejemplo: instance_metadata_defaults con http_tokens en required (solo IMDSv2), image_block_public_access para que las AMIs no se compartan públicamente y vpc_block_public_access en block_ingress.</p>
+<p>Los administradores de cada cuenta ya no pueden cambiar esos atributos. Con exception_message defines el mensaje de error, por ejemplo con el enlace a tu wiki interna.</p>
+
+<pre><code>aws organizations attach-policy --policy-id p-ec2baseline --target-id r-ab12</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Trade-off</span>Riesgo: romper lo que todavía usa la configuración vieja</h3>
+<p>Si una aplicación vieja todavía llama a IMDSv1 y la política exige http_tokens: required, esa aplicación falla. Lo mismo pasa con cualquier atributo: las acciones que no cumplen la política fallan.</p>
+<p>Antes de adjuntarla, genera el informe de estado de las cuentas (account status report): muestra, por atributo y por región, qué cuentas ya cumplen y cuáles no.</p>
+<p class="nt warn"><b>Atención:</b> Primero mide, después aplica: revisa el informe y el uso de IMDSv1 antes de exigir IMDSv2 en toda la organización.</p>
+<pre><code>aws ec2 describe-instances --filters Name=metadata-options.http-tokens,Values=optional</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Concepto</span>Herencia: @@assign reemplaza lo heredado</h3>
+<p>A diferencia de las SCP, las declarativas no se intersectan: se combinan en una política efectiva para cada cuenta, de arriba hacia abajo.</p>
+<p>Con @@assign, la política hija reemplaza el valor heredado. Si el Root define CostCenter con los valores Development y Support, y la OU hace @@assign con Sandbox, en esa OU el único valor válido es Sandbox.</p>
+<p class="nt key"><b>Idea clave:</b> @@assign sobrescribe. Es el único operador que usa el editor visual de la consola; los demás se escriben a mano en JSON.</p></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>@@append suma, @@remove quita</h3>
+<p>@@append agrega valores a la lista heredada sin borrar los anteriores. @@remove saca solo los valores indicados y deja el resto. Los dos sirven solo para valores que son listas (arrays).</p>
+<p>Aquí la OU agrega Marketing y la cuenta quita Support. La política efectiva de esa cuenta queda con Development y Marketing.</p>
+</section>
+<section class="st"><h3><span>Paso 8 · Concepto</span>Bloquear cambios: @@operators_allowed_for_child_policies</h3>
+<p>Con @@operators_allowed_for_child_policies el padre decide qué operadores pueden usar las políticas de abajo. Por defecto es @@all.</p>
+<p>Si el Root pone [&quot;@@none&quot;], las OUs y cuentas no pueden agregar, quitar ni reemplazar esos valores: el @@append de Marketing de la OU no tiene efecto. Y un hijo no puede revertir esa restricción.</p>
+<p class="nt key"><b>Idea clave:</b> Así el equipo central fija lo innegociable y deja libertad solo donde quiere.</p></section>
+<section class="st"><h3><span>Paso 9 · Solución</span>Solución: tag policies para estandarizar</h3>
+<p>Una tag policy define la clave (por ejemplo CostCenter, respetando mayúsculas) y los valores aceptados. Con enforced_for se bloquean las operaciones de etiquetado que no cumplen, en los tipos de recurso que indiques, por ejemplo dynamodb:table.</p>
+<p>Ojo: los recursos sin etiquetas y las etiquetas que la política no define no se evalúan. La tag policy estandariza lo que se etiqueta; no obliga a etiquetar.</p>
+<p class="nt warn"><b>Atención:</b> Si necesitas que una etiqueta exista sí o sí, la tag policy sola no alcanza. La conformidad se revisa con Resource Groups y Tag Editor.</p>
+<pre><code>aws dynamodb tag-resource --resource-arn arn:aws:dynamodb:us-east-1:111122223333:table/pedidos --tags Key=CostCenter,Value=Ventas</code></pre></section>
+<section class="st"><h3><span>Paso 10 · Solución</span>Solución: guardrails de Bedrock en toda la organización</h3>
+<p>Una política de Bedrock hace que un guardrail de Amazon Bedrock Guardrails se aplique automáticamente a todas las llamadas de inferencia de las cuentas que la heredan, sin configurarlo cuenta por cuenta.</p>
+<p>La política referencia una versión específica de un guardrail creado en la cuenta de administración. Los guardrails son regionales: necesitas uno por cada región donde quieras aplicar los controles.</p>
+<p class="nt good"><b>Bueno saber:</b> Combínala con la SCP de modelos aprobados: la SCP decide qué modelos se pueden usar y la política de Bedrock, con qué salvaguardas.</p></section>
+<section class="st"><h3><span>Paso 11 · Trade-off</span>Trade-off: despegar devuelve el estado anterior</h3>
+<p>Si despegas una política declarativa, el atributo vuelve al estado que tenía antes de que la adjuntaras. No queda “pegada” la configuración.</p>
+<p>Para ver qué se aplica en una cuenta, usa la política efectiva. Cada destino admite hasta 10 políticas de EC2, Backup o Tag de hasta 10.000 caracteres; las de exclusión de IA y de aplicaciones de chat, hasta 5.</p>
+<p class="nt warn"><b>Atención:</b> Despegar para “probar algo rápido” puede reabrir de golpe lo que la política cerraba en todas las cuentas.</p>
+<pre><code>aws organizations describe-effective-policy --policy-type DECLARATIVE_POLICY_EC2 --target-id 111122223333</code></pre></section>
+<section class="st"><h3><span>Paso 12 · Resumen</span>Resumen: autorización y configuración, juntas</h3>
+<p>Un gobierno completo usa las dos familias: SCP y RCP para los permisos, declarativas para la configuración.</p>
+
+<table><thead><tr><th>Operador</th><th>Qué hace</th></tr></thead><tbody><tr><td>@@assign</td><td>Reemplaza lo heredado</td></tr><tr><td>@@append</td><td>Agrega a una lista heredada</td></tr><tr><td>@@remove</td><td>Quita valores de una lista heredada</td></tr><tr><td>@@operators_allowed_for_child_policies</td><td>Limita qué operadores usan los hijos (@@none los bloquea)</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#declarativas-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/recetas/" rel="prev">Lección anterior: SCP en la práctica: recetas y riesgos</a></nav>
+</main>
+</body>
+</html>

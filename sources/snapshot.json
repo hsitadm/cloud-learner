@@ -107,6 +107,30 @@
     "scp-example-iam": {
       "hash": "ee531de7253a9902",
       "chars": 3944
+    },
+    "declarative-overview": {
+      "hash": "44d8ba2cc3faacd2",
+      "chars": 5025
+    },
+    "declarative-operators": {
+      "hash": "2b097befc3d7a0db",
+      "chars": 3829
+    },
+    "declarative-inheritance-examples": {
+      "hash": "97c901184ab875a5",
+      "chars": 12428
+    },
+    "ec2-policy-syntax": {
+      "hash": "28ce3e65f0cd394e",
+      "chars": 26470
+    },
+    "tag-policies": {
+      "hash": "db58c0766ddfeadb",
+      "chars": 4487
+    },
+    "bedrock-policies": {
+      "hash": "96120d42def3b1d0",
+      "chars": 2678
     }
   }
 }

@@ -17,8 +17,8 @@
       "DECLARATIVE_POLICY_EC2": {
         "name": "Amazon EC2 declarative policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "declarativas"
       },
       "BACKUP_POLICY": {
         "name": "Backup policies",
@@ -29,8 +29,8 @@
       "TAG_POLICY": {
         "name": "Tag policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "declarativas"
       },
       "CHATBOT_POLICY": {
         "name": "Chat applications policies",
@@ -65,8 +65,8 @@
       "BEDROCK_POLICY": {
         "name": "Amazon Bedrock policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "declarativas"
       },
       "UPGRADE_ROLLOUT_POLICY": {
         "name": "Upgrade rollout policies",
@@ -81,11 +81,10 @@
         "lesson": null
       },
       "NETWORK_SECURITY_DIRECTOR_POLICY": {
-        "name": "Network security director policies",
+        "name": "AWS Shield Network Security Director policies",
         "family": "declarative",
         "status": "planned",
-        "lesson": null,
-        "note": "Aparece en la API (EnablePolicyType) pero no en la lista de la guía del usuario al 30/11/2026."
+        "lesson": null
       },
       "GUARDDUTY_POLICY": {
         "name": "Amazon GuardDuty policies",

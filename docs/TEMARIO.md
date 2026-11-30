@@ -29,22 +29,18 @@ La fuente de verdad del estado de cada tema es [`sources/catalog.json`](../sourc
 
 ## Módulo 04 · Políticas declarativas
 
-Tienen otra herencia: operadores `@@assign`, `@@append`, `@@remove` y la **política efectiva** por cuenta. Afectan también a la cuenta de administración.
+Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove` y `@@operators_allowed_for_child_policies`. Afectan también a la cuenta de administración y a los service-linked roles. Al despegarlas, el atributo vuelve a su estado anterior.
 
-| Tipo (API) | Lección planificada |
-|---|---|
-| `TAG_POLICY` | Etiquetas obligatorias y estandarizadas |
-| `BACKUP_POLICY` | Planes de backup en toda la organización |
-| `DECLARATIVE_POLICY_EC2` | Configuración de EC2 que se mantiene sola |
-| `S3_POLICY` | Configuración de S3 a escala |
-| `AISERVICES_OPT_OUT_POLICY` | Exclusión del uso de datos por servicios de IA |
-| `BEDROCK_POLICY` | Guardrails de Bedrock obligatorios en toda la organización |
-| `CHATBOT_POLICY` | Acceso desde Slack y Microsoft Teams |
-| `SECURITYHUB_POLICY`, `SECURITYHUB_CSPM_POLICY` | Security Hub centralizado |
-| `INSPECTOR_POLICY` | Amazon Inspector centralizado |
-| `GUARDDUTY_POLICY` | GuardDuty centralizado |
-| `UPGRADE_ROLLOUT_POLICY` | Actualizaciones automáticas escalonadas |
-| `NETWORK_SECURITY_DIRECTOR_POLICY` | Aparece en la API pero todavía no en la guía del usuario: confirmar antes de escribir |
+| Lección / tipo (API) | Estado | Qué enseña |
+|---|---|---|
+| `declarativas` Políticas declarativas | ✅ | SCP/RCP vs declarativas, los 13 tipos, EC2 (IMDSv2, AMIs, VPC BPA) y su riesgo, operadores de herencia, bloquear a los hijos, tag policies con `enforced_for`, Bedrock con Guardrails, despegar |
+| `BACKUP_POLICY` | Planificada | Planes de backup en toda la organización |
+| `S3_POLICY` | Planificada | Configuración de S3 a escala |
+| `AISERVICES_OPT_OUT_POLICY` | Planificada | Exclusión del uso de datos por servicios de IA |
+| `CHATBOT_POLICY` | Planificada | Acceso desde Slack y Microsoft Teams |
+| `SECURITYHUB_POLICY`, `SECURITYHUB_CSPM_POLICY`, `INSPECTOR_POLICY`, `GUARDDUTY_POLICY` | Planificada | Servicios de seguridad centralizados |
+| `UPGRADE_ROLLOUT_POLICY` | Planificada | Actualizaciones automáticas escalonadas |
+| `NETWORK_SECURITY_DIRECTOR_POLICY` | Planificada | AWS Shield Network Security Director |
 
 ## Módulo 05 · Casos reales (planificado)
 
