@@ -14,9 +14,9 @@ Una lección es la suma de:
 
 ## Simulador de políticas
 
-- `data/sim.js`: organización de ejemplo, biblioteca de políticas en JSON (basadas en los ejemplos oficiales), escenarios y retos.
+- `data/sim.js`: organización de ejemplo, biblioteca de políticas en JSON (basadas en los ejemplos oficiales), escenarios y retos. Las políticas con `param` y `make` (regiones, tipos de instancia, modelos) arman su JSON con el valor guardado en `st.params`; una política es un solo documento, así que el valor vale en todos los niveles donde está adjunta.
 - `js/sim/engine.js`: evalúa una solicitud sin DOM (se prueba en `tests/unit/sim.test.mjs`): SCP con Allow en cada nivel y Deny que gana, RCP sobre el camino del recurso y solo para servicios soportados, excepciones (cuenta de administración, service-linked roles), y luego IAM y política del recurso (misma cuenta o entre cuentas). Soporta `Action`/`NotAction`, `Resource`/`NotResource`, comodines y condiciones `String*`, `Arn*`, `Bool` y `…IfExists`.
-- `js/sim/ui.js`: la pantalla `#sim`, cargada bajo demanda; dibuja con el mismo motor de las lecciones.
+- `js/sim/ui.js`: la pantalla `#sim`, cargada bajo demanda; dibuja con el mismo motor de las lecciones. El diagrama es el mapa completo de la organización (cada nodo con sus políticas; clic para editarlo) y la solicitud se dibuja como un camino. Rutas: `#sim` (modo libre), `#sim/<escenario>` (con situación y qué observar), `#sim/reto-<id>` (reto guiado: situación, objetivo, pruebas en vivo y tres pistas en `simCh_<id>_h1..3`), `#sim/merge`. Debajo: evaluación paso a paso, matriz cuentas × regiones y tabla de lo configurado.
 
 Si agregas una política o una condición nueva al simulador, agrega también su prueba en `tests/unit/sim.test.mjs`.
 

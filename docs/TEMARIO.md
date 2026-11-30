@@ -57,6 +57,6 @@ Cada lección termina con escenarios de opción múltiple, con explicación de p
 
 ## Simulador de políticas (`#sim`)
 
-Arma la organización (Root, OUs y cuentas), adjunta SCP y RCP en cada nivel y prueba solicitudes: muestra la decisión, el nivel y la política que la detuvo, la evaluación paso a paso (SCP, RCP, IAM, política del recurso), el contexto de la solicitud y el JSON de cada política. Incluye 9 escenarios y 3 retos con verificación automática. Motor: `js/sim/engine.js`; datos y políticas: `data/sim.js`.
+El diagrama es el mapa completo de la organización: Root, OUs y cuentas con sus políticas; la solicitud se dibuja como un camino. Al elegir un nodo (en el mapa o en el panel) se ven sus políticas, una descripción simple de cada una, lo que aplica desde arriba, y los parámetros de las recetas (regiones permitidas, tipos de instancia, modelos aprobados) con el JSON en vivo. Muestra la decisión, el nivel y la política que la detuvo, la evaluación paso a paso, una matriz cuentas × regiones y una tabla de lo configurado. Incluye 9 escenarios con su situación y qué observar, y 3 retos guiados: situación, objetivo, las pruebas visibles desde el inicio y comprobadas en vivo, y tres pistas. Motor: `js/sim/engine.js`; datos y políticas: `data/sim.js`.
 
 Modo **herencia declarativa** (`#sim/merge`): escribes las políticas del Root, la OU y la cuenta y ves la política efectiva y qué hizo cada operador (`@@assign`, `@@append`, `@@remove`, `@@operators_allowed_for_child_policies`). Motor: `js/sim/merge.js`, probado con los ejemplos de la guía oficial.

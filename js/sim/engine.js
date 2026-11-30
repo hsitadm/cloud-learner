@@ -41,9 +41,16 @@
     const res = st.Resource != null ? arr(st.Resource).some(r => wild(r, resource)) : !arr(st.NotResource).some(r => wild(r, resource));
     return act && res && condOk(st.Condition, ctx);
   }
+  // Documento de una política: fijo, o armado con el valor de su parámetro en este estado.
+  function docOf(st, n) {
+    const p = D().policies[n]; if (!p) return null;
+    if (!p.make) return p.doc;
+    const v = (st && st.params && st.params[n]) || D().base().params[n];
+    return p.make(v);
+  }
   // Evalúa las políticas de un tipo (scp/rcp) adjuntas a un nivel.
-  function level(names, type, action, resource, ctx) {
-    const pols = names.map(n => [n, D().policies[n]]).filter(([, p]) => p && p.type === type);
+  function level(st, names, type, action, resource, ctx) {
+    const pols = names.map(n => [n, { ...D().policies[n], doc: docOf(st, n) }]).filter(([, p]) => p.type === type);
     for (const [n, p] of pols) for (const [i, st] of arr(p.doc.Statement).entries())
       if (st.Effect === 'Deny' && stmtMatches(st, action, resource, ctx)) return { r: 'deny', policy: n, sid: st.Sid || '#' + (i + 1) };
     const allow = pols.find(([, p]) => arr(p.doc.Statement).some(st => st.Effect === 'Allow' && stmtMatches(st, action, resource, ctx)));
@@ -71,7 +78,7 @@
     if (!P.member) steps.push({ layer: 'scp', result: 'skip', why: P.kind === 'mgmt' ? 'scpMgmt' : 'scpExternal' });
     else if (P.slr) steps.push({ layer: 'scp', result: 'skip', why: 'scpSlr' });
     else {
-      const lv = path(st, P.account).map(([id, name]) => ({ id, name, ...level(st.attach[id] || [], 'scp', req.action, resource, ctx) }));
+      const lv = path(st, P.account).map(([id, name]) => ({ id, name, ...level(st, st.attach[id] || [], 'scp', req.action, resource, ctx) }));
       const dn = lv.find(l => l.r === 'deny'), miss = lv.find(l => l.r === 'implicit');
       lv.forEach(l => steps.push({ layer: 'scp', level: l.name, levelId: l.id, result: l.r, policy: l.policy, sid: l.sid }));
       if (dn) deny = { layer: 'scp', level: dn.name, levelId: dn.id, policy: dn.policy, why: 'explicitDeny' };
@@ -83,7 +90,7 @@
     else if (!d.rcpServices.includes(A.svc)) steps.push({ layer: 'rcp', result: 'skip', why: 'rcpService', svc: A.svc });
     else if (P.slr) steps.push({ layer: 'rcp', result: 'skip', why: 'rcpSlr' });
     else {
-      const lv = path(st, resAcct).map(([id, name]) => ({ id, name, ...level(st.attach[id] || [], 'rcp', req.action, resource, ctx) }));
+      const lv = path(st, resAcct).map(([id, name]) => ({ id, name, ...level(st, st.attach[id] || [], 'rcp', req.action, resource, ctx) }));
       lv.forEach(l => steps.push({ layer: 'rcp', level: l.name, levelId: l.id, result: l.r === 'implicit' ? 'allow' : l.r, policy: l.policy, sid: l.sid }));
       const dn = lv.find(l => l.r === 'deny');
       if (dn && !deny) deny = { layer: 'rcp', level: dn.name, levelId: dn.id, policy: dn.policy, why: 'explicitDeny' };
@@ -106,10 +113,11 @@
     for (const [lv, ns] of Object.entries(p.detach || {})) st.attach[lv] = st.attach[lv].filter(n => !ns.includes(n));
     for (const [lv, ns] of Object.entries(p.add || {})) st.attach[lv] = [...new Set([...st.attach[lv], ...ns])];
     if (p.bucketPolicy) st.bucketPolicy = p.bucketPolicy;
+    for (const [n, v] of Object.entries(p.params || {})) st.params[n] = [...v];
     Object.assign(st.req, p.req || {});
     return st;
   }
   const check = (st, ch) => ch.checks.map(c => ({ ...c, got: evaluate(st, { ...D().base().req, ...c.req }).decision })).map(c => ({ ...c, ok: c.got === c.want }));
 
-  root.CLSIM = { evaluate, preset, check, condOk, stmtMatches, wild };
+  root.CLSIM = { evaluate, preset, check, condOk, stmtMatches, wild, docOf };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -81,10 +81,40 @@ test('condiciones: operadores negados e IfExists con clave ausente', () => {
 
 test('escenarios y retos: el estado base no cumple los retos y cada reto tiene una solución', () => {
   for (const [id, ch] of Object.entries(D.challenges)) assert.ok(S.check(S.preset(ch), ch).some(c => !c.ok), `${id} ya resuelto`);
-  const sol = { r1: { add: { root: ['DenyOtherRegions'] } }, r2: { add: { workloads: ['DenyLargeInstances'], ml: ['AllowMLInstanceTypes'] } }, r3: { add: { root: ['DenyOutsideOrg'] } } };
+  const sol = { r1: { add: { root: ['DenyOtherRegions'] }, params: { DenyOtherRegions: ['us-east-1', 'sa-east-1'] } }, r2: { add: { workloads: ['DenyLargeInstances'], ml: ['AllowMLInstanceTypes'] } }, r3: { add: { root: ['DenyOutsideOrg'] } } };
   for (const [id, ch] of Object.entries(D.challenges)) {
     const st = S.preset({ ...sol[id], bucketPolicy: ch.bucketPolicy });
     assert.equal(S.check(st, ch).filter(c => !c.ok).length, 0, id);
   }
   for (const id of Object.keys(D.presets)) assert.ok(S.evaluate(S.preset(D.presets[id]), S.preset(D.presets[id]).req).decision, id);
+});
+
+test('parámetros: las regiones permitidas de DenyOtherRegions cambian la decisión', () => {
+  const st = S.preset({ add: { root: ['DenyOtherRegions'] } });
+  assert.equal(S.evaluate(st, { ...st.req, region: 'sa-east-1' }).decision, 'deny');
+  st.params.DenyOtherRegions = ['us-east-1', 'sa-east-1'];
+  assert.equal(S.evaluate(st, { ...st.req, region: 'sa-east-1' }).decision, 'allow');
+  assert.equal(S.evaluate(st, { ...st.req, region: 'eu-west-1' }).decision, 'deny');
+  const doc = S.docOf(st, 'DenyOtherRegions');
+  assert.equal(doc.Statement[0].Condition.StringNotEquals['aws:RequestedRegion'].length, 2);
+});
+
+test('parámetros: modelos aprobados de Bedrock', () => {
+  const st = S.preset({ add: { workloads: ['DenyUnapprovedModels'] } });
+  const q = { ...st.req, action: 'bedrock:InvokeModel', model: 'meta.llama3-70b-instruct-v1:0' };
+  assert.equal(S.evaluate(st, q).decision, 'deny');
+  st.params.DenyUnapprovedModels = ['amazon.nova-pro-v1:0', 'meta.llama3-70b-instruct-v1:0'];
+  assert.equal(S.evaluate(st, q).decision, 'allow');
+});
+
+test('retos: el estado inicial no cumple y la solución sí', () => {
+  const ok = (st, id) => S.check(st, D.challenges[id]).every(x => x.ok);
+  const r1 = S.preset({ add: { root: ['DenyOtherRegions'] } });
+  assert.equal(ok(r1, 'r1'), false, 'con las regiones por defecto (eu-west-1) no alcanza');
+  r1.params.DenyOtherRegions = ['us-east-1', 'sa-east-1'];
+  assert.equal(ok(r1, 'r1'), true);
+  assert.equal(ok(S.preset({}), 'r2'), false);
+  assert.equal(ok(S.preset({ add: { workloads: ['DenyLargeInstances'], ml: ['AllowMLInstanceTypes'] } }), 'r2'), true);
+  assert.equal(ok(S.preset({ bucketPolicy: 'public' }), 'r3'), false);
+  assert.equal(ok(S.preset({ bucketPolicy: 'public', add: { root: ['DenyOutsideOrg'] } }), 'r3'), true);
 });

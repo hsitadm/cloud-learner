@@ -4,10 +4,16 @@ import { open } from './helpers.mjs';
 
 test('escenario de regiones: bloquea en el Root; al quitar la SCP, se permite', async ({ page }) => {
   const errors = await open(page, 'sim/regions');
-  await expect(page.locator('#title')).toHaveText('Simulador de políticas');
+  await expect(page.locator('#title')).toHaveText('Regiones bloqueadas');
   await expect(page.locator('#mets')).toContainText('Bloqueado');
   await expect(page.locator('#mets')).toContainText('DenyOtherRegions');
-  await page.locator('input[data-lv="root"][data-p="DenyOtherRegions"]').uncheck();
+  await expect(page.locator('.simbox')).toContainText('Situación');
+  await expect(page.locator('select[data-k="sel"]')).toHaveValue('root');
+  await page.locator('input[data-param="DenyOtherRegions"][value="sa-east-1"]').check();
+  await expect(page.locator('#mets')).toContainText('Permitido');
+  await page.locator('input[data-param="DenyOtherRegions"][value="sa-east-1"]').uncheck();
+  await expect(page.locator('#mets')).toContainText('Bloqueado');
+  await page.locator('button[data-detach="DenyOtherRegions"]').click();
   await expect(page.locator('#mets')).toContainText('Permitido');
   expect(await page.evaluate(() => window.__audit())).toEqual([]);
   expect(errors).toEqual([]);
@@ -16,25 +22,44 @@ test('escenario de regiones: bloquea en el Root; al quitar la SCP, se permite', 
 test('perímetro de datos: el externo queda bloqueado por la RCP', async ({ page }) => {
   await open(page, 'sim/perimeter');
   await expect(page.locator('#mets')).toContainText('RCP');
-  await expect(page.locator('#check table')).toContainText('DenyOutsideOrg');
+  await expect(page.locator('#check table').first()).toContainText('DenyOutsideOrg');
 });
 
-test('reto 1: sin la SCP falla; con la SCP en el Root se cumple', async ({ page }) => {
-  const errors = await open(page, 'sim');
-  await page.locator('button[data-ch="r1"][data-a="load"]').click();
-  await page.locator('button[data-ch="r1"][data-a="check"]').click();
-  await expect(page.locator('.simchk li.bad').first()).toBeVisible();
-  await page.locator('input[data-lv="root"][data-p="DenyOtherRegions"]').check();
-  await page.locator('button[data-ch="r1"][data-a="check"]').click();
-  await expect(page.locator('.simchk li.bad')).toHaveCount(0);
+test('reto 1 guiado: pruebas en vivo, pistas, parámetro de regiones, mapa y matriz', async ({ page }) => {
+  const errors = await open(page, 'sim/reto-r1');
+  await expect(page.locator('#title')).toHaveText('Reto 1 · Regiones');
+  await expect(page.locator('.simbox .simchk li')).toHaveCount(5);
+  await expect(page.locator('.simbox .simchk li.bad').first()).toBeVisible();
+  await page.locator('button[data-a="hint"]').click();
+  await expect(page.locator('.simhint')).toHaveCount(1);
+  await page.locator('select[data-k="attach"]').selectOption('DenyOtherRegions');
+  await page.locator('input[data-param="DenyOtherRegions"][value="eu-west-1"]').uncheck();
+  await page.locator('input[data-param="DenyOtherRegions"][value="sa-east-1"]').check();
+  await expect(page.locator('.simdone')).toBeVisible();
+  await expect(page.locator('.simbox .simchk li.bad')).toHaveCount(0);
+  await expect(page.locator('#check .simov')).toContainText('DenyOtherRegions (us-east-1, sa-east-1)');
+  await page.locator('#dia g.ent[data-id="nd-workloads"]').click({ force: true });
+  await expect(page.locator('select[data-k="sel"]')).toHaveValue('workloads');
+  await page.locator('button[data-mx="333333333333|ap-east-1"]').click();
+  await expect(page.locator('#mets')).toContainText('DenyOtherRegions');
+  expect(await page.evaluate(() => window.__audit())).toEqual([]);
   await page.locator('#tabs button[data-v="learn"]').click();
-  await expect(page.locator('#title')).not.toHaveText('Simulador de políticas');
+  await expect(page.locator('#title')).not.toHaveText('Reto 1 · Regiones');
   expect(errors).toEqual([]);
+});
+
+test('reto 3: las pruebas muestran que importan los buckets de dev y prod', async ({ page }) => {
+  await open(page, 'sim/reto-r3');
+  await expect(page.locator('.simbox .simchk')).toContainText('dev');
+  await expect(page.locator('.simbox .simchk')).toContainText('prod');
+  await page.locator('select[data-k="attach"]').selectOption('DenyOutsideOrg');
+  await expect(page.locator('.simdone')).toBeVisible();
 });
 
 test('escenarios en inglés', async ({ page }) => {
   await open(page, 'sim/keys', 'en');
-  await expect(page.locator('#title')).toHaveText('Policy simulator');
+  await expect(page.locator('#title')).toHaveText('Create an IAM key');
+  await expect(page.locator('.simbox')).toContainText('What to look at');
   await expect(page.locator('#mets')).toContainText('DenyIAMUserActions');
 });
 

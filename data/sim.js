@@ -21,7 +21,9 @@ window.CLSIM_DATA = {
   rcpServices: ['s3', 'kms', 'sts', 'sqs', 'secretsmanager', 'dynamodb', 'ecr'],
   regions: ['us-east-1', 'eu-west-1', 'sa-east-1', 'ap-east-1'],
   instanceTypes: ['t3.micro', 't3.medium', 'g6.12xlarge', 'p5.48xlarge'],
-  models: ['amazon.nova-pro-v1:0', 'meta.llama3-70b-instruct-v1:0'],
+  models: ['amazon.nova-pro-v1:0', 'amazon.nova-lite-v1:0', 'meta.llama3-70b-instruct-v1:0'],
+  // Opciones de cada tipo de parámetro.
+  paramOptions: { regions: 'regions', types: 'instanceTypes', models: 'models' },
   // Acciones: servicio, si es global (la llamada sale de us-east-1) y cómo se arma el recurso.
   actions: {
     'ec2:RunInstances': { svc: 'ec2', res: r => `arn:aws:ec2:${r.region}:${r.account}:instance/*` },
@@ -35,19 +37,19 @@ window.CLSIM_DATA = {
   policies: {
     FullAWSAccess: { type: 'scp', aws: true, doc: { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: '*', Resource: '*' }] } },
     AllowOnlyEC2S3: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: ['ec2:*', 's3:*'], Resource: '*' }] } },
-    DenyOtherRegions: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Deny',
+    DenyOtherRegions: { type: 'scp', param: 'regions', make: v => ({ Version: '2012-10-17', Statement: [{ Effect: 'Deny',
       NotAction: ['a4b:*', 'acm:*', 'aws-marketplace-management:*', 'aws-marketplace:*', 'aws-portal:*', 'budgets:*', 'ce:*', 'chime:*', 'cloudfront:*', 'config:*', 'cur:*', 'directconnect:*', 'ec2:DescribeRegions', 'ec2:DescribeTransitGateways', 'ec2:DescribeVpnGateways', 'fms:*', 'globalaccelerator:*', 'health:*', 'iam:*', 'importexport:*', 'kms:*', 'mobileanalytics:*', 'networkmanager:*', 'organizations:*', 'pricing:*', 'route53:*', 'route53domains:*', 's3:GetAccountPublic*', 's3:ListAllMyBuckets', 's3:ListMultiRegionAccessPoints', 's3:PutAccountPublic*', 'shield:*', 'sts:*', 'support:*', 'trustedadvisor:*', 'waf-regional:*', 'waf:*', 'wafv2:*', 'wellarchitected:*'],
-      Resource: '*', Condition: { StringNotEquals: { 'aws:RequestedRegion': ['us-east-1', 'eu-west-1'] }, ArnNotLike: { 'aws:PrincipalARN': 'arn:aws:iam::*:role/BreakGlass' } } }] } },
-    DenyLargeInstances: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: 'ec2:RunInstances', Resource: 'arn:aws:ec2:*:*:instance/*',
-      Condition: { StringNotEquals: { 'ec2:InstanceType': ['t3.micro', 't3.small', 't3.medium'] } } }] } },
-    AllowMLInstanceTypes: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: 'ec2:RunInstances', Resource: 'arn:aws:ec2:*:*:instance/*',
-      Condition: { StringNotLike: { 'ec2:InstanceType': ['t3.*', 'g6.*'] } } }] } },
+      Resource: '*', Condition: { StringNotEquals: { 'aws:RequestedRegion': v }, ArnNotLike: { 'aws:PrincipalARN': 'arn:aws:iam::*:role/BreakGlass' } } }] }) },
+    DenyLargeInstances: { type: 'scp', param: 'types', make: v => ({ Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: 'ec2:RunInstances', Resource: 'arn:aws:ec2:*:*:instance/*',
+      Condition: { StringNotEquals: { 'ec2:InstanceType': v } } }] }) },
+    AllowMLInstanceTypes: { type: 'scp', param: 'types', make: v => ({ Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: 'ec2:RunInstances', Resource: 'arn:aws:ec2:*:*:instance/*',
+      Condition: { StringNotEquals: { 'ec2:InstanceType': v } } }] }) },
     DenyIAMUserActions: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Deny',
       Action: ['iam:CreateUser', 'iam:CreateAccessKey', 'iam:UpdateAccessKey', 'iam:CreateServiceSpecificCredential', 'iam:CreateLoginProfile'],
       Resource: '*', Condition: { ArnNotLike: { 'aws:PrincipalARN': 'arn:aws:iam::*:role/BreakGlass' } } }] } },
-    DenyUnapprovedModels: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Deny',
+    DenyUnapprovedModels: { type: 'scp', param: 'models', make: v => ({ Version: '2012-10-17', Statement: [{ Effect: 'Deny',
       Action: ['bedrock:InvokeModel', 'bedrock:InvokeModelWithResponseStream', 'bedrock:PutFoundationModelEntitlement'],
-      NotResource: 'arn:aws:bedrock:*::foundation-model/amazon.nova-*' }] } },
+      NotResource: v.map(m => 'arn:aws:bedrock:*::foundation-model/' + m) }] }) },
     DenyLeaveOrg: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: 'organizations:LeaveOrganization', Resource: '*' }] } },
     DenyStopLogging: { type: 'scp', doc: { Version: '2012-10-17', Statement: [{ Effect: 'Deny', Action: ['cloudtrail:StopLogging', 'cloudtrail:DeleteTrail'], Resource: '*',
       Condition: { ArnNotLike: { 'aws:PrincipalARN': 'arn:aws:iam::*:role/BreakGlass' } } }] } },
@@ -62,6 +64,8 @@ window.CLSIM_DATA = {
     '111111111111': ['FullAWSAccess', 'RCPFullAWSAccess'], '222222222222': ['FullAWSAccess', 'RCPFullAWSAccess'], '333333333333': ['FullAWSAccess', 'RCPFullAWSAccess'], '444444444444': ['FullAWSAccess', 'RCPFullAWSAccess'] },
     parents: { '111111111111': 'workloads', '222222222222': 'workloads', '333333333333': 'ml', '444444444444': 'security' },
     bucketPolicy: 'none',
+    // Valores de las políticas con parámetros (una política es un solo documento: el valor vale en todos los niveles donde está adjunta).
+    params: { DenyOtherRegions: ['us-east-1', 'eu-west-1'], DenyLargeInstances: ['t3.micro', 't3.medium'], AllowMLInstanceTypes: ['t3.micro', 't3.medium', 'g6.12xlarge'], DenyUnapprovedModels: ['amazon.nova-pro-v1:0'] },
     req: { principal: 'admin', account: '111111111111', action: 'ec2:RunInstances', region: 'us-east-1', instanceType: 't3.micro', model: 'amazon.nova-pro-v1:0', resourceAccount: '111111111111', https: true } }),
   // Escenarios: cambios sobre el estado base (attach agrega a cada nivel; detach quita).
   presets: {
@@ -92,10 +96,11 @@ window.CLSIM_DATA = {
   // Retos: el estudiante arma las políticas; cada chequeo es una solicitud con el resultado esperado.
   challenges: {
     r1: { checks: [
-      { req: { principal: 'admin', account: '111111111111', action: 'ec2:RunInstances', region: 'sa-east-1', instanceType: 't3.micro' }, want: 'deny' },
+      { req: { principal: 'admin', account: '111111111111', action: 'ec2:RunInstances', region: 'sa-east-1', instanceType: 't3.micro' }, want: 'allow' },
+      { req: { principal: 'admin', account: '222222222222', action: 'ec2:RunInstances', region: 'us-east-1', instanceType: 't3.micro' }, want: 'allow' },
+      { req: { principal: 'admin', account: '111111111111', action: 'ec2:RunInstances', region: 'eu-west-1', instanceType: 't3.micro' }, want: 'deny' },
       { req: { principal: 'admin', account: '333333333333', action: 'ec2:RunInstances', region: 'ap-east-1', instanceType: 't3.micro' }, want: 'deny' },
-      { req: { principal: 'admin', account: '111111111111', action: 'iam:CreateRole', region: 'us-east-1' }, want: 'allow' },
-      { req: { principal: 'admin', account: '111111111111', action: 'ec2:RunInstances', region: 'us-east-1', instanceType: 't3.micro' }, want: 'allow' }] },
+      { req: { principal: 'admin', account: '111111111111', action: 'iam:CreateRole', region: 'us-east-1' }, want: 'allow' }] },
     r2: { checks: [
       { req: { principal: 'admin', account: '333333333333', action: 'ec2:RunInstances', region: 'us-east-1', instanceType: 'g6.12xlarge' }, want: 'allow' },
       { req: { principal: 'admin', account: '111111111111', action: 'ec2:RunInstances', region: 'us-east-1', instanceType: 'p5.48xlarge' }, want: 'deny' },

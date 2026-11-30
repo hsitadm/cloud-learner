@@ -1,90 +1,166 @@
 /* Cloud Learner — js/sim/ui.js
-   Pantalla del simulador de evaluación (#sim, #sim/<escenario>). Usa el motor (js/sim/engine.js),
-   los datos (data/sim.js) y el mismo dibujo de las lecciones (paint). Se carga bajo demanda.
+   Pantalla del simulador de evaluación (#sim, #sim/<escenario>, #sim/reto-<id>, #sim/merge). Usa el motor
+   (js/sim/engine.js), los datos (data/sim.js) y el mismo dibujo de las lecciones (paint). Se carga bajo demanda.
+   El diagrama es el mapa completo de la organización: cada nodo muestra sus políticas y la solicitud que se
+   prueba se dibuja como un camino. Al hacer clic en un nodo (o elegirlo en el panel) se editan sus políticas.
    Script clásico: usa las funciones globales de geometry.js, content.js, renderer.js y ui.js. */
 (function () {
   const D = window.CLSIM_DATA, S = window.CLSIM;
-  let st = null, chRes = {}, first = true;
+  let st = null, first = true, mode = null, hints = 0; // mode: { k: 'preset' | 'ch', id }
   const u = k => U_(k) || k;
-  const pName = id => (D.policies[id] && D.policies[id].type === 'rcp' ? 'RCP · ' : 'SCP · ') + id;
+  const fill = (k, o) => Object.entries(o).reduce((t, [a, b]) => t.split('{' + a + '}').join(b), u(k));
+  const P = n => D.policies[n];
   const acc = id => D.accounts.find(a => a.id === id);
-  const lvName = id => id === 'root' ? 'Root' : (D.ous.find(o => o.id === id) || {}).name ? 'OU ' + D.ous.find(o => o.id === id).name : (acc(id) || {}).name;
+  const ouOf = id => D.ous.find(o => o.id === id);
+  const lvName = id => id === 'root' ? 'Root' : ouOf(id) ? 'OU ' + ouOf(id).name : (acc(id) || {}).name;
+  const LEVELS = () => ['root', ...D.ous.map(o => o.id), ...D.accounts.map(a => a.id)];
+  const custom = id => (st.attach[id] || []).filter(n => !P(n).aws);
+  const noFull = id => !(st.attach[id] || []).includes('FullAWSAccess');
+  const where = n => LEVELS().filter(id => (st.attach[id] || []).includes(n));
+  const above = id => id === 'root' ? [] : ouOf(id) ? ['root'] : ['root', st.parents[id]];
+  const docOf = n => S.docOf(st, n);
+  const tag = n => `<i class="${P(n).type}">${P(n).type.toUpperCase()}</i>`;
+  const opts = n => D[D.paramOptions[P(n).param]];
+  const withParam = n => P(n).param ? `${n} (${(st.params[n] || []).join(', ')})` : n;
+  const member = q => !['external', 'mgmt'].includes(q.principal);
 
+  /* ---------- Mapa de la organización ---------- */
+  function layout() {
+    // Cada OU ocupa tantos lugares como cuentas tiene (al menos uno); los lugares se reparten de arriba abajo.
+    const slots = [];
+    D.ous.forEach(o => { const as = D.accounts.filter(a => st.parents[a.id] === o.id); (as.length ? as : [null]).forEach(a => slots.push([o.id, a && a.id])); });
+    const n = slots.length, top = -34, step = n > 1 ? Math.max(9.5, 38 / (n - 1)) : 0, mid = top + step * (n - 1) / 2, pos = { root: [-1, mid] };
+    slots.forEach(([o, a], i) => { const b = top + step * i; if (a) pos[a] = [21, b]; (pos[o] = pos[o] || []).push(b); });
+    D.ous.forEach(o => { const bs = pos[o.id]; pos[o.id] = [10, bs.reduce((x, y) => x + y, 0) / bs.length]; });
+    return { pos, mid, top };
+  }
   function scene(r) {
-    const q = st.req, ext = q.principal === 'external', mg = q.principal === 'mgmt';
-    const who = blk('dev', ...at(-11, -14), ext ? 'red' : 'orange', u('simPS_' + q.principal), { ic: ext ? 'globe' : q.principal === 'slr' ? 'loop' : 'user', s: 2, h: 30 });
-    const tgtOk = r.decision === 'allow';
-    const tgt = blk('tgt', ...at(31, -14), tgtOk ? 'green' : 'red', q.action.split(':')[1], { ic: q.action.startsWith('s3') ? 'db' : q.action.startsWith('bedrock') ? 'loop' : q.action.startsWith('iam') ? 'key' : q.action.startsWith('cloudtrail') ? 'log' : q.action.startsWith('organizations') ? 'org' : 'srv', s: 2, h: 32, b: [tgtOk ? '✓' : '✗', tgtOk ? 'ok' : 'bad'] });
-    if (mg) return { e: [blk('dev', ...at(-11, -14), 'orange', u('simPS_mgmt'), { ic: 'acct', s: 2, h: 30, b: [u('simNoScp'), 'bad'] }), tgt], f: [['dev', 'tgt', 2, tgtOk ? undefined : 'bad']] };
-    const acct = ext ? r.resAcct : q.account, ou = st.parents[acct], ids = ['root', ou, acct], gid = ['gr', 'go', 'ga'];
-    const badge = id => { const s = r.steps.filter(x => x.levelId === id); const bad = s.find(x => x.result === 'deny' || x.result === 'implicit');
-      if (bad) return [(bad.layer.toUpperCase()) + ': ' + (bad.policy || u('simNoAllowShort')), 'bad'];
-      const pol = (st.attach[id] || []).filter(n => !D.policies[n].aws); return [pol.length ? pol.join(' · ') : '✓', 'ok']; };
-    const gates = [blk('gr', ...at(-1, -14), 'violet', 'Root', { ic: 'org', s: 2, h: 32, b: badge('root') }), blk('go', ...at(9, -14), 'violet', lvName(ou), { ic: 'ou', s: 2, h: 32, b: badge(ou) }),
-      blk('ga', ...at(19, -14), 'blue', acc(acct).name, { ic: 'acct', s: 2, h: 32, b: badge(acct) })];
-    const chain = [['dev', 'gr'], ['gr', 'go'], ['go', 'ga'], ['ga', 'tgt']];
-    const stop = r.decision === 'deny' ? (r.levelId ? ids.indexOf(r.levelId) : 3) : 4;
-    const f = chain.slice(0, Math.min(stop + 1, 4)).map((c, i) => [...c, 1, i === stop ? 'bad' : undefined]);
-    return { e: [who, ...gates, tgt], f };
+    const q = st.req, ext = q.principal === 'external', mg = q.principal === 'mgmt', { pos, mid, top } = layout();
+    const pathAcct = ext ? r.resAcct : q.account, path = mg ? [] : ['root', st.parents[pathAcct], pathAcct];
+    const stopId = r.decision === 'deny' ? r.levelId : null;
+    const badge = id => {
+      if (id === stopId) { const s = r.steps.find(x => x.levelId === id && (x.result === 'deny' || x.result === 'implicit')); if (s) return [s.layer.toUpperCase() + ': ' + (s.policy || u('simNoAllowShort')), 'bad']; }
+      const c = custom(id), miss = noFull(id) ? [u('simOverMissing')] : [], all = [...miss, ...c];
+      if (!all.length) return null;
+      return [all.length > 2 ? all.slice(0, 2).join(' · ') + ' +' + (all.length - 2) : all.join(' · '), miss.length ? 'bad' : (path.includes(id) ? 'ok' : undefined)];
+    };
+    const node = (id, c, ic, s) => blk('nd-' + id, ...at(...pos[id]), c, lvName(id), { ic, s, h: s > 1.9 ? 32 : 28, b: badge(id), st: st.sel === id ? 'hi' : '' });
+    const e = [node('root', 'violet', 'org', 2), ...D.ous.map(o => node(o.id, 'violet', 'ou', 1.9)), ...D.accounts.map(a => node(a.id, a.id === pathAcct && !mg ? 'blue' : 'paper', 'acct', 1.8))];
+    const l = [...D.ous.map(o => ['nd-root', 'nd-' + o.id]), ...D.accounts.map(a => ['nd-' + st.parents[a.id], 'nd-' + a.id])];
+    const tgtOk = r.decision === 'allow', act = q.action;
+    e.push(blk('tgt', ...at(33, mid), tgtOk ? 'green' : 'red', act.split(':')[1], { ic: act.startsWith('s3') ? 'db' : act.startsWith('bedrock') ? 'loop' : act.startsWith('iam') ? 'key' : act.startsWith('cloudtrail') ? 'log' : act.startsWith('organizations') ? 'org' : 'srv', s: 2, h: 32, b: [tgtOk ? u('simAllow') : u('simDeny'), tgtOk ? 'ok' : 'bad'] }));
+    if (mg) {
+      e.push(blk('who', ...at(33, top), 'orange', u('simPS_mgmt'), { ic: 'acct', s: 1.9, h: 30, b: [u('simNoScp'), 'bad'] }));
+      return { e, l, f: [['who', 'tgt', 2, tgtOk ? undefined : 'bad']] };
+    }
+    e.push(blk('who', ...at(-12, mid), ext ? 'red' : 'orange', u('simPS_' + q.principal), { ic: ext ? 'globe' : q.principal === 'slr' ? 'loop' : 'user', s: 2, h: 30 }));
+    const chain = [['who', 'nd-root'], ['nd-root', 'nd-' + path[1]], ['nd-' + path[1], 'nd-' + path[2]], ['nd-' + path[2], 'tgt']];
+    const stop = r.decision === 'deny' ? (r.levelId ? path.indexOf(r.levelId) : 3) : 4;
+    return { e, l, f: chain.slice(0, Math.min(stop + 1, 4)).map((c, i) => [...c, 1, i === stop ? 'bad' : undefined]) };
   }
 
-  const why = r => {
-    if (r.decision === 'allow') return u('simWhy_' + r.why);
-    return u('simWhy_' + r.why).replace('{lv}', r.level || '').replace('{p}', r.policy || '').replace('{layer}', (r.layer || '').toUpperCase());
-  };
+  /* ---------- Textos de la decisión ---------- */
+  const why = r => u('simWhy_' + r.why).replace('{lv}', r.level || '').replace('{p}', r.policy || '').replace('{layer}', (r.layer || '').toUpperCase());
   const stepTxt = s => {
     const L = { scp: 'SCP', rcp: 'RCP', iam: 'IAM', res: u('simResPol') }[s.layer];
     const res = { allow: '✓', deny: '✗ Deny', implicit: '✗ ' + u('simImplicit'), skip: '—' }[s.result];
     const what = s.why ? u('simStep_' + s.why).replace('{svc}', s.svc || '') : (s.policy ? s.policy + (s.sid ? ' (' + s.sid + ')' : '') : (s.result === 'implicit' ? u('simNoAllowShort') : ''));
     return `<tr class="${s.result}"><td>${L}</td><td>${esc(s.level || '')}</td><td>${res}</td><td>${esc(what)}</td></tr>`;
   };
+  // La solicitud como una frase: "Ana, desde la cuenta dev, pide RunInstances en sa-east-1, tipo t3.micro."
+  function sentence(q, short) {
+    const A = D.actions[q.action], who = u((short ? 'simPS_' : 'simP_') + q.principal);
+    let x = A.global ? '' : fill('simS_reg', { r: q.region });
+    if (q.action === 'ec2:RunInstances') x += fill('simS_type', { t: q.instanceType });
+    if (q.action === 'bedrock:InvokeModel') x += fill('simS_model', { m: q.model });
+    if (q.principal === 'external') return fill('simS_ext', { who, act: q.action, o: acc(q.resourceAccount).name, x });
+    if (q.principal === 'mgmt') return fill('simS_mgmt', { who, act: q.action, x });
+    if (A.bucket) x = fill('simS_bucket', { o: acc(q.resourceAccount || q.account).name }) + x;
+    return fill('simS_member', { who, acc: acc(q.account).name, act: q.action, x });
+  }
+  const reqTxt = q => sentence({ ...D.base().req, ...q }, true);
+
+  /* ---------- Vista completa: lo configurado y la matriz ---------- */
+  function overview() {
+    const rows = LEVELS().map(id => { const c = custom(id).map(n => tag(n) + ' ' + esc(withParam(n))), miss = noFull(id) ? [`<span class="bad">${esc(u('simOverMissing'))}</span>`] : [];
+      const all = [...miss, ...c]; return `<tr class="${all.length ? 'chg' : ''}"><td><button type="button" class="simlink" data-go="${id}">${esc(lvName(id))}</button>${acc(id) ? ' <small>(' + esc(lvName(st.parents[id])) + ')</small>' : ''}</td><td class="simpols">${all.length ? all.join('<br>') : `<span class="muted">${esc(u('simOverDefault'))}</span>`}</td></tr>`; }).join('');
+    return `<h3 class="simrh">${esc(u('simOverT'))}</h3><p class="qlede">${esc(u('simOverNote'))}</p>
+<div class="tbl"><table class="simt simov"><thead><tr><th>${esc(u('simCol_level'))}</th><th>${esc(u('simOv_pols'))}</th></tr></thead><tbody>${rows}
+<tr><td>${esc(u('simBucketPolicy'))}</td><td>${esc(u('simBP_' + st.bucketPolicy))}</td></tr></tbody></table></div>`;
+  }
+  function matrix() {
+    const q = st.req, A = D.actions[q.action];
+    if (q.principal === 'mgmt') return `<h3 class="simrh">${esc(u('simMxT'))}</h3><p class="qlede">${esc(u('simMxMgmt'))}</p>`;
+    const cols = A.global ? [null] : D.regions;
+    const cell = (a, rg) => { const rq = { ...q, region: rg || q.region }; if (q.principal === 'external') rq.resourceAccount = a; else { rq.account = a; if (A.bucket) rq.resourceAccount = a; }
+      const ok = S.evaluate(st, rq).decision === 'allow', cur = (q.principal === 'external' ? q.resourceAccount : q.account) === a && (!rg || rg === q.region);
+      return `<td class="mx ${ok ? 'ok' : 'bad'}${cur ? ' cur' : ''}"><button type="button" data-mx="${a}|${rg || ''}" aria-label="${esc(acc(a).name + ' ' + (rg || ''))}">${ok ? '✓' : '✗'}</button></td>`; };
+    return `<h3 class="simrh">${esc(u('simMxT'))}</h3><p class="qlede">${esc(u(q.principal === 'external' ? 'simMxNoteExt' : 'simMxNote'))}</p>
+<div class="tbl"><table class="simt simmx"><thead><tr><th>${esc(u(q.principal === 'external' ? 'simBucketOwner' : 'simAccount'))}</th>${cols.map(c => `<th>${esc(c || u('simMxGlobal'))}</th>`).join('')}</tr></thead><tbody>
+${D.accounts.map(a => `<tr><th>${esc(a.name)} <small>${esc(lvName(st.parents[a.id]))}</small></th>${cols.map(c => cell(a.id, c)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
 
   function render() {
     const q = st.req, r = S.evaluate(st, q);
     $('#mets').innerHTML = [[u('simM_dec'), r.decision === 'allow' ? u('simAllow') : u('simDeny'), r.decision === 'allow' ? 'ok' : 'bad'], [u('simM_layer'), r.decision === 'allow' ? '—' : (r.layer || '').toUpperCase()], [u('simM_level'), r.level || '—'], [u('simM_pol'), r.policy || '—']]
       .map(([lb, v, c]) => `<div class="met ${c || ''}"><small>${esc(lb)}</small><b>${esc(v)}</b></div>`).join('');
-    $('#cap').innerHTML = `<small>${esc(u('simCapT'))}</small>${esc(why(r))}`;
+    $('#cap').innerHTML = `<small>${esc(u('simCapT'))}</small>${esc(sentence(q))} ${esc(why(r))}`;
     const path = q.principal === 'mgmt' ? [] : ['root', st.parents[q.principal === 'external' ? r.resAcct : q.account], q.principal === 'external' ? r.resAcct : q.account];
     const json = [...new Set(path.flatMap(id => st.attach[id] || []))];
     const C = $('#check'); C.hidden = false;
     C.innerHTML = `<h3>${esc(u('simTrace'))}<span class="qsc">${esc(r.decision === 'allow' ? u('simAllow') : u('simDeny'))}</span></h3>
-<p class="qlede">${esc(why(r))}</p>
+<p class="qlede"><b>${esc(sentence(q))}</b> ${esc(why(r))}</p>
 <div class="tbl"><table class="simt"><thead><tr><th>${esc(u('simCol_layer'))}</th><th>${esc(u('simCol_level'))}</th><th>${esc(u('simCol_res'))}</th><th>${esc(u('simCol_why'))}</th></tr></thead><tbody>${r.steps.map(stepTxt).join('')}</tbody></table></div>
-<p class="note simctx"><b>${esc(u('simCtx'))}</b> ${esc(r.resource)} · aws:RequestedRegion=${esc(r.ctx['aws:RequestedRegion'])}${r.ctx['ec2:InstanceType'] ? ' · ec2:InstanceType=' + esc(r.ctx['ec2:InstanceType']) : ''} · aws:PrincipalOrgID=${esc(r.ctx['aws:PrincipalOrgID'])} · aws:SecureTransport=${esc(r.ctx['aws:SecureTransport'])}</p>
-<details class="simjson"><summary>${esc(u('simJson'))} (${json.length})</summary>${json.map(n => `<h4>${esc(pName(n))}</h4><pre><code>${esc(JSON.stringify(D.policies[n].doc, null, 2))}</code></pre>`).join('')}</details>
-<h3 class="simrh">${esc(u('simChT'))}</h3><p class="qlede">${esc(u('simChLede'))}</p>
-${Object.keys(D.challenges).map(id => { const c = chRes[id]; return `<div class="qq${c ? (c.every(x => x.ok) ? ' ok' : ' bad') : ''}"><p class="qn"><b>${esc(u('simCh_' + id + '_t'))}</b> ${esc(u('simCh_' + id))}</p>
-<div class="simbtn"><button type="button" class="pop" data-ch="${id}" data-a="load">${esc(u('simChLoad'))}</button><button type="button" class="pop go" data-ch="${id}" data-a="check">${esc(u('simChCheck'))}</button></div>
-${c ? `<ul class="simchk">${c.map(x => `<li class="${x.ok ? 'ok' : 'bad'}">${x.ok ? '✓' : '✗'} ${esc(reqTxt(x.req))} → ${esc(u(x.want === 'allow' ? 'simWantAllow' : 'simWantDeny'))}${x.ok ? '' : ' (' + esc(u(x.got === 'allow' ? 'simAllow' : 'simDeny')) + ')'}</li>`).join('')}</ul>${c.every(x => x.ok) ? `<p class="qe"><b>${esc(u('qRight'))}</b> ${esc(u('simCh_' + id + '_ok'))}</p>` : ''}` : ''}</div>`; }).join('')}`;
+<p class="note simctx"><b>${esc(u('simCtx'))}</b> ${esc(r.resource)} · aws:RequestedRegion=${esc(r.ctx['aws:RequestedRegion'])}${r.ctx['ec2:InstanceType'] ? ' · ec2:InstanceType=' + esc(r.ctx['ec2:InstanceType']) : ''} · aws:PrincipalOrgID=${esc(r.ctx['aws:PrincipalOrgID'])} · aws:PrincipalARN=${esc(r.ctx['aws:PrincipalARN'])}</p>
+<details class="simjson"><summary>${esc(u('simJson'))} (${json.length})</summary>${json.map(n => `<h4>${tag(n)} ${esc(n)}</h4><pre><code>${esc(JSON.stringify(docOf(n), null, 2))}</code></pre>`).join('')}</details>
+${matrix()}${overview()}`;
     paint(scene(r), first); first = false;
   }
-  const reqTxt = q => `${u('simP_' + q.principal)}${q.principal === 'external' ? ' → ' + acc(q.resourceAccount).name : ' @ ' + (acc(q.account) || {}).name} · ${q.action}${D.actions[q.action].global ? '' : ' · ' + q.region}${q.instanceType && q.action === 'ec2:RunInstances' ? ' · ' + q.instanceType : ''}`;
 
-  const sel = (k, opts, v, lb) => `<label class="simf2"><span>${esc(lb)}</span><select data-k="${k}">${opts.map(([val, t]) => `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  /* ---------- Panel: contexto, solicitud y configuración del nodo elegido ---------- */
+  const sel = (k, op, v, lb) => `<label class="simf2"><span>${esc(lb)}</span><select data-k="${k}">${op.map(([val, t]) => `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  function context() {
+    if (!mode) return `<div class="simbox"><p>${esc(u('simStartHint'))}</p><div class="simpre">${Object.keys(D.challenges).map(id => `<a class="chip q" href="#sim/reto-${id}">${esc(u('simCh_' + id + '_t'))}</a>`).join('')}</div></div>`;
+    if (mode.k === 'preset') return `<div class="simbox"><b class="simbt">${esc(u('simPre_' + mode.id))}</b><h4>${esc(u('simSit'))}</h4><p>${esc(u('simPre_' + mode.id + '_ctx'))}</p><h4>${esc(u('simSee'))}</h4><p>${esc(u('simPre_' + mode.id + '_see'))}</p></div>`;
+    const id = mode.id, ch = D.challenges[id], res = S.check(st, ch), done = res.every(x => x.ok), n = res.filter(x => x.ok).length;
+    return `<div class="simbox ch${done ? ' ok' : ''}"><b class="simbt">${esc(u('simCh_' + id + '_t'))}</b>
+<h4>${esc(u('simSit'))}</h4><p>${esc(u('simCh_' + id + '_ctx'))}</p>
+<h4>${esc(u('simChGoal'))}</h4><p><b>${esc(u('simCh_' + id))}</b></p>
+<h4>${esc(u('simChTests'))} <span class="simprog">${esc(fill('simChProgress', { n, t: res.length }))}</span></h4><p class="note">${esc(u('simChTestsNote'))}</p>
+<ul class="simchk">${res.map((x, i) => `<li class="${x.ok ? 'ok' : 'bad'}"><button type="button" class="simlink" data-try="${i}">${x.ok ? '✓' : '✗'} ${esc(reqTxt(x.req))} → ${esc(u(x.want === 'allow' ? 'simWantAllow' : 'simWantDeny'))}${x.ok ? '' : ' · ' + esc(u('simNow')) + ': ' + esc(u(x.got === 'allow' ? 'simAllow' : 'simDeny'))}</button></li>`).join('')}</ul>
+${done ? `<div class="simdone"><b>${esc(u('simChDone'))}</b> ${esc(u('simCh_' + id + '_ok'))}</div>` : ''}
+${[1, 2, 3].filter(h => h <= hints).map(h => `<p class="simhint"><b>${esc(u('simChHintT'))} ${h}:</b> ${esc(u('simCh_' + id + '_h' + h))}</p>`).join('')}
+<div class="simbtn">${hints < 3 && !done ? `<button type="button" class="pop" data-a="hint">${esc(fill('simChHint', { n: hints + 1 }))}</button>` : ''}<button type="button" class="pop" data-a="reset">${esc(u('simChRestart'))}</button><a class="pop" href="#sim">${esc(u('simChExit'))}</a></div></div>`;
+  }
+  function policyItem(n, lv) {
+    const p = P(n), shared = where(n).filter(x => x !== lv);
+    const param = p.param ? `<fieldset class="simparam"><legend>${esc(u('simPar_' + p.param))}</legend>${opts(n).map(o => `<label><input type="checkbox" data-param="${n}" value="${esc(o)}" ${(st.params[n] || []).includes(o) ? 'checked' : ''}> ${esc(o)}</label>`).join('')}</fieldset>${shared.length ? `<p class="note">${esc(fill('simParShared', { lv: shared.map(lvName).join(', ') }))}</p>` : ''}` : '';
+    return `<div class="simpi"><div class="simpih">${tag(n)}<b>${esc(n)}</b>${p.fixed ? `<span class="muted">${esc(u('simFixed'))}</span>` : `<button type="button" class="simx" data-detach="${n}">${esc(u('simDetach'))}</button>`}</div>
+<p>${esc(u('simPD_' + n))}</p>${param}<details class="simjson"><summary>${esc(u('simSeeJson'))}</summary><pre><code>${esc(JSON.stringify(docOf(n), null, 2))}</code></pre></details></div>`;
+  }
   function form() {
-    const q = st.req, A = D.actions[q.action], mem = D.accounts.map(a => [a.id, `${a.name} (${lvName(st.parents[a.id])})`]);
-    const levels = ['root', ...D.ous.map(o => o.id), ...D.accounts.map(a => a.id)];
-    const lib = Object.keys(D.policies);
+    const q = st.req, A = D.actions[q.action], mem = D.accounts.map(a => [a.id, `${a.name} (${lvName(st.parents[a.id])})`]), lv = st.sel;
+    const here = st.attach[lv] || [], up = above(lv), free = Object.keys(D.policies).filter(n => !here.includes(n));
     $('#step').innerHTML = `<div class="sh"><span>${esc(u('simTag'))}</span><span class="kind conceito">${esc(u('simKind'))}</span></div>
-<h2>${esc(u('simH'))}</h2><p>${esc(u('simIntro'))}</p>
-${sel('preset', [['', u('simPresetPick')], ...Object.keys(D.presets).map(id => [id, u('simPre_' + id)])], '', u('simPresets'))}
-<h3>${esc(u('simReq'))}</h3>
+${context()}
+<h3>${esc(u('simReq'))}</h3><p class="simsent">${esc(sentence(q))}</p>
 ${sel('principal', ['admin', 'noperm', 'breakglass', 'slr', 'mgmt', 'external'].map(p => [p, u('simP_' + p)]), q.principal, u('simWho'))}
-${['external', 'mgmt'].includes(q.principal) ? '' : sel('account', mem, q.account, u('simAccount'))}
+${member(q) ? sel('account', mem, q.account, u('simAccount')) : ''}
 ${sel('action', Object.keys(D.actions).map(a => [a, a]), q.action, u('simAction'))}
 ${A.global ? `<p class="note">${esc(u('simGlobal'))}</p>` : sel('region', D.regions.map(x => [x, x]), q.region, u('simRegion'))}
 ${q.action === 'ec2:RunInstances' ? sel('instanceType', D.instanceTypes.map(x => [x, x]), q.instanceType, u('simType')) : ''}
 ${q.action === 'bedrock:InvokeModel' ? sel('model', D.models.map(x => [x, x]), q.model, u('simModel')) : ''}
 ${A.bucket ? sel('resourceAccount', mem, q.resourceAccount, u('simBucketOwner')) + sel('bucketPolicy', ['none', 'org', 'public'].map(x => [x, u('simBP_' + x)]), st.bucketPolicy, u('simBucketPolicy')) : ''}
 <label class="simf2 chk"><input type="checkbox" data-k="https" ${q.https !== false ? 'checked' : ''}> <span>${esc(u('simHttps'))}</span></label>
-<h3>${esc(u('simPols'))}</h3><p class="note">${esc(u('simPolsNote'))}</p>
-${levels.map(id => { const at0 = st.attach[id] || [], isAcc = !!acc(id);
-  return `<details class="simlv"${id === 'root' ? ' open' : ''}><summary>${esc(lvName(id))}<span>${at0.filter(n => !D.policies[n].aws).length || ''}</span></summary>
-${isAcc ? sel('parent:' + id, D.ous.map(o => [o.id, 'OU ' + o.name]), st.parents[id], u('simMove')) : ''}
-${lib.map(n => { const p = D.policies[n]; return `<label class="simpol"><input type="checkbox" data-lv="${id}" data-p="${n}" ${at0.includes(n) ? 'checked' : ''} ${p.fixed ? 'disabled' : ''}> <i class="${p.type}">${p.type.toUpperCase()}</i> ${esc(n)}</label>`; }).join('')}</details>`; }).join('')}
-<div class="simbtn"><button type="button" class="pop" data-a="reset">${esc(u('simReset'))}</button></div>`;
+<h3>${esc(u('simNodeT'))}</h3><p class="note">${esc(u('simNodeHint'))}</p>
+${sel('sel', LEVELS().map(id => [id, (acc(id) ? '    ' : ouOf(id) ? '  ' : '') + lvName(id) + (custom(id).length ? ` · ${custom(id).length}` : '') + (noFull(id) ? ' · !' : '')]), lv, u('simNodePick'))}
+${acc(lv) ? sel('parent:' + lv, D.ous.map(o => [o.id, 'OU ' + o.name]), st.parents[lv], u('simMove')) : ''}
+<h4 class="simsub">${esc(fill('simHere', { lv: lvName(lv) }))}</h4>
+${here.length ? here.map(n => policyItem(n, lv)).join('') : `<p class="note">${esc(u('simNone'))}</p>`}
+${sel('attach', [['', u('simAttach')], ...free.map(n => [n, P(n).type.toUpperCase() + ' · ' + n])], '', u('simAttachLb'))}
+${up.length ? `<h4 class="simsub">${esc(u('simAbove'))}</h4><ul class="simup">${up.map(id => `<li><button type="button" class="simlink" data-go="${id}">${esc(lvName(id))}</button>: ${(st.attach[id] || []).map(n => tag(n) + ' ' + esc(withParam(n))).join(', ') || esc(u('simNone'))}</li>`).join('')}</ul><p class="note">${esc(u('simAboveNote'))}</p>` : ''}
+<div class="simbtn"><button type="button" class="pop" data-a="reset">${esc(u(mode && mode.k === 'ch' ? 'simChRestart' : 'simReset'))}</button></div>`;
   }
-
 
   /* ---------- Modo herencia declarativa (#sim/merge) ---------- */
   const MG = window.CLMERGE, LV = () => [['root', 'Root'], ['ou', 'OU Workloads'], ['acct', u('simAccountWord') + ' dev']];
@@ -126,43 +202,65 @@ ${LV().map(([id, name], i) => `<label class="simf2"><span>${esc(name)}</span><te
   let mq = 0;
   $('#step').addEventListener('input', e => { if (!SIMUI.active || !e.target.dataset.m) return; clearTimeout(mq); mq = setTimeout(mergeRender, 250); });
   function update() { form(); render(); }
+  function start(id) {
+    hints = 0; mode = null;
+    if ((id || '').startsWith('reto-') && D.challenges[id.slice(5)]) { const ch = D.challenges[id.slice(5)]; mode = { k: 'ch', id: id.slice(5) }; st = S.preset({ bucketPolicy: ch.bucketPolicy, req: ch.checks[0].req }); st.sel = 'root'; }
+    else if (D.presets[id]) { const p = D.presets[id]; mode = { k: 'preset', id }; st = S.preset(p); st.sel = Object.keys({ ...(p.add || {}), ...(p.detach || {}) })[0] || 'root'; }
+    else { st = st || D.base(); st.sel = st.sel || 'root'; }
+  }
   const SIMUI = {
     active: false,
     open(id) {
-      SIMUI.active = true; document.body.classList.add('simmode'); first = true; chRes = {};
+      SIMUI.active = true; document.body.classList.add('simmode'); first = true;
       if (id === 'merge' || (id || '').startsWith('merge-')) { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#chips').innerHTML = `<span class="chip a">@@assign · @@append · @@remove</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`; openMerge((id || '').slice(6)); applyUI(); return; }
-      st = D.presets[id] ? S.preset(D.presets[id]) : (st || D.base());
+      start(id);
       $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`;
-      $('#title').textContent = u('simT'); $('#lede').textContent = u('simLede');
+      $('#title').textContent = mode ? u(mode.k === 'ch' ? 'simCh_' + mode.id + '_t' : 'simPre_' + mode.id) : u('simT'); $('#lede').textContent = u('simLede');
       $('#chips').innerHTML = `<span class="chip a">SCP · RCP · IAM</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`;
       $('#learn').innerHTML = u('simGoals').split('|').map(g => `<li><i></i>${esc(g)}</li>`).join('');
-      $('#trkn').textContent = ''; $('#dots').innerHTML = `<div class="simpre"><a class="chip q" href="#sim/merge">${esc(u('simMg_go'))} →</a>${Object.keys(D.presets).map(p => `<a class="chip" href="#sim/${p}">${esc(u('simPre_' + p))}</a>`).join('')}</div>`;
-      document.title = `${u('simT')} · Cloud Learner`;
+      $('#trkn').textContent = '';
+      $('#dots').innerHTML = `<div class="simpre"><b class="simpl">${esc(u('simChT'))}</b>${Object.keys(D.challenges).map(p => `<a class="chip q${mode && mode.k === 'ch' && mode.id === p ? ' on' : ''}" href="#sim/reto-${p}">${esc(u('simCh_' + p + '_t'))}</a>`).join('')}</div>
+<div class="simpre"><b class="simpl">${esc(u('simPresets'))}</b>${Object.keys(D.presets).map(p => `<a class="chip${mode && mode.k === 'preset' && mode.id === p ? ' on' : ''}" href="#sim/${p}">${esc(u('simPre_' + p))}</a>`).join('')}</div>
+<div class="simpre"><a class="chip" href="#sim">${esc(u('simFree'))}</a><a class="chip" href="#sim/merge">${esc(u('simMg_go'))} →</a></div>`;
+      document.title = `${$('#title').textContent} · Cloud Learner`;
       update(); applyUI();
     },
     close() { SIMUI.active = false; document.body.classList.remove('simmode'); },
     key() { return false; }
   };
+  const setReq = r => { st.req = { ...D.base().req, ...r }; if (D.actions[st.req.action].bucket && !r.resourceAccount) st.req.resourceAccount = st.req.account; };
   $('#step').addEventListener('change', e => {
     if (!SIMUI.active) return;
     const t = e.target, k = t.dataset.k;
     if (t.dataset.m) return;
-    if (k === 'preset') { if (t.value) location.hash = 'sim/' + t.value; return; }
     if (k === 'mpreset') { if (t.value) location.hash = 'sim/merge-' + t.value; return; }
-    if (t.dataset.p) { const a = st.attach[t.dataset.lv] = st.attach[t.dataset.lv] || []; t.checked ? a.push(t.dataset.p) : a.splice(a.indexOf(t.dataset.p), 1); }
+    if (t.dataset.param) { const n = t.dataset.param, v = new Set(st.params[n] || []); t.checked ? v.add(t.value) : v.delete(t.value); st.params[n] = opts(n).filter(o => v.has(o)); }
+    else if (k === 'sel') st.sel = t.value;
+    else if (k === 'attach') { if (!t.value) return; const a = st.attach[st.sel] = st.attach[st.sel] || []; a.push(t.value); }
     else if (k && k.startsWith('parent:')) st.parents[k.slice(7)] = t.value;
     else if (k === 'bucketPolicy') st.bucketPolicy = t.value;
     else if (k === 'https') st.req.https = t.checked;
     else if (k) { st.req[k] = t.value; if (k === 'action' && D.actions[t.value].bucket && !st.req.resourceAccount) st.req.resourceAccount = st.req.account; }
-    const open = [...document.querySelectorAll('#step details.simlv')].map(d => d.open);
-    chRes = {}; update();
-    document.querySelectorAll('#step details.simlv').forEach((d, i) => { d.open = open[i]; });
+    update();
   });
-  $('#step').addEventListener('click', e => { if (!SIMUI.active) return; const b = e.target.closest('button[data-a="reset"]'); if (b) { st = D.base(); chRes = {}; first = true; update(); } });
-  $('#check').addEventListener('click', e => {
-    if (!SIMUI.active) return; const b = e.target.closest('button[data-ch]'); if (!b) return; const ch = D.challenges[b.dataset.ch];
-    if (b.dataset.a === 'load') { st = S.preset({ bucketPolicy: ch.bucketPolicy, req: ch.checks[0].req }); chRes = {}; update(); }
-    else { chRes[b.dataset.ch] = S.check(st, ch); render(); }
+  function onClick(e) {
+    if (!SIMUI.active || !st) return;
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a === 'reset') { start(mode ? (mode.k === 'ch' ? 'reto-' + mode.id : mode.id) : ''); if (!mode) { st = D.base(); st.sel = 'root'; } first = true; update(); }
+    else if (b.dataset.a === 'hint') { hints = Math.min(3, hints + 1); form(); }
+    else if (b.dataset.detach) { const a = st.attach[st.sel]; a.splice(a.indexOf(b.dataset.detach), 1); update(); }
+    else if (b.dataset.go) { st.sel = b.dataset.go; update(); }
+    else if (b.dataset.try != null) { setReq(D.challenges[mode.id].checks[+b.dataset.try].req); update(); }
+    else if (b.dataset.mx) { const [a, rg] = b.dataset.mx.split('|'); if (st.req.principal === 'external') st.req.resourceAccount = a; else { st.req.account = a; if (D.actions[st.req.action].bucket) st.req.resourceAccount = a; } if (rg) st.req.region = rg; update(); }
+  }
+  $('#step').addEventListener('click', onClick);
+  $('#check').addEventListener('click', onClick);
+  // Clic en un nodo del mapa: elegirlo para editar sus políticas.
+  $('#dia').addEventListener('click', e => {
+    if (!SIMUI.active || !st || !mode && !st) return;
+    const g = e.target.closest && e.target.closest('g.ent[data-id^="nd-"]'); if (!g) return;
+    st.sel = g.dataset.id.slice(3); update();
+    const pn = document.querySelector('#step select[data-k="sel"]'); if (pn) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
   window.SIMUI = SIMUI;
 })();
