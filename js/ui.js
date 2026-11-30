@@ -60,7 +60,7 @@ function renderQuiz(les,show){const C=$('#check'),Q=les.quiz;if(!C)return;C.hidd
  C.innerHTML=`<h3>${esc(U_('qT'))}<span class="qsc">${done?esc(U_('qScore').replace('{c}',c).replace('{n}',n)):''}</span></h3><p class="qlede">${esc(U_('qLede'))}</p>`+
   Q.map((q,i)=>{const a=ans[i],has=a!=null;return`<div class="qq${has?(a===q.ok?' ok':' bad'):''}"><p class="qn"><b>${i+1}.</b> ${esc(q.q)}</p><div class="qo">${q.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}" ${has?'disabled':''} class="${has&&j===q.ok?'right':''}${has&&j===a&&a!==q.ok?' wrong':''}">${String.fromCharCode(65+j)}. ${esc(o)}</button>`).join('')}</div>${has?`<p class="qe"><b>${esc(U_(a===q.ok?'qRight':'qWrong'))}</b> ${esc(q.e)}</p>`:''}</div>`}).join('')+
   (done?`<button type="button" class="lk qr" data-qr="1">${esc(U_('qRetry'))}</button>`:'')}
-$('#check').addEventListener('click',e=>{const les=L[cur[0]],b=e.target.closest('button[data-q]');
+$('#check').addEventListener('click',e=>{if(VIEW!=='learn'||!cur)return;const les=L[cur[0]],b=e.target.closest('button[data-q]');
  if(b){(QA[les.id]=QA[les.id]||{})[+b.dataset.q]=+b.dataset.o}else if(e.target.closest('[data-qr]')){delete QA[les.id]}else return;
  try{localStorage.setItem('cl-quiz',JSON.stringify(QA))}catch(err){}renderQuiz(les,true)});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -74,8 +74,10 @@ function parse(){const m=/^#([a-z]+)-(\d+)$/.exec(location.hash);let li=0,si=0;i
 let PEND=null; // posição pedida por go() antes do hashchange chegar (teclas rápidas)
 const go=(li,si)=>{PEND=[li,si];location.hash=window._lastLesson=`${L[li].id}-${si+1}`};
 let VIEW='learn';
-function setView(v){VIEW=v;document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('span').textContent=U_('tabLearn');b.setAttribute('aria-current','page')})}
-function show(){PEND=null;const hv=location.hash.slice(1);setView('learn');$('#svw')._u=0;if(/^[a-z]+-\d+$/.test(hv))window._lastLesson=hv;const[li,si]=parse(),les=L[li],st=les.steps[si],fresh=!cur||cur[0]!==li;cur=[li,si];
+function setView(v){if(v!=='sim'&&window.SIMUI&&SIMUI.active)SIMUI.close();VIEW=v;document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('span').textContent=U_(b.dataset.v==='sim'?'tabSim':'tabLearn');b.setAttribute('aria-current',b.dataset.v===v||(v==='learn'&&b.dataset.v==='learn')?'page':'false')})}
+/** Simulador de evaluación: se carga bajo demanda la primera vez que se abre. */
+function openSim(id){setView('sim');cur=null;buildSide();window.K8S_load(['data/sim.js','js/sim/engine.js','js/sim/ui.js'],()=>{if(VIEW==='sim'&&window.SIMUI){SIMUI.open(id);setView('sim')}})}
+function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='sim'||hv.startsWith('sim/')){openSim(hv.slice(4));return}if(VIEW==='sim')cur=null;setView('learn');$('#svw')._u=0;if(/^[a-z]+-\d+$/.test(hv))window._lastLesson=hv;const[li,si]=parse(),les=L[li],st=les.steps[si],fresh=!cur||cur[0]!==li;cur=[li,si];
  if(si===les.steps.length-1&&!DONE.has(les.id)){DONE.add(les.id);try{localStorage.setItem('cl-done',JSON.stringify([...DONE]))}catch(e){}}buildSide();
  $('#prog').textContent=`${U_('lesson')} ${li+1} ${U_('of')} ${L.length}`;
  const inMod=L.filter(l=>l.mod===les.mod),pos=inMod.indexOf(les)+1;

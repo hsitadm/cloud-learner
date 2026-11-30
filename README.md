@@ -12,6 +12,7 @@ El primer módulo es **Gobierno Cloud AWS** (AWS Organizations y sus políticas)
 |---|---|---|
 | Gobierno Cloud AWS | La organización: root, OUs y cuentas · SCP: el techo de permisos · RCP: el techo de los recursos · SCP en la práctica: recetas y riesgos | En construcción ([temario](docs/TEMARIO.md)) |
 
+- **Simulador de políticas** (pestaña Simulador): adjunta SCP y RCP en cada nivel, prueba solicitudes y mira dónde se detienen y por qué; incluye escenarios y retos.
 - Cada lección termina con **Ponte a prueba**: escenarios al estilo de las certificaciones de AWS, con la explicación de cada respuesta.
 - Español por defecto, inglés con el botón **ES/EN**.
 - Contenido verificado contra la documentación oficial de AWS; cada fuente está en [`sources/sources.json`](sources/sources.json).

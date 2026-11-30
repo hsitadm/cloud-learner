@@ -457,3 +457,20 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
 .check .qr{all:unset;cursor:pointer;font-weight:700;font-size:13px;text-decoration:underline;color:var(--k8s)}
 .chip.q{text-decoration:none;color:inherit;background:var(--green)}
 .card.check{padding:18px 20px}
+
+/* Simulador de evaluación (#sim) */
+.simf2{display:flex;flex-direction:column;gap:3px;margin:8px 0;font-size:12.5px;font-weight:700}
+.simf2 select{font:inherit;font-weight:400;font-size:13.5px;border:1.5px solid var(--line2);border-radius:9px;background:var(--card);color:inherit;padding:6px 8px}
+.simf2.chk{flex-direction:row;align-items:center;font-weight:400}
+.simlv{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;margin:6px 0;background:var(--paper2)}
+.simlv summary{cursor:pointer;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between}.simlv summary span{color:var(--k8s);font-family:"JetBrains Mono",monospace}
+.simpol{display:flex;align-items:center;gap:6px;font-size:13px;margin:5px 0;font-family:"JetBrains Mono",monospace}
+.simpol i{font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--vio);border:1px solid var(--line2)}.simpol i.rcp{background:var(--yel)}
+.simbtn{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.simbtn .pop{min-height:36px;font-size:13px;padding:0 12px}
+.simt td,.simt th{font-size:13px}.simt tr.deny td,.simt tr.implicit td{color:var(--redink);font-weight:700}.simt tr.skip td{color:var(--muted)}
+.simctx{font-family:"JetBrains Mono",monospace;font-size:11.5px;overflow-wrap:anywhere;color:var(--muted)}
+.simjson pre{background:#0e1a2b;color:#e6eef7;padding:10px 12px;border-radius:10px;overflow:auto;font-size:12px;max-height:340px}.simjson h4{margin:12px 0 4px;font-size:13px}
+.simjson summary{cursor:pointer;font-weight:700;margin:8px 0}
+.simrh{margin-top:18px}.simchk{list-style:none;padding:0;margin:8px 0;font-size:13px}.simchk li{padding:3px 0}.simchk li.bad{color:var(--redink)}
+.simpre{display:flex;flex-wrap:wrap;gap:6px}.simpre .chip{text-decoration:none;color:inherit;cursor:pointer}
+.simmode #check .qq{background:var(--paper2)}

@@ -54,6 +54,6 @@ Bloquear regiones, proteger la línea base de seguridad, perímetro de datos con
 
 Cada lección termina con escenarios de opción múltiple, con explicación de por qué (`quiz` en `i18n/es.js` y `i18n/en.js`). La paridad ES/EN verifica que las respuestas coincidan.
 
-## Ejercicios (planificado)
+## Simulador de políticas (`#sim`)
 
-Un **simulador de evaluación**: mueves cuentas entre OUs, adjuntas o quitas políticas y ves qué acciones quedan permitidas, en qué nivel se detiene la solicitud y por qué.
+Arma la organización (Root, OUs y cuentas), adjunta SCP y RCP en cada nivel y prueba solicitudes: muestra la decisión, el nivel y la política que la detuvo, la evaluación paso a paso (SCP, RCP, IAM, política del recurso), el contexto de la solicitud y el JSON de cada política. Incluye 9 escenarios y 3 retos con verificación automática. Motor: `js/sim/engine.js`; datos y políticas: `data/sim.js`.
