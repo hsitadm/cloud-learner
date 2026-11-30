@@ -215,6 +215,42 @@
     "data-perimeter-examples": {
       "hash": "81353859138f2ea0",
       "chars": 22214
+    },
+    "orgs-securityhub": {
+      "hash": "d9ae5a8e4fe1d225",
+      "chars": 7865
+    },
+    "orgs-securityhub-cspm": {
+      "hash": "1f716a2da916a448",
+      "chars": 13346
+    },
+    "orgs-guardduty": {
+      "hash": "80aa4dc05ad06910",
+      "chars": 8193
+    },
+    "orgs-inspector": {
+      "hash": "8efa62209c164740",
+      "chars": 6872
+    },
+    "orgs-s3": {
+      "hash": "bcff2467ebf57347",
+      "chars": 2784
+    },
+    "orgs-upgrade-rollout": {
+      "hash": "1aaa90575e6a95a3",
+      "chars": 11105
+    },
+    "orgs-chatbot": {
+      "hash": "65df6dbf80e4f991",
+      "chars": 2931
+    },
+    "orgs-network-security-director": {
+      "hash": "bc37f3c2062eeeba",
+      "chars": 3941
+    },
+    "api-describe-effective-policy": {
+      "hash": "42c459b1d6d42bf0",
+      "chars": 18994
     }
   }
 }

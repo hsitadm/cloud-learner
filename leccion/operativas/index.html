@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3, actualizaciones y chat: políticas operativas — Cloud Learner</title>
+<meta name="description" content="Políticas declarativas que no son de seguridad pura: bloquear el acceso público de S3, ordenar las actualizaciones automáticas y controlar las apps de chat. Y un tipo que AWS retiró. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/operativas/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/operativas/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/operativas/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="S3, actualizaciones y chat: políticas operativas">
+<meta property="og:description" content="Políticas declarativas que no son de seguridad pura: bloquear el acceso público de S3, ordenar las actualizaciones automáticas y controlar las apps de chat. Y un tipo que AWS retiró.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/operativas/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="S3, actualizaciones y chat: políticas operativas">
+<meta name="twitter:description" content="Políticas declarativas que no son de seguridad pura: bloquear el acceso público de S3, ordenar las actualizaciones automáticas y controlar las apps de chat. Y un tipo que AWS retiró.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"S3, actualizaciones y chat: políticas operativas","description":"Políticas declarativas que no son de seguridad pura: bloquear el acceso público de S3, ordenar las actualizaciones automáticas y controlar las apps de chat. Y un tipo que AWS retiró.","url":"https://hsitadm.github.io/cloud-learner/leccion/operativas/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Políticas declarativas · <a href="../../en/lesson/operativas/" hreflang="en">English version</a></p>
+<h1>S3, actualizaciones y chat: políticas operativas</h1>
+<p class="lede">Políticas declarativas que no son de seguridad pura: bloquear el acceso público de S3, ordenar las actualizaciones automáticas y controlar las apps de chat. Y un tipo que AWS retiró.</p>
+<p class="chips"><span>10 min</span><span>Intermedio</span><span>8 pasos</span></p>
+<a class="cta" href="../../?lang=es#operativas-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Conocer cuatro tipos de política menos usados</li><li>Forzar Block Public Access en S3</li><li>Saber qué pasa al despegar la de S3</li><li>Escalonar actualizaciones de bases de datos</li><li>Ver cómo el motor detecta un tipo retirado</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Concepto</span>Cuatro tipos de política operativa</h3>
+<p>S3_POLICY, para el acceso público de S3. UPGRADE_ROLLOUT_POLICY, para el orden de las actualizaciones automáticas. CHATBOT_POLICY, para las apps de chat. Y NETWORK_SECURITY_DIRECTOR_POLICY, que AWS ya retiró.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Solución</span>Política de S3: Block Public Access para toda la organización</h3>
+<p>La política de S3 hoy controla Block Public Access: activa o desactiva juntos los cuatro ajustes (BlockPublicAcls, BlockPublicPolicy, IgnorePublicAcls y RestrictPublicBuckets) para todos los recursos de S3 de las cuentas en su alcance.</p>
+<p>Reemplaza la configuración de la cuenta e impide cambiarla mientras está activa. Las cuentas nuevas la heredan.</p>
+<p class="nt key"><b>Idea clave:</b> Un desarrollador ya no puede apagar Block Public Access en su cuenta &quot;solo un momento&quot;.</p></section>
+<section class="st"><h3><span>Paso 3 · Trade-off</span>Trade-off: al despegar, vuelve lo de antes</h3>
+<p>Si despegas la política de S3, cada cuenta vuelve a su configuración anterior: S3 la guarda para restaurarla.</p>
+<p>Si una cuenta tenía Block Public Access apagado antes de la política, al despegarla vuelve a quedar apagado.</p>
+<p class="nt warn"><b>Atención:</b> Antes de adjuntar, revisa qué tenía cada cuenta. Despegar no deja todo &quot;seguro&quot;: deja todo como estaba.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Actualizaciones escalonadas: First, Second, Last</h3>
+<p>Las políticas de upgrade rollout ordenan las actualizaciones automáticas de versión menor (AmVU) de Aurora y RDS.</p>
+<p>Primero se actualizan los recursos marcados como First, dentro de su ventana de mantenimiento. Después de una espera, normalmente cerca de una semana, siguen los Second, y luego los Last.</p>
+<p class="nt key"><b>Idea clave:</b> Así un error de una versión nueva aparece en desarrollo antes de llegar a producción.</p></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Cómo se elige el orden de cada recurso</h3>
+<p>La política se adjunta a una OU y aplica a todas sus cuentas. El orden de cada recurso se define con etiquetas o por OU.</p>
+<p>Las actualizaciones respetan las ventanas de mantenimiento configuradas, y puedes seguirlas con eventos de Amazon EventBridge.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Apps de chat: quién opera AWS desde Slack o Teams</h3>
+<p>Amazon Q Developer in chat applications lleva notificaciones de AWS a canales de chat y permite actuar desde ahí. La política de apps de chat decide qué apps se permiten (Amazon Chime, Microsoft Teams y Slack), limita a ciertos workspaces de Slack y equipos de Teams, restringe canales de Slack a públicos o privados, y fija la configuración de roles.</p>
+<p>Esta política manda sobre la configuración de cada cuenta y se valida en tiempo de ejecución.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Trade-off</span>Un tipo retirado: Network Security Director</h3>
+<p>La documentación dice que terminó la vista previa pública de AWS Shield Network Security Director y que su política ya no está disponible. Pero el tipo NETWORK_SECURITY_DIRECTOR_POLICY sigue en la lista de la API.</p>
+<p>Por eso el motor de actualización compara la API con la documentación: este tipo queda como &quot;retirado&quot; en el catálogo, y no se enseña como si estuviera disponible.</p>
+<p class="nt key"><b>Idea clave:</b> Que algo siga en la API no significa que se pueda usar. Revisa siempre la documentación.</p></section>
+<section class="st"><h3><span>Paso 8 · Resumen</span>Resumen: cada tipo y su comportamiento</h3>
+<p>Cada tipo declarativo se comporta distinto al despegarlo y tiene sus propios requisitos. Léelos antes de adjuntar.</p>
+
+<table><thead><tr><th>Tipo</th><th>Controla</th><th>Al despegar</th></tr></thead><tbody><tr><td>S3_POLICY</td><td>Block Public Access (4 ajustes)</td><td>Vuelve el ajuste anterior</td></tr><tr><td>UPGRADE_ROLLOUT_POLICY</td><td>Orden de actualizaciones de Aurora y RDS</td><td>—</td></tr><tr><td>CHATBOT_POLICY</td><td>Apps, workspaces, canales y roles</td><td>—</td></tr><tr><td>NETWORK_SECURITY_DIRECTOR_POLICY</td><td>Retirado</td><td>—</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#operativas-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/segcentral/" rel="prev">Lección anterior: GuardDuty, Security Hub e Inspector desde la organización</a><a href="../../leccion/casos/" rel="next">Siguiente lección: Casos reales: de la primera cuenta al incidente</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GuardDuty, Security Hub and Inspector from the organization — Cloud Learner</title>
+<meta name="description" content="How to turn on security services in every account and Region with Organizations policies, so no new account is born unprotected. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/segcentral/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/segcentral/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/segcentral/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="GuardDuty, Security Hub and Inspector from the organization">
+<meta property="og:description" content="How to turn on security services in every account and Region with Organizations policies, so no new account is born unprotected.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/segcentral/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GuardDuty, Security Hub and Inspector from the organization">
+<meta name="twitter:description" content="How to turn on security services in every account and Region with Organizations policies, so no new account is born unprotected.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"GuardDuty, Security Hub and Inspector from the organization","description":"How to turn on security services in every account and Region with Organizations policies, so no new account is born unprotected.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/segcentral/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Declarative policies · <a href="../../../leccion/segcentral/" hreflang="es">Versión en español</a></p>
+<h1>GuardDuty, Security Hub and Inspector from the organization</h1>
+<p class="lede">How to turn on security services in every account and Region with Organizations policies, so no new account is born unprotected.</p>
+<p class="chips"><span>11 min</span><span>Intermediate</span><span>8 steps</span></p>
+<a class="cta" href="../../../?lang=en#segcentral-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See the new-account gap</li><li>Know the four security policies</li><li>Prepare the delegated administrator and the policy type</li><li>Configure GuardDuty per Region</li><li>Understand what happens when you detach them</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>New accounts without protection</h3>
+<p>A team creates an account for a project. Nobody remembers to turn on GuardDuty, Security Hub or Inspector. For weeks, that account has no threat detection and no vulnerability scanning.</p>
+<p>Turning them on by hand in every account and Region does not scale.</p>
+<p class="nt warn"><b>Watch out:</b> Coverage gaps are usually in the newest accounts and Regions.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Four policies for the security services</h3>
+<p>Security Hub: turn it on in accounts and Regions. Security Hub CSPM: turn it on and also choose standards, controls and parameters. GuardDuty: the detector and its protection plans. Inspector: scan types (EC2, ECR, Lambda, Code Security and AMI).</p>
+<p>All four attach to the Root, an OU or an account, and new accounts inherit them automatically.</p>
+
+<table><thead><tr><th>Type (API)</th><th>What it controls</th></tr></thead><tbody><tr><td>SECURITYHUB_POLICY</td><td>Turn on Security Hub in accounts and Regions</td></tr><tr><td>SECURITYHUB_CSPM_POLICY</td><td>Turn on CSPM, standards, controls and parameters</td></tr><tr><td>GUARDDUTY_POLICY</td><td>Detector and protection plans</td></tr><tr><td>INSPECTOR_POLICY</td><td>Scan types</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 3 · Solution</span>First: trusted access, delegated admin and policy type</h3>
+<p>For GuardDuty: enable trusted access in Organizations, register the audit account as delegated administrator, attach the delegation policy and enable the GUARDDUTY_POLICY type on the Root (this happens automatically when the delegated admin creates the first policy in the console).</p>
+<p>The configuration policies pages in the GuardDuty console are only available in the delegated account. Inspector allows only one delegated administrator, and you must register it before attaching its policies.</p>
+
+<pre><code>aws organizations enable-policy-type --root-id r-a1b2 --policy-type GUARDDUTY_POLICY</code></pre></section>
+<section class="st"><h3><span>Step 4 · Solution</span>GuardDuty policy: default and per-Region blocks</h3>
+<p>The default block applies in every Region where GuardDuty is available. A Region block fully replaces the default in that Region: it must list every plan you want there.</p>
+<p>foundational (base detection) is required in any block that turns on another plan, such as s3_data_events or runtime_monitoring. Without a default block, only the Regions you name are managed.</p>
+<p class="nt key"><b>Key idea:</b> While the policy is active, per-account controls in GuardDuty are read-only: &quot;Managed by Organization policy&quot;.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Security Hub and Inspector: ALL_SUPPORTED and &quot;disable wins&quot;</h3>
+<p>With ALL_SUPPORTED in the enable list, the service is turned on in all current and future Regions, except those you disable.</p>
+<p>If a Region is in both the enable and the disable list, disable wins. A child OU can use inheritance operators to adjust the parent policy.</p>
+<p class="nt warn"><b>Watch out:</b> An OU that adds a Region to disable_in_regions turns it off even if the Root turns it on.</p></section>
+<section class="st"><h3><span>Step 6 · Concept</span>Security Hub CSPM: the policy is the source of truth</h3>
+<p>In each Region it governs, the policy defines the complete state: standards it does not list as enabled are turned off, and parameters it does not specify use their default value.</p>
+<p>If a control is in both enabled_controls and disabled_controls, it is turned off. These policies replace Security Hub CSPM central configuration: you cannot use both at the same time.</p>
+<p class="nt warn"><b>Watch out:</b> If someone turned on a standard by hand in an account and the policy does not list it, the policy turns it off.</p></section>
+<section class="st"><h3><span>Step 7 · Trade-off</span>Trade-off: when you detach, the service stays on</h3>
+<p>If you detach a GuardDuty or Inspector policy, the service stays enabled in the accounts it covered. With Security Hub CSPM, the configuration stays as it is and the account becomes self-managed again.</p>
+<p>But new accounts, or accounts moved into that OU, are no longer turned on automatically.</p>
+<p class="nt warn"><b>Watch out:</b> This differs from EC2 or S3 policies, which roll back to the previous state. Read the detach section for each type.</p></section>
+<section class="st"><h3><span>Step 8 · Summary</span>Summary: security on by default</h3>
+<p>With a delegated administrator and one policy per service on the Root, every new account is born with detection, posture and scanning turned on.</p>
+
+<table><thead><tr><th>Service</th><th>Key point</th></tr></thead><tbody><tr><td>GuardDuty</td><td>default + Region blocks; foundational required</td></tr><tr><td>Security Hub · Inspector</td><td>ALL_SUPPORTED; disable wins</td></tr><tr><td>Security Hub CSPM</td><td>Complete state: what is not listed is turned off</td></tr><tr><td>Detach</td><td>The service stays on; new accounts do not</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#segcentral-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/perimetro/" rel="prev">Previous lesson: Data perimeter: trusted identities, resources and networks</a><a href="../../../en/lesson/operativas/" rel="next">Next lesson: S3, upgrades and chat: operational policies</a></nav>
+</main>
+</body>
+</html>

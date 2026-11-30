@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real cases: from the first account to the incident — Cloud Learner</title>
+<meta name="description" content="Everything so far, together, in real situations: building the organization, a leaked key, an audit, getting locked out by an SCP and a backup that never ran. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/casos/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/casos/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/casos/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Real cases: from the first account to the incident">
+<meta property="og:description" content="Everything so far, together, in real situations: building the organization, a leaked key, an audit, getting locked out by an SCP and a backup that never ran.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/casos/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Real cases: from the first account to the incident">
+<meta name="twitter:description" content="Everything so far, together, in real situations: building the organization, a leaked key, an audit, getting locked out by an SCP and a backup that never ran.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Real cases: from the first account to the incident","description":"Everything so far, together, in real situations: building the organization, a leaked key, an audit, getting locked out by an SCP and a backup that never ran.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/casos/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Real cases · <a href="../../../leccion/casos/" hreflang="es">Versión en español</a></p>
+<h1>Real cases: from the first account to the incident</h1>
+<p class="lede">Everything so far, together, in real situations: building the organization, a leaked key, an audit, getting locked out by an SCP and a backup that never ran.</p>
+<p class="chips"><span>14 min</span><span>Advanced</span><span>8 steps</span></p>
+<a class="cta" href="../../../?lang=en#casos-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Build an organization from day 1</li><li>Apply a preventive baseline</li><li>Contain and respond to a leaked key</li><li>Show evidence in an audit</li><li>Avoid mistakes that leave you without access or backups</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Case 1: a growing startup</h3>
+<p>A startup has a single account where everyone is an administrator. It grows and needs order.</p>
+<p>It creates an organization: the management account only for Organizations and billing; Security, Infrastructure and Workloads OUs; separate accounts for logs, audit, network, development and production.</p>
+<p class="nt key"><b>Key idea:</b> Separate accounts limit the impact of a mistake or an attack.</p></section>
+<section class="st"><h3><span>Step 2 · Solution</span>Case 1: the baseline before the first workload</h3>
+<p>On the Root: an SCP that denies unused Regions and protects CloudTrail and GuardDuty; a perimeter RCP with aws:PrincipalOrgID; declarative policies for EC2 (IMDSv2) and S3 (Block Public Access); and GuardDuty and Security Hub policies.</p>
+<p>All before the first application arrives, so nobody has to &quot;fix it later&quot;.</p>
+</section>
+<section class="st"><h3><span>Step 3 · Context</span>Case 2: a key in a public repository</h3>
+<p>A developer pushes an access key to GitHub. Within minutes, someone uses it: they try to launch p5.48xlarge instances in ap-east-1 and copy data to their own bucket.</p>
+<p>The instance type and Region SCPs, and the resource perimeter SCP, deny it.</p>
+<p class="nt warn"><b>Watch out:</b> SCPs limit the damage, but the key still works for everything that is allowed.</p></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Case 2: respond and prevent it from happening again</h3>
+<p>GuardDuty generates a finding. The team deactivates the key, reviews in CloudTrail everything done with it and deletes what the attacker created.</p>
+<p>To prevent a repeat: an SCP that blocks creating long-term IAM keys, and access through IAM Identity Center with temporary credentials.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Solution</span>Case 3: show evidence to an auditor</h3>
+<p>The auditor asks for proof that controls exist and work. From the audit account: the organization trail in CloudTrail, standards compliance in Security Hub CSPM and, with DescribeEffectivePolicy, an account's effective backup, tag or EC2 policy.</p>
+<p>DescribeEffectivePolicy does not accept SCPs or RCPs, and the target must be an account, not an OU.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Trade-off</span>Case 4: an SCP that locks everyone out</h3>
+<p>Someone attaches an SCP with Deny on &quot;*&quot; to an OU as a test. Now nobody in those accounts can do anything, not even the admin role.</p>
+<p>The way out (break-glass) is the management account: SCPs do not affect it, so you detach the SCP from there.</p>
+<p class="nt warn"><b>Watch out:</b> Test first in a test OU and protect the management account: it is the emergency key.</p></section>
+<section class="st"><h3><span>Step 7 · Trade-off</span>Case 5: the backup that never ran</h3>
+<p>The team attaches a backup policy, but one account's effective policy is incomplete: a required part is missing. AWS Backup makes no copies and nobody notices until a restore is needed.</p>
+<p>Also, the vault and the IAM role must exist in each account.</p>
+<p class="nt warn"><b>Watch out:</b> Check the effective policy with DescribeEffectivePolicy and test a restore before trusting the backup.</p></section>
+<section class="st"><h3><span>Step 8 · Summary</span>Summary: prevent, detect, recover</h3>
+<p>No single control is enough. Mature organizations combine all three layers and test each change before applying it to everyone.</p>
+
+<table><thead><tr><th>Layer</th><th>With what</th></tr></thead><tbody><tr><td>Prevent</td><td>SCPs, RCPs and declarative policies</td></tr><tr><td>Detect</td><td>GuardDuty, Security Hub, CloudTrail</td></tr><tr><td>Recover</td><td>Tested backup, break-glass from the management account</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#casos-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/operativas/" rel="prev">Previous lesson: S3, upgrades and chat: operational policies</a></nav>
+</main>
+</body>
+</html>

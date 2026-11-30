@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3, upgrades and chat: operational policies — Cloud Learner</title>
+<meta name="description" content="Declarative policies that are not purely about security: blocking S3 public access, ordering automatic upgrades and controlling chat apps. And a type AWS retired. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/operativas/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/operativas/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/operativas/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="S3, upgrades and chat: operational policies">
+<meta property="og:description" content="Declarative policies that are not purely about security: blocking S3 public access, ordering automatic upgrades and controlling chat apps. And a type AWS retired.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/operativas/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="S3, upgrades and chat: operational policies">
+<meta name="twitter:description" content="Declarative policies that are not purely about security: blocking S3 public access, ordering automatic upgrades and controlling chat apps. And a type AWS retired.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"S3, upgrades and chat: operational policies","description":"Declarative policies that are not purely about security: blocking S3 public access, ordering automatic upgrades and controlling chat apps. And a type AWS retired.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/operativas/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT10M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Declarative policies · <a href="../../../leccion/operativas/" hreflang="es">Versión en español</a></p>
+<h1>S3, upgrades and chat: operational policies</h1>
+<p class="lede">Declarative policies that are not purely about security: blocking S3 public access, ordering automatic upgrades and controlling chat apps. And a type AWS retired.</p>
+<p class="chips"><span>10 min</span><span>Intermediate</span><span>8 steps</span></p>
+<a class="cta" href="../../../?lang=en#operativas-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Know four less-used policy types</li><li>Enforce S3 Block Public Access</li><li>Know what happens when you detach the S3 policy</li><li>Stagger database upgrades</li><li>See how the engine detects a retired type</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Concept</span>Four operational policy types</h3>
+<p>S3_POLICY, for S3 public access. UPGRADE_ROLLOUT_POLICY, for the order of automatic upgrades. CHATBOT_POLICY, for chat apps. And NETWORK_SECURITY_DIRECTOR_POLICY, which AWS has retired.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Solution</span>S3 policy: Block Public Access for the whole organization</h3>
+<p>The S3 policy currently controls Block Public Access: it turns all four settings on or off together (BlockPublicAcls, BlockPublicPolicy, IgnorePublicAcls and RestrictPublicBuckets) for all S3 resources in the accounts in scope.</p>
+<p>It overrides the account configuration and prevents changing it while active. New accounts inherit it.</p>
+<p class="nt key"><b>Key idea:</b> A developer can no longer turn off Block Public Access in their account &quot;just for a moment&quot;.</p></section>
+<section class="st"><h3><span>Step 3 · Trade-off</span>Trade-off: when you detach, the old setting returns</h3>
+<p>If you detach the S3 policy, each account goes back to its previous configuration: S3 keeps it so it can restore it.</p>
+<p>If an account had Block Public Access off before the policy, it is off again after you detach it.</p>
+<p class="nt warn"><b>Watch out:</b> Before attaching, check what each account had. Detaching does not leave everything &quot;safe&quot;: it leaves everything as it was.</p></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Staggered upgrades: First, Second, Last</h3>
+<p>Upgrade rollout policies order automatic minor version upgrades (AmVU) for Aurora and RDS.</p>
+<p>Resources marked First are upgraded first, during their maintenance window. After a waiting period, typically around one week, Second follows, and then Last.</p>
+<p class="nt key"><b>Key idea:</b> That way a bug in a new version shows up in development before it reaches production.</p></section>
+<section class="st"><h3><span>Step 5 · Concept</span>How each resource's order is chosen</h3>
+<p>The policy attaches to an OU and applies to all its accounts. Each resource's order is set with tags or by OU.</p>
+<p>Upgrades respect the configured maintenance windows, and you can follow them with Amazon EventBridge events.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>Chat apps: who operates AWS from Slack or Teams</h3>
+<p>Amazon Q Developer in chat applications brings AWS notifications to chat channels and lets you act from there. The chat applications policy decides which apps are allowed (Amazon Chime, Microsoft Teams and Slack), limits to certain Slack workspaces and Teams teams, restricts Slack channels to public or private, and sets role settings.</p>
+<p>This policy takes precedence over each account's settings and is validated at runtime.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Trade-off</span>A retired type: Network Security Director</h3>
+<p>The documentation says the AWS Shield Network Security Director public preview has ended and its policy is no longer available. But the NETWORK_SECURITY_DIRECTOR_POLICY type is still in the API list.</p>
+<p>That is why the update engine compares the API with the documentation: this type is marked &quot;retired&quot; in the catalog, and it is not taught as if it were available.</p>
+<p class="nt key"><b>Key idea:</b> Something still being in the API does not mean you can use it. Always check the documentation.</p></section>
+<section class="st"><h3><span>Step 8 · Summary</span>Summary: each type and how it behaves</h3>
+<p>Each declarative type behaves differently when detached and has its own requirements. Read them before attaching.</p>
+
+<table><thead><tr><th>Type</th><th>Controls</th><th>On detach</th></tr></thead><tbody><tr><td>S3_POLICY</td><td>Block Public Access (4 settings)</td><td>Previous setting returns</td></tr><tr><td>UPGRADE_ROLLOUT_POLICY</td><td>Upgrade order for Aurora and RDS</td><td>—</td></tr><tr><td>CHATBOT_POLICY</td><td>Apps, workspaces, channels and roles</td><td>—</td></tr><tr><td>NETWORK_SECURITY_DIRECTOR_POLICY</td><td>Retired</td><td>—</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#operativas-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/segcentral/" rel="prev">Previous lesson: GuardDuty, Security Hub and Inspector from the organization</a><a href="../../../en/lesson/casos/" rel="next">Next lesson: Real cases: from the first account to the incident</a></nav>
+</main>
+</body>
+</html>

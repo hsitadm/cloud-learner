@@ -33,11 +33,9 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 |---|---|---|
 | `declarativas` Políticas declarativas | ✅ | SCP/RCP vs declarativas, los 13 tipos, EC2 (IMDSv2, AMIs, VPC BPA) y su riesgo, operadores de herencia, bloquear a los hijos, tag policies con `enforced_for`, Bedrock con Guardrails, despegar |
 | `backupia` Backup y exclusión de IA | ✅ | Partes de la política de backup, base en el Root y ajustes por OU, política efectiva incompleta, vault y rol en cada cuenta; exclusión de IA con `default: optOut`, servicios fijados y qué se borra |
-| `S3_POLICY` | Planificada | Configuración de S3 a escala |
-| `CHATBOT_POLICY` | Planificada | Acceso desde Slack y Microsoft Teams |
-| `SECURITYHUB_POLICY`, `SECURITYHUB_CSPM_POLICY`, `INSPECTOR_POLICY`, `GUARDDUTY_POLICY` | Planificada | Servicios de seguridad centralizados |
-| `UPGRADE_ROLLOUT_POLICY` | Planificada | Actualizaciones automáticas escalonadas |
-| `NETWORK_SECURITY_DIRECTOR_POLICY` | Planificada | AWS Shield Network Security Director |
+| `segcentral` GuardDuty, Security Hub e Inspector | ✅ | `SECURITYHUB_POLICY`, `SECURITYHUB_CSPM_POLICY`, `GUARDDUTY_POLICY`, `INSPECTOR_POLICY`: requisitos (trusted access, delegado, tipo habilitado), default y bloques por región, `ALL_SUPPORTED` y "disable gana", CSPM como fuente de verdad, qué pasa al despegar |
+| `operativas` S3, actualizaciones y chat | ✅ | `S3_POLICY` (Block Public Access y restauración al despegar), `UPGRADE_ROLLOUT_POLICY` (First/Second/Last en Aurora y RDS), `CHATBOT_POLICY` (apps, workspaces, canales, roles) |
+| `NETWORK_SECURITY_DIRECTOR_POLICY` | Retirado | La documentación dice que la política ya no está disponible, aunque sigue en la API; se explica en `operativas` |
 
 ## Módulo 05 · Landing zone e identidad
 
@@ -47,9 +45,11 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 | `identidad` IAM Identity Center y acceso root centralizado | ✅ | Permission sets y asignaciones, credenciales temporales, borrar credenciales root de las cuentas miembro, tareas privilegiadas con `sts:AssumeRoot` |
 | `delegado` Administrador delegado | ✅ | Por qué vaciar la cuenta de administración, delegación de políticas (`put-resource-policy`) vs. administrador delegado de servicios, AttachPolicy aparte, permisos de solo lectura, las SCP sí aplican |
 
-## Módulo 06 · Casos reales (planificado)
+## Módulo 06 · Casos reales
 
-Bloquear regiones, proteger la línea base de seguridad, perímetro de datos con RCP, etiquetado obligatorio, errores comunes (bloquearse a uno mismo, romper roles vinculados a servicios).
+| Lección | Estado | Qué enseña |
+|---|---|---|
+| `casos` De la primera cuenta al incidente | ✅ | Organización desde el día 1 y línea base; llave expuesta (contener y responder); evidencia para auditoría con `DescribeEffectivePolicy`; autobloqueo por SCP y break-glass; backup que nunca corrió |
 
 ## Ponte a prueba
 

@@ -281,6 +281,78 @@
           "lessons": [
             "perimetro"
           ]
+        },
+        {
+          "id": "orgs-securityhub",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub.html",
+          "lessons": [
+            "segcentral"
+          ]
+        },
+        {
+          "id": "orgs-securityhub-cspm",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_security_hub_cspm.html",
+          "lessons": [
+            "segcentral"
+          ]
+        },
+        {
+          "id": "orgs-guardduty",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html",
+          "lessons": [
+            "segcentral"
+          ]
+        },
+        {
+          "id": "orgs-inspector",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_inspector.html",
+          "lessons": [
+            "segcentral"
+          ]
+        },
+        {
+          "id": "orgs-s3",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_s3.html",
+          "lessons": [
+            "operativas"
+          ]
+        },
+        {
+          "id": "orgs-upgrade-rollout",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_upgrade_rollout.html",
+          "lessons": [
+            "operativas"
+          ]
+        },
+        {
+          "id": "orgs-chatbot",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_chatbot.html",
+          "lessons": [
+            "operativas"
+          ]
+        },
+        {
+          "id": "orgs-network-security-director",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_network_security_director.html",
+          "lessons": [
+            "operativas"
+          ]
+        },
+        {
+          "id": "api-describe-effective-policy",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_DescribeEffectivePolicy.html",
+          "lessons": [
+            "casos"
+          ]
         }
       ]
     }

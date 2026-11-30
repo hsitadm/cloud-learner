@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casos reales: de la primera cuenta al incidente — Cloud Learner</title>
+<meta name="description" content="Todo lo anterior junto, en situaciones reales: armar la organización, una llave expuesta, una auditoría, quedarse afuera por una SCP y un backup que nunca corrió. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/casos/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/casos/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/casos/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Casos reales: de la primera cuenta al incidente">
+<meta property="og:description" content="Todo lo anterior junto, en situaciones reales: armar la organización, una llave expuesta, una auditoría, quedarse afuera por una SCP y un backup que nunca corrió.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/casos/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Casos reales: de la primera cuenta al incidente">
+<meta name="twitter:description" content="Todo lo anterior junto, en situaciones reales: armar la organización, una llave expuesta, una auditoría, quedarse afuera por una SCP y un backup que nunca corrió.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Casos reales: de la primera cuenta al incidente","description":"Todo lo anterior junto, en situaciones reales: armar la organización, una llave expuesta, una auditoría, quedarse afuera por una SCP y un backup que nunca corrió.","url":"https://hsitadm.github.io/cloud-learner/leccion/casos/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Casos reales · <a href="../../en/lesson/casos/" hreflang="en">English version</a></p>
+<h1>Casos reales: de la primera cuenta al incidente</h1>
+<p class="lede">Todo lo anterior junto, en situaciones reales: armar la organización, una llave expuesta, una auditoría, quedarse afuera por una SCP y un backup que nunca corrió.</p>
+<p class="chips"><span>14 min</span><span>Avanzado</span><span>8 pasos</span></p>
+<a class="cta" href="../../?lang=es#casos-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Armar una organización desde el día 1</li><li>Aplicar una línea base preventiva</li><li>Contener y responder a una llave expuesta</li><li>Mostrar evidencia en una auditoría</li><li>Evitar errores que dejan sin acceso o sin backup</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Caso 1: una startup que crece</h3>
+<p>Una startup tiene una sola cuenta donde todos son administradores. Crece y necesita orden.</p>
+<p>Crea una organización: la cuenta de administración solo para Organizations y facturación; OUs Security, Infrastructure y Workloads; cuentas separadas para logs, auditoría, red, desarrollo y producción.</p>
+<p class="nt key"><b>Idea clave:</b> Separar cuentas limita el impacto de un error o de un ataque.</p></section>
+<section class="st"><h3><span>Paso 2 · Solución</span>Caso 1: la línea base antes de la primera carga</h3>
+<p>En el Root: una SCP que niega regiones que no usa y protege CloudTrail y GuardDuty; una RCP de perímetro con aws:PrincipalOrgID; políticas declarativas de EC2 (IMDSv2) y de S3 (Block Public Access); y políticas de GuardDuty y Security Hub.</p>
+<p>Todo antes de que llegue la primera aplicación, para que nadie tenga que &quot;arreglar después&quot;.</p>
+</section>
+<section class="st"><h3><span>Paso 3 · Contexto</span>Caso 2: una llave en un repositorio público</h3>
+<p>Un desarrollador sube una llave de acceso a GitHub. En minutos, alguien la usa: intenta lanzar instancias p5.48xlarge en ap-east-1 y copiar datos a su propio bucket.</p>
+<p>Las SCP de tipos de instancia y de regiones, y la SCP de perímetro de recurso, lo niegan.</p>
+<p class="nt warn"><b>Atención:</b> Las SCP limitan el daño, pero la llave sigue sirviendo para todo lo que sí está permitido.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Caso 2: responder y que no se repita</h3>
+<p>GuardDuty genera un hallazgo. El equipo desactiva la llave, revisa en CloudTrail todo lo que se hizo con ella y elimina lo que creó el atacante.</p>
+<p>Para que no se repita: una SCP que impide crear llaves de IAM de larga duración, y acceso con IAM Identity Center y credenciales temporales.</p>
+</section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Caso 3: mostrar evidencia a un auditor</h3>
+<p>El auditor pide pruebas de que los controles existen y funcionan. Desde la cuenta audit: el trail de la organización en CloudTrail, el cumplimiento de estándares en Security Hub CSPM y, con DescribeEffectivePolicy, la política efectiva de backup, etiquetas o EC2 de una cuenta.</p>
+<p>DescribeEffectivePolicy no acepta SCP ni RCP, y el objetivo debe ser una cuenta, no una OU.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Trade-off</span>Caso 4: una SCP que deja a todos afuera</h3>
+<p>Alguien adjunta a una OU una SCP con Deny en &quot;*&quot; para probar. Ahora nadie en esas cuentas puede hacer nada, ni siquiera el rol de administración.</p>
+<p>La salida (break-glass) está en la cuenta de administración: las SCP no la afectan, así que desde ahí se despega la SCP.</p>
+<p class="nt warn"><b>Atención:</b> Prueba primero en una OU de pruebas y protege la cuenta de administración: es la llave de emergencia.</p></section>
+<section class="st"><h3><span>Paso 7 · Trade-off</span>Caso 5: el backup que nunca corrió</h3>
+<p>El equipo adjunta una política de backup, pero la política efectiva de una cuenta queda incompleta: falta una parte obligatoria. AWS Backup no hace copias y nadie lo nota hasta que se necesita restaurar.</p>
+<p>Además, el vault y el rol de IAM tienen que existir en cada cuenta.</p>
+<p class="nt warn"><b>Atención:</b> Revisa la política efectiva con DescribeEffectivePolicy y prueba una restauración antes de confiar en el backup.</p></section>
+<section class="st"><h3><span>Paso 8 · Resumen</span>Resumen: prevenir, detectar, recuperar</h3>
+<p>Ningún control solo alcanza. Las organizaciones maduras combinan las tres capas y prueban cada cambio antes de aplicarlo a todos.</p>
+
+<table><thead><tr><th>Capa</th><th>Con qué</th></tr></thead><tbody><tr><td>Prevenir</td><td>SCP, RCP y políticas declarativas</td></tr><tr><td>Detectar</td><td>GuardDuty, Security Hub, CloudTrail</td></tr><tr><td>Recuperar</td><td>Backup probado, break-glass desde la cuenta de administración</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#casos-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/operativas/" rel="prev">Lección anterior: S3, actualizaciones y chat: políticas operativas</a></nav>
+</main>
+</body>
+</html>

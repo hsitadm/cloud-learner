@@ -35,8 +35,8 @@
       "CHATBOT_POLICY": {
         "name": "Chat applications policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "operativas"
       },
       "AISERVICES_OPT_OUT_POLICY": {
         "name": "AI services opt-out policies",
@@ -47,20 +47,20 @@
       "SECURITYHUB_POLICY": {
         "name": "Security Hub policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "segcentral"
       },
       "SECURITYHUB_CSPM_POLICY": {
         "name": "Security Hub CSPM policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "segcentral"
       },
       "INSPECTOR_POLICY": {
         "name": "Amazon Inspector policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "segcentral"
       },
       "BEDROCK_POLICY": {
         "name": "Amazon Bedrock policies",
@@ -71,26 +71,27 @@
       "UPGRADE_ROLLOUT_POLICY": {
         "name": "Upgrade rollout policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "operativas"
       },
       "S3_POLICY": {
         "name": "Amazon S3 policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "operativas"
       },
       "NETWORK_SECURITY_DIRECTOR_POLICY": {
         "name": "AWS Shield Network Security Director policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "retired",
+        "lesson": "operativas",
+        "note": "La documentación dice que terminó la vista previa pública y que la política ya no está disponible (revisado el 30/11/2026), aunque el tipo sigue en el enum de EnablePolicyType. Se enseña como retirado."
       },
       "GUARDDUTY_POLICY": {
         "name": "Amazon GuardDuty policies",
         "family": "declarative",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "segcentral"
       }
     },
     "topics": {
@@ -118,6 +119,11 @@
         "name": "Data perimeter (SCP + RCP + VPC endpoint policies)",
         "status": "covered",
         "lesson": "perimetro"
+      },
+      "REAL_CASES": {
+        "name": "Real cases (end-to-end)",
+        "status": "covered",
+        "lesson": "casos"
       }
     }
   }
