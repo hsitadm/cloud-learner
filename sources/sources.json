@@ -1,0 +1,17 @@
+{
+  "$comment": "Fuentes oficiales que revisa scripts/watch-sources.mjs. Cada módulo (course) lista sus fuentes. Tipos: enum (valores válidos de un parámetro de la API), links (enlaces de una página índice), page (cambios en el texto de una página), rss (anuncios filtrados por palabras clave).",
+  "courses": {
+    "aws-governance": {
+      "name": "Gobierno Cloud AWS",
+      "sources": [
+        { "id": "orgs-policy-types-api", "type": "enum", "url": "https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html", "pattern": "Valid Values:\\s*([A-Z0-9_ |]+)", "catalog": "policyTypes" },
+        { "id": "orgs-policy-pages", "type": "links", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html", "pattern": "orgs_manage_policies_[a-z0-9_-]+\\.html" },
+        { "id": "orgs-policies-overview", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html", "lessons": ["org"] },
+        { "id": "scp-page", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html", "lessons": ["scp"] },
+        { "id": "scp-evaluation", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html", "lessons": ["scp"] },
+        { "id": "rcp-page", "type": "page", "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html", "lessons": [] },
+        { "id": "whats-new", "type": "rss", "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/", "keywords": ["AWS Organizations", "service control polic", "resource control polic", "declarative polic", "tag polic", "backup polic", "AWS Control Tower", "organization polic"] }
+      ]
+    }
+  }
+}

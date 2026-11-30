@@ -1,0 +1,22 @@
+{
+  "$comment": "Lo que el curso conoce. status: covered (hay lección), planned (en el temario, sin lección), retired (ya no existe en AWS; proponer retirar la lección). lesson: id de la lección en data/scenes.js.",
+  "aws-governance": {
+    "policyTypes": {
+      "SERVICE_CONTROL_POLICY": { "name": "Service control policies (SCP)", "family": "authorization", "status": "covered", "lesson": "scp" },
+      "RESOURCE_CONTROL_POLICY": { "name": "Resource control policies (RCP)", "family": "authorization", "status": "planned", "lesson": null },
+      "DECLARATIVE_POLICY_EC2": { "name": "Amazon EC2 declarative policies", "family": "declarative", "status": "planned", "lesson": null },
+      "BACKUP_POLICY": { "name": "Backup policies", "family": "declarative", "status": "planned", "lesson": null },
+      "TAG_POLICY": { "name": "Tag policies", "family": "declarative", "status": "planned", "lesson": null },
+      "CHATBOT_POLICY": { "name": "Chat applications policies", "family": "declarative", "status": "planned", "lesson": null },
+      "AISERVICES_OPT_OUT_POLICY": { "name": "AI services opt-out policies", "family": "declarative", "status": "planned", "lesson": null },
+      "SECURITYHUB_POLICY": { "name": "Security Hub policies", "family": "declarative", "status": "planned", "lesson": null },
+      "SECURITYHUB_CSPM_POLICY": { "name": "Security Hub CSPM policies", "family": "declarative", "status": "planned", "lesson": null },
+      "INSPECTOR_POLICY": { "name": "Amazon Inspector policies", "family": "declarative", "status": "planned", "lesson": null },
+      "BEDROCK_POLICY": { "name": "Amazon Bedrock policies", "family": "declarative", "status": "planned", "lesson": null },
+      "UPGRADE_ROLLOUT_POLICY": { "name": "Upgrade rollout policies", "family": "declarative", "status": "planned", "lesson": null },
+      "S3_POLICY": { "name": "Amazon S3 policies", "family": "declarative", "status": "planned", "lesson": null },
+      "NETWORK_SECURITY_DIRECTOR_POLICY": { "name": "Network security director policies", "family": "declarative", "status": "planned", "lesson": null, "note": "Aparece en la API (EnablePolicyType) pero no en la lista de la guía del usuario al 30/11/2026." },
+      "GUARDDUTY_POLICY": { "name": "Amazon GuardDuty policies", "family": "declarative", "status": "planned", "lesson": null }
+    }
+  }
+}

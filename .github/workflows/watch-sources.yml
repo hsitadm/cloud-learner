@@ -1,0 +1,39 @@
+# Motor de actualización: cada semana revisa las fuentes oficiales de cada módulo
+# (sources/sources.json) y, si hay novedades, abre un PR con el informe y la revisión nueva
+# (sources/snapshot.json). El PR es la propuesta: una persona decide qué agregar, revisar o retirar.
+name: watch-sources
+on:
+  schedule:
+    - cron: '17 11 * * 1'   # lunes 11:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Revisa las fuentes
+        id: watch
+        run: |
+          mkdir -p docs/updates
+          node scripts/watch-sources.mjs --write --report "docs/updates/$(date -u +%F).md"
+      - name: Abre el PR con las propuestas
+        if: steps.watch.outputs.changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d=$(date -u +%F); b="bot/fuentes-$d"
+          git config user.name "cloud-learner-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$b"
+          git add sources/snapshot.json "docs/updates/$d.md"
+          git commit -m "Revisión de fuentes $d: propuestas de actualización"
+          git push -u origin "$b"
+          gh pr create --base main --head "$b" --title "Revisión de fuentes $d" --body-file "docs/updates/$d.md" --label actualizacion-contenido \
+            || gh pr create --base main --head "$b" --title "Revisión de fuentes $d" --body-file "docs/updates/$d.md"

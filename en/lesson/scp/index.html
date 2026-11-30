@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCPs: the permissions ceiling — Cloud Learner</title>
+<meta name="description" content="How an organization policy limits what users and roles in each account can do, even administrators. Lesson from the visual, interactive AWS cloud governance course.">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/scp/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/scp/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/scp/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="SCPs: the permissions ceiling">
+<meta property="og:description" content="How an organization policy limits what users and roles in each account can do, even administrators.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/scp/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SCPs: the permissions ceiling">
+<meta name="twitter:description" content="How an organization policy limits what users and roles in each account can do, even administrators.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"SCPs: the permissions ceiling","description":"How an organization policy limits what users and roles in each account can do, even administrators.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/scp/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"}}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Authorization policies · <a href="../../../leccion/scp/" hreflang="es">Versión en español</a></p>
+<h1>SCPs: the permissions ceiling</h1>
+<p class="lede">How an organization policy limits what users and roles in each account can do, even administrators.</p>
+<p class="chips"><span>12 min</span><span>Beginner</span><span>11 steps</span></p>
+<a class="cta" href="../../../?lang=en#scp-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Understand that an SCP does not grant permissions: it limits them</li><li>Know what FullAWSAccess does</li><li>Follow the evaluation level by level</li><li>Block Regions with a deny list</li><li>Know who SCPs do not affect</li><li>Test an SCP without breaking anything</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>An administrator can do anything</h3>
+<p>Ana is a developer in the dev account and has the AdministratorAccess IAM policy. She can create servers in any Region.</p>
+<p>As long as everything goes well, nobody notices.</p>
+
+<pre><code>aws ec2 run-instances --region us-east-1 --image-id ami-0abc --instance-type t3.micro</code></pre></section>
+<section class="st"><h3><span>Step 2 · Problem</span>Including what she should not do</h3>
+<p>By mistake, Ana launches instances in ap-east-1, a Region the company never approved and nobody watches. Later, trying to cut costs, she stops the CloudTrail trail that records the audit log.</p>
+<p>IAM did not stop her: inside the account, AdministratorAccess is AdministratorAccess.</p>
+<p class="nt warn"><b>Watch out:</b> Inside an account, an administrator can turn off the controls that protect the whole company.</p>
+<pre><code>aws cloudtrail stop-logging --name org-trail</code></pre></section>
+<section class="st"><h3><span>Step 3 · Concept</span>An SCP does not grant: it sets the ceiling</h3>
+<p>A service control policy (SCP) defines the maximum that IAM users and roles in member accounts can do. It never grants permissions on its own.</p>
+<p>The effective permission is the intersection: the action must be allowed by IAM and also by the SCPs at every level, from the Root down to the account.</p>
+<p class="nt key"><b>Key idea:</b> IAM says what you can do. The SCP says the most anyone in that account could ever do. You need both.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>By default: FullAWSAccess everywhere</h3>
+<p>When SCPs are enabled, AWS attaches a managed policy called FullAWSAccess to the Root, to each OU and to each account. It allows every service and action.</p>
+<p>That is why, at first, nothing changes: the ceiling is so high that only IAM counts.</p>
+<p class="nt good"><b>Good to know:</b> Each target accepts up to 10 SCPs and each one can be up to 10,240 characters.</p>
+<pre><code>aws organizations list-policies-for-target --target-id ou-ab12-work --filter SERVICE_CONTROL_POLICY</code></pre></section>
+<section class="st"><h3><span>Step 5 · Problem</span>To allow, every level must say yes</h3>
+<p>For an action to be allowed in an account, there must be an explicit Allow at every level of the path: the Root, each OU and the account itself.</p>
+<p>Someone removed FullAWSAccess from the Workloads OU and put nothing in its place. Result: every action in dev and prod is blocked, even though the Root and the account still allow everything.</p>
+<p class="nt warn"><b>Watch out:</b> Do not remove FullAWSAccess without replacing it with another policy that has the Allows you need: you block everything below.</p>
+<pre><code>aws organizations detach-policy --policy-id p-FullAWSAccess --target-id ou-ab12-work</code></pre></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Solution: keep FullAWSAccess and deny what is forbidden</h3>
+<p>The most common strategy is the deny list: keep FullAWSAccess and add SCPs with Deny for what must never happen.</p>
+<p>Here an SCP on the Workloads OU denies any action whose aws:RequestedRegion condition is outside us-east-1. Actions of global services (such as IAM or Organizations) are excluded with NotAction so they keep working.</p>
+<p class="nt key"><b>Key idea:</b> Deny list: everything allowed except what is forbidden. Allow list: everything forbidden except what is allowed. The first is easier to maintain; the second is stricter.</p>
+<pre><code>aws organizations attach-policy --policy-id p-denyregions --target-id ou-ab12-work</code></pre></section>
+<section class="st"><h3><span>Step 7 · Concept</span>A Deny at any level wins</h3>
+<p>Now the Root and the account Allow everything, and the OU has a Deny. To deny an action, one Deny anywhere in the path is enough.</p>
+<p>Not even AdministratorAccess in IAM, nor the root user of the member account, can get around that Deny.</p>
+<p class="nt key"><b>Key idea:</b> An Allow must be at every level; a Deny only needs one. That is why Denies on high OUs are so powerful.</p></section>
+<section class="st"><h3><span>Step 8 · Solution</span>Protect the company controls</h3>
+<p>Another classic SCP, attached higher up: deny cloudtrail:StopLogging and cloudtrail:DeleteTrail to everyone, with a condition that exempts the security team role.</p>
+<p>The audit trail is now protected in every member account, even from administrators.</p>
+<p class="nt good"><b>Good to know:</b> The same works to protect GuardDuty, AWS Config or the roles your security team uses.</p></section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: who SCPs do not affect</h3>
+<p>SCPs do not affect users or roles in the management account. They also do not affect service-linked roles, which AWS uses to integrate its services.</p>
+<p>And they do not affect resource-based policies directly: they limit the identities in your accounts, not who can reach a bucket from outside. That is what RCPs are for.</p>
+<p class="nt warn"><b>Watch out:</b> From the management account you can create resources in ap-east-1 even though the SCP denies it. Another reason not to use it for workloads.</p></section>
+<section class="st"><h3><span>Step 10 · Concept</span>Test before applying for real</h3>
+<p>AWS recommends not attaching SCPs to the Root without testing them. Create a test OU, attach the new SCP there and move accounts one or a few at a time.</p>
+<p>Before denying a service, check IAM service last accessed data or CloudTrail logs to see whether anyone uses it.</p>
+<p class="nt good"><b>Good to know:</b> If an account also has a permissions boundary, the action must be allowed by the boundary, the SCP and the identity-based policy.</p>
+<pre><code>aws iam generate-organizations-access-report --entity-path o-a1b2c3/r-ab12/ou-ab12-work</code></pre></section>
+<section class="st"><h3><span>Step 11 · Summary</span>Summary: how an SCP is evaluated</h3>
+<p>An SCP is a ceiling evaluated level by level, from the Root to the account, always intersected with IAM.</p>
+
+<table><thead><tr><th>Rule</th><th>Result</th></tr></thead><tbody><tr><td>Missing Allow at some level</td><td>Blocked</td></tr><tr><td>Deny at any level</td><td>Blocked</td></tr><tr><td>Allow at every level and IAM allows</td><td>Allowed</td></tr><tr><td>Management account</td><td>Not affected</td></tr><tr><td>Service-linked roles</td><td>Not affected</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#scp-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/org/" rel="prev">Previous lesson: The organization: root, OUs and accounts</a></nav>
+</main>
+</body>
+</html>

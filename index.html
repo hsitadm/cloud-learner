@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Learner — aprende la nube viéndola</title>
+<meta name="description" content="Aprende gobierno de nube en AWS viéndolo: diagramas animados paso a paso sobre AWS Organizations, SCP, RCP y las políticas declarativas, en español e inglés.">
+<meta name="theme-color" content="#eaf0f5">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Cloud Learner — aprende la nube viéndola">
+<meta property="og:description" content="Aprende gobierno de nube en AWS viéndolo: diagramas animados paso a paso sobre AWS Organizations, SCP, RCP y las políticas declarativas, en español e inglés.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cloud Learner — aprende la nube viéndola">
+<meta name="twitter:description" content="Aprende gobierno de nube en AWS viéndolo: diagramas animados paso a paso sobre AWS Organizations, SCP, RCP y las políticas declarativas, en español e inglés.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"Cloud Learner — Gobierno Cloud AWS","description":"Aprende gobierno de nube en AWS viéndolo: diagramas animados paso a paso sobre AWS Organizations, SCP, RCP y las políticas declarativas, en español e inglés.","url":"https://hsitadm.github.io/cloud-learner/","inLanguage":["es","en"],"isAccessibleForFree":true,"educationalLevel":"Beginner to Advanced","teaches":["AWS Organizations","Service control policies","Resource control policies","Cloud governance"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="bar">
+<button class="ib" id="menu" type="button" data-ta="openMenu" aria-label="Lecciones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<div class="logo"><svg width="34" height="34" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4 49 16.5v21L27 50 5 37.5v-21Z" fill="#0f8f86" stroke="#0e1a2b" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 33h20a6 6 0 0 0 .6-12A9 9 0 0 0 20 22.5 5.5 5.5 0 0 0 17 33Z" fill="#fff" stroke="#0e1a2b" stroke-width="2" stroke-linejoin="round"/></svg><span>Cloud <mark>Learner</mark></span></div>
+<nav class="tabs" id="tabs" aria-label="Módulos"><button type="button" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><span></span></button></nav><div class="sp"></div><label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" data-tp="search"><kbd>Ctrl K</kbd><div class="sres" id="sres" hidden></div></label><span class="prog" id="prog"></span><div class="lang"><button class="ib" id="langB" type="button" aria-haspopup="true" data-ta="lang"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18"/></svg><b>ES</b></button><div class="langm" id="langM" hidden role="menu"><button type="button" role="menuitemradio" data-l="es"><b>ES</b>Español</button><button type="button" role="menuitemradio" data-l="en"><b>EN</b>English</button></div></div><button class="ib" id="theme" type="button" data-ta="theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="themeI" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="credit" href="https://github.com/hsitadm" target="_blank" rel="noopener" data-ta="byTitle"><span class="credit__x"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></span><span class="credit__text"><small data-t="by"></small><b><span>@hsitadm</span></b></span></a>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+<aside class="side" id="side" aria-label="Lecciones"></aside>
+<div class="sideh"><button type="button" class="pill" id="sideH" aria-controls="side" aria-expanded="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button></div>
+<nav class="rail" id="rail"></nav>
+<div class="fly" id="fly" hidden></div>
+<div class="main">
+<section class="card stage">
+<div class="head"><div><div class="crumb" id="crumb"></div><h1 id="title"></h1><p class="lede" id="lede"></p></div><div class="chips" id="chips"></div></div>
+<div class="dia" id="dia">
+<div class="ovl"><div class="mets" id="mets"></div><div class="ctl"><button class="ib" id="motionB" type="button" hidden aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><path d="M10 12h8"/><path d="m15 8 4 4-4 4"/></svg><span></span></button><button class="ib" id="replay" type="button" data-ta="replay" aria-label="Repetir"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="replay">Repetir</span></button><button class="ib" id="pause" type="button" aria-label="Pausar animación"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path id="pauseI" d="M9 5v14M15 5v14"/></svg><span id="pauseL">Pausar</span></button><button class="ib" id="full" type="button" data-ta="full" aria-label="Pantalla completa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div></div>
+<div class="svw" id="svw"><svg id="sv" role="img" aria-label="Diagrama isométrico del paso actual" preserveAspectRatio="xMidYMid meet">
+<defs id="defs"></defs>
+<rect id="gridr" fill="url(#iso)"/>
+<g id="bg"></g><g id="lk"></g><g id="pk"></g><g id="fg"></g></svg></div>
+<div class="dfoot"><div class="leg" id="leg"></div><div class="cap" id="cap" aria-live="polite"></div></div>
+<aside class="fsside" id="fsside"><button type="button" class="fstog" id="fsTog" aria-expanded="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span></span></button></aside>
+</div>
+</section>
+<section class="card trk"><div class="hd"><b data-t="inLesson">En esta lección</b><span id="trkn"></span></div><div class="dots" id="dots"></div></section>
+</div>
+<section class="panel">
+<article class="card step"><div id="step"></div><div class="nav"><button class="pop back" id="prev" type="button">←<span data-t="back">Volver</span></button><button class="pop go" id="next" type="button"><span id="nextL"></span><b>→</b></button><div class="keys"><kbd>←</kbd><kbd>→</kbd> <span data-t="kStep">paso</span> · <kbd>R</kbd> <span data-t="kReplay">repetir</span> · <kbd>Space</kbd> <span data-t="kPause">pausar</span></div></div></article>
+<article class="card learn"><h3 data-t="learn">Vas a aprender</h3><ul id="learn"></ul></article>
+</section>
+</div>
+<nav class="mnav"><button class="pop back" id="prev2" type="button" data-ta="back" aria-label="Volver">←<span data-t="back">Volver</span></button><button class="pop go" id="next2" type="button"><span id="nextL2"></span><b>→</b></button></nav>
+<!-- datos (sin lógica): escenas y textos -->
+<script src="data/meta.js"></script>
+<script src="data/scenes.js"></script>
+<script src="i18n/labels.js"></script>
+<!-- aplicación (scripts clásicos, en este orden) -->
+<script src="js/geometry.js"></script>
+<!-- textos del idioma en uso + content.js, renderer.js y ui.js, cargados en orden (ADR-003) -->
+<script src="js/boot.js"></script>
+</body>
+</html>

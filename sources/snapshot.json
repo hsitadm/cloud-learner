@@ -1,0 +1,88 @@
+{
+  "checked": "2026-11-30",
+  "sources": {
+    "orgs-policy-types-api": {
+      "items": [
+        "AISERVICES_OPT_OUT_POLICY",
+        "BACKUP_POLICY",
+        "BEDROCK_POLICY",
+        "CHATBOT_POLICY",
+        "DECLARATIVE_POLICY_EC2",
+        "GUARDDUTY_POLICY",
+        "INSPECTOR_POLICY",
+        "NETWORK_SECURITY_DIRECTOR_POLICY",
+        "RESOURCE_CONTROL_POLICY",
+        "S3_POLICY",
+        "SECURITYHUB_CSPM_POLICY",
+        "SECURITYHUB_POLICY",
+        "SERVICE_CONTROL_POLICY",
+        "TAG_POLICY",
+        "UPGRADE_ROLLOUT_POLICY"
+      ]
+    },
+    "orgs-policy-pages": {
+      "items": [
+        "orgs_manage_policies_ai-opt-out.html",
+        "orgs_manage_policies_authorization_policies.html",
+        "orgs_manage_policies_backup.html",
+        "orgs_manage_policies_bedrock.html",
+        "orgs_manage_policies_chatbot.html",
+        "orgs_manage_policies_declarative_policies.html",
+        "orgs_manage_policies_ec2.html",
+        "orgs_manage_policies_guardduty.html",
+        "orgs_manage_policies_info-operations.html",
+        "orgs_manage_policies_inspector.html",
+        "orgs_manage_policies_rcps.html",
+        "orgs_manage_policies_s3.html",
+        "orgs_manage_policies_scps.html",
+        "orgs_manage_policies_security_hub.html",
+        "orgs_manage_policies_tag-policies.html",
+        "orgs_manage_policies_upgrade_rollout.html"
+      ]
+    },
+    "orgs-policies-overview": {
+      "hash": "1a5c76b346569c12",
+      "chars": 4982
+    },
+    "scp-page": {
+      "hash": "5b5598cde13b1465",
+      "chars": 9157
+    },
+    "scp-evaluation": {
+      "hash": "250f59d20dcb6715",
+      "chars": 9451
+    },
+    "rcp-page": {
+      "hash": "275b3019a7966ce7",
+      "chars": 12416
+    },
+    "whats-new": {
+      "items": [
+        {
+          "title": "AWS Certificate Manager announces Essentials and Pro plans",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-certificate-manager-essentials-pro-plans/",
+          "date": "Sun, 29 Nov 2026 22:30:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
+        {
+          "title": "AWS Backup now protects on-premises and self-managed workloads",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-backup-on-premises-self-managed-workloads/",
+          "date": "Sun, 29 Nov 2026 08:00:00 GMT",
+          "match": [
+            "backup polic"
+          ]
+        },
+        {
+          "title": "Amazon RDS for PostgreSQL supports minor versions 18.7, 17.12, 16.16, 15.20, and 14.25",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-rds-postgresql-18-7-17-12-16-16-15-20-14-25/",
+          "date": "Thu, 26 Nov 2026 17:00:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        }
+      ]
+    }
+  }
+}

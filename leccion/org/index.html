@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La organización: root, OUs y cuentas — Cloud Learner</title>
+<meta name="description" content="De muchas cuentas sueltas a una organización con estructura, donde las reglas se aplican desde arriba. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/org/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/org/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/org/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="La organización: root, OUs y cuentas">
+<meta property="og:description" content="De muchas cuentas sueltas a una organización con estructura, donde las reglas se aplican desde arriba.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/org/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="La organización: root, OUs y cuentas">
+<meta name="twitter:description" content="De muchas cuentas sueltas a una organización con estructura, donde las reglas se aplican desde arriba.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"La organización: root, OUs y cuentas","description":"De muchas cuentas sueltas a una organización con estructura, donde las reglas se aplican desde arriba.","url":"https://hsitadm.github.io/cloud-learner/leccion/org/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT9M","educationalLevel":"Principiante","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"}}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Fundamentos de AWS Organizations · <a href="../../en/lesson/org/" hreflang="en">English version</a></p>
+<h1>La organización: root, OUs y cuentas</h1>
+<p class="lede">De muchas cuentas sueltas a una organización con estructura, donde las reglas se aplican desde arriba.</p>
+<p class="chips"><span>9 min</span><span>Principiante</span><span>10 pasos</span></p>
+<a class="cta" href="../../?lang=es#org-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Entender por qué una empresa usa muchas cuentas AWS</li><li>Saber qué hacen la cuenta de administración y el root</li><li>Organizar cuentas en OUs</li><li>Conocer las dos familias de políticas</li><li>Entender la herencia de arriba hacia abajo</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Todo empieza con una cuenta</h3>
+<p>Una cuenta AWS es el contenedor básico: dentro viven tus recursos (servidores, bases de datos, buckets), tus usuarios y roles de IAM y tu factura.</p>
+<p>Al principio, una sola cuenta alcanza: el equipo crea la app y la base de datos ahí mismo, y todo funciona.</p>
+<p class="nt key"><b>Idea clave:</b> La cuenta es una frontera fuerte: por defecto, nada de lo que hay en una cuenta puede tocar los recursos de otra.</p></section>
+<section class="st"><h3><span>Paso 2 · Problema</span>La empresa crece: muchas cuentas sueltas</h3>
+<p>Para separar riesgos, cada equipo y cada entorno pide su propia cuenta: dev, prod, data… Es la práctica recomendada: un error en dev no debería tocar prod.</p>
+<p>Pero cada cuenta se configura a mano: en una nadie activó CloudTrail, otra paga su propia factura, en otra todos son administradores. Nadie sabe con certeza qué reglas se cumplen en cada una.</p>
+<p class="nt warn"><b>Atención:</b> Muchas cuentas sin control central significa muchas configuraciones distintas, y cada una es un punto ciego para seguridad y costos.</p></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>AWS Organizations: una casa para todas las cuentas</h3>
+<p>Con AWS Organizations, una cuenta crea la organización y se convierte en la cuenta de administración (management account): invita o crea las demás cuentas, llamadas cuentas miembro, y paga la factura de todas.</p>
+<p>Arriba de todo hay un contenedor llamado Root. Todas las cuentas cuelgan de él, directamente o dentro de grupos.</p>
+<p class="nt key"><b>Idea clave:</b> La cuenta de administración es la dueña de la organización. Es la única que puede crear políticas para toda la organización, salvo que delegue esa tarea en otra cuenta.</p>
+<pre><code>aws organizations create-organization --feature-set ALL</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Concepto</span>OUs: carpetas para agrupar cuentas</h3>
+<p>Una unidad organizativa (OU) es como una carpeta: agrupa cuentas que comparten necesidades. Un esquema común es una OU Security (log-archive, audit), una OU Infrastructure (network, shared) y una OU Workloads (dev, prod).</p>
+<p>Las OUs se pueden anidar (hasta cinco niveles debajo del Root) y cada cuenta pertenece a un solo padre: el Root o una OU.</p>
+<p class="nt good"><b>Bueno saber:</b> Agrupa por cómo quieres gobernar, no por organigrama: las cuentas de una misma OU van a recibir las mismas reglas.</p>
+<pre><code>aws organizations list-organizational-units-for-parent --parent-id r-ab12</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Una cuenta puede cambiar de OU</h3>
+<p>Las cuentas se mueven entre OUs con un comando. Aquí la cuenta “shared” pasa a la OU Workloads como “sandbox”.</p>
+<p>Al moverse, deja de heredar las reglas de su OU anterior y empieza a heredar las de la nueva. Mover una cuenta es, en la práctica, cambiarle las reglas.</p>
+<p class="nt warn"><b>Atención:</b> Antes de mover una cuenta, revisa qué políticas tiene la OU de destino: un movimiento puede bloquear servicios que la cuenta usa hoy.</p>
+<pre><code>aws organizations move-account --account-id 111122223333 --source-parent-id ou-ab12-infra --destination-parent-id ou-ab12-work</code></pre></section>
+<section class="st"><h3><span>Paso 6 · Concepto</span>Dos modos: solo facturación o todas las funciones</h3>
+<p>Una organización puede tener solo la facturación consolidada (consolidated billing) o todas las funciones (all features).</p>
+<p>Las políticas de la organización (SCP, RCP, etiquetas, backup y las demás) solo existen con all features activado. Sin eso, la organización solo junta las facturas.</p>
+<p class="nt key"><b>Idea clave:</b> Si quieres gobernar, y no solo pagar junto, necesitas all features.</p></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>Dos familias de políticas</h3>
+<p>Las políticas de autorización (SCP y RCP) ponen un techo a lo que se puede hacer: cuáles acciones pueden ejecutar las identidades y qué se puede hacer sobre los recursos.</p>
+<p>Las políticas declarativas configuran servicios en todas las cuentas: etiquetas obligatorias, planes de backup, configuración de EC2 y S3, exclusión de servicios de IA, Bedrock, Security Hub, Inspector, GuardDuty y otras.</p>
+
+<table><thead><tr><th>Familia</th><th>Ejemplos</th><th>Para qué</th></tr></thead><tbody><tr><td>Autorización</td><td>SCP, RCP</td><td>Limitar permisos</td></tr><tr><td>Declarativas</td><td>Tag, Backup, EC2, S3, Bedrock…</td><td>Configurar servicios</td></tr></tbody></table></section>
+<section class="st"><h3><span>Paso 8 · Concepto</span>Las reglas bajan por el árbol</h3>
+<p>Una política adjunta al Root afecta a todas las OUs y cuentas de abajo. Una política adjunta a una OU afecta a sus cuentas y a sus OUs hijas. También se puede adjuntar directo a una cuenta.</p>
+<p>Así una regla se escribe una vez y se cumple en todas partes: si mañana entra una cuenta nueva a la OU, ya nace con las reglas.</p>
+<p class="nt key"><b>Idea clave:</b> Cuanto más arriba adjuntas una política, más cuentas alcanza. Por eso las del Root se prueban con mucho cuidado.</p></section>
+<section class="st"><h3><span>Paso 9 · Trade-off</span>Trade-off: la cuenta de administración</h3>
+<p>Las SCP y las RCP no afectan a la cuenta de administración: sus usuarios, roles y recursos quedan fuera de esos techos. Las políticas declarativas, en cambio, sí la afectan.</p>
+<p>Por eso la recomendación es usar la cuenta de administración solo para las tareas que la necesitan, sin cargas de trabajo, y con acceso muy restringido.</p>
+<p class="nt warn"><b>Atención:</b> Lo que corre en la cuenta de administración escapa a las SCP y RCP. No pongas ahí aplicaciones ni datos.</p></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: las piezas de la organización</h3>
+<p>La organización le da estructura a muchas cuentas, y esa estructura es la que permite gobernarlas.</p>
+<p class="nt good"><b>Bueno saber:</b> Siguiente paso: la primera política de autorización, la SCP.</p>
+<table><thead><tr><th>Pieza</th><th>Qué es</th></tr></thead><tbody><tr><td>Cuenta de administración</td><td>Crea la organización y paga; SCP y RCP no la afectan</td></tr><tr><td>Root</td><td>El contenedor de arriba de todo</td></tr><tr><td>OU</td><td>Carpeta de cuentas; se puede anidar</td></tr><tr><td>Cuenta miembro</td><td>Donde viven las cargas de trabajo</td></tr><tr><td>Política</td><td>Regla que se adjunta y se hereda hacia abajo</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#org-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/scp/" rel="next">Siguiente lección: SCP: el techo de permisos</a></nav>
+</main>
+</body>
+</html>

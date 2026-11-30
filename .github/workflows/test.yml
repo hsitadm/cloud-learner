@@ -1,0 +1,39 @@
+# Corre las pruebas en el mismo contenedor que se usa localmente.
+# No publica nada: la publicación es GitHub Pages sirviendo la raíz de main.
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Construye la imagen de desarrollo
+        run: docker compose --profile dev build dev
+      - name: Pruebas (unitarias, paridad ES/EN, E2E)
+        run: docker compose --profile dev run --rm -e CI=1 dev npm test
+      - name: Reporte de Playwright
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: test-results/
+          retention-days: 7
+
+  # Enlaces de los documentos (README, docs).
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          fail: true
+          args: >-
+            --no-progress --exclude-loopback --max-retries 3
+            './**/*.md'

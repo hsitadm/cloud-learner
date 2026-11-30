@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The organization: root, OUs and accounts — Cloud Learner</title>
+<meta name="description" content="From many loose accounts to an organization with structure, where rules are applied from the top. Lesson from the visual, interactive AWS cloud governance course.">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/org/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/org/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/org/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="The organization: root, OUs and accounts">
+<meta property="og:description" content="From many loose accounts to an organization with structure, where rules are applied from the top.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/org/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The organization: root, OUs and accounts">
+<meta name="twitter:description" content="From many loose accounts to an organization with structure, where rules are applied from the top.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The organization: root, OUs and accounts","description":"From many loose accounts to an organization with structure, where rules are applied from the top.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/org/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT9M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"}}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / AWS Organizations basics · <a href="../../../leccion/org/" hreflang="es">Versión en español</a></p>
+<h1>The organization: root, OUs and accounts</h1>
+<p class="lede">From many loose accounts to an organization with structure, where rules are applied from the top.</p>
+<p class="chips"><span>9 min</span><span>Beginner</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#org-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Understand why a company uses many AWS accounts</li><li>Know what the management account and the root do</li><li>Organize accounts into OUs</li><li>Know the two policy families</li><li>Understand top-down inheritance</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>It all starts with one account</h3>
+<p>An AWS account is the basic container: your resources (servers, databases, buckets), your IAM users and roles, and your bill all live inside it.</p>
+<p>At first one account is enough: the team builds the app and the database right there, and everything works.</p>
+<p class="nt key"><b>Key idea:</b> An account is a strong boundary: by default, nothing in one account can touch the resources of another.</p></section>
+<section class="st"><h3><span>Step 2 · Problem</span>The company grows: many loose accounts</h3>
+<p>To separate risk, every team and environment asks for its own account: dev, prod, data… It is the recommended practice: a mistake in dev should not touch prod.</p>
+<p>But each account is set up by hand: in one nobody turned on CloudTrail, another pays its own bill, in another everyone is an administrator. Nobody knows for sure which rules hold in each.</p>
+<p class="nt warn"><b>Watch out:</b> Many accounts with no central control means many different setups, and each one is a blind spot for security and cost.</p></section>
+<section class="st"><h3><span>Step 3 · Solution</span>AWS Organizations: one home for every account</h3>
+<p>With AWS Organizations, one account creates the organization and becomes the management account: it invites or creates the other accounts, called member accounts, and pays the bill for all of them.</p>
+<p>At the very top there is a container called the Root. Every account hangs from it, directly or inside groups.</p>
+<p class="nt key"><b>Key idea:</b> The management account owns the organization. It is the only one that can create policies for the whole organization, unless it delegates that job to another account.</p>
+<pre><code>aws organizations create-organization --feature-set ALL</code></pre></section>
+<section class="st"><h3><span>Step 4 · Concept</span>OUs: folders that group accounts</h3>
+<p>An organizational unit (OU) is like a folder: it groups accounts with the same needs. A common layout is a Security OU (log-archive, audit), an Infrastructure OU (network, shared) and a Workloads OU (dev, prod).</p>
+<p>OUs can be nested (up to five levels below the Root), and each account has exactly one parent: the Root or an OU.</p>
+<p class="nt good"><b>Good to know:</b> Group by how you want to govern, not by org chart: accounts in the same OU will get the same rules.</p>
+<pre><code>aws organizations list-organizational-units-for-parent --parent-id r-ab12</code></pre></section>
+<section class="st"><h3><span>Step 5 · Concept</span>An account can change OU</h3>
+<p>Accounts move between OUs with one command. Here the “shared” account moves to the Workloads OU as “sandbox”.</p>
+<p>When it moves, it stops inheriting the rules of its old OU and starts inheriting the new one’s. Moving an account is, in practice, changing its rules.</p>
+<p class="nt warn"><b>Watch out:</b> Before moving an account, check which policies the target OU has: a move can block services the account uses today.</p>
+<pre><code>aws organizations move-account --account-id 111122223333 --source-parent-id ou-ab12-infra --destination-parent-id ou-ab12-work</code></pre></section>
+<section class="st"><h3><span>Step 6 · Concept</span>Two modes: billing only or all features</h3>
+<p>An organization can have consolidated billing only, or all features.</p>
+<p>Organization policies (SCPs, RCPs, tags, backup and the rest) only exist with all features enabled. Without it, the organization just combines the bills.</p>
+<p class="nt key"><b>Key idea:</b> If you want to govern, not just pay together, you need all features.</p></section>
+<section class="st"><h3><span>Step 7 · Concept</span>Two families of policies</h3>
+<p>Authorization policies (SCPs and RCPs) put a ceiling on what can be done: which actions identities can run and what can be done to resources.</p>
+<p>Declarative policies configure services across every account: required tags, backup plans, EC2 and S3 settings, AI services opt-out, Bedrock, Security Hub, Inspector, GuardDuty and more.</p>
+
+<table><thead><tr><th>Family</th><th>Examples</th><th>What for</th></tr></thead><tbody><tr><td>Authorization</td><td>SCP, RCP</td><td>Limit permissions</td></tr><tr><td>Declarative</td><td>Tag, Backup, EC2, S3, Bedrock…</td><td>Configure services</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 8 · Concept</span>Rules flow down the tree</h3>
+<p>A policy attached to the Root affects every OU and account below it. A policy attached to an OU affects its accounts and child OUs. You can also attach one straight to an account.</p>
+<p>So a rule is written once and holds everywhere: if a new account joins the OU tomorrow, it is born with the rules.</p>
+<p class="nt key"><b>Key idea:</b> The higher you attach a policy, the more accounts it reaches. That is why Root policies are tested very carefully.</p></section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: the management account</h3>
+<p>SCPs and RCPs do not affect the management account: its users, roles and resources are outside those ceilings. Declarative policies, on the other hand, do affect it.</p>
+<p>That is why the recommendation is to use the management account only for the tasks that need it, with no workloads and very restricted access.</p>
+<p class="nt warn"><b>Watch out:</b> Whatever runs in the management account escapes SCPs and RCPs. Do not put applications or data there.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: the pieces of an organization</h3>
+<p>The organization gives structure to many accounts, and that structure is what lets you govern them.</p>
+<p class="nt good"><b>Good to know:</b> Next step: the first authorization policy, the SCP.</p>
+<table><thead><tr><th>Piece</th><th>What it is</th></tr></thead><tbody><tr><td>Management account</td><td>Creates the organization and pays; SCPs and RCPs do not affect it</td></tr><tr><td>Root</td><td>The container at the very top</td></tr><tr><td>OU</td><td>A folder of accounts; can be nested</td></tr><tr><td>Member account</td><td>Where workloads live</td></tr><tr><td>Policy</td><td>A rule that is attached and inherited downwards</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#org-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/scp/" rel="next">Next lesson: SCPs: the permissions ceiling</a></nav>
+</main>
+</body>
+</html>

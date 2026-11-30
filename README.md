@@ -1,0 +1,59 @@
+# Cloud Learner
+
+🇪🇸 Español · [🇺🇸 English](#english)
+
+Aprende la nube **viéndola**. Cada concepto es un diagrama isométrico animado que avanzas paso a paso: ves cómo viaja una solicitud, dónde la detiene una política y por qué. Sirve para quien empieza y para reforzar a quien ya administra nubes.
+
+El primer módulo es **Gobierno Cloud AWS** (AWS Organizations y sus políticas). Después vendrán otros (serverless, Kiro, Bedrock…).
+
+## Qué hay hoy
+
+| Módulo | Lecciones | Estado |
+|---|---|---|
+| Gobierno Cloud AWS | La organización: root, OUs y cuentas · SCP: el techo de permisos | En construcción ([temario](docs/TEMARIO.md)) |
+
+- Español por defecto, inglés con el botón **ES/EN**.
+- Contenido verificado contra la documentación oficial de AWS; cada fuente está en [`sources/sources.json`](sources/sources.json).
+
+## Motor de actualización
+
+AWS cambia seguido. Cada lunes, el workflow [`watch-sources`](.github/workflows/watch-sources.yml) revisa las fuentes oficiales de cada módulo y, si hay novedades, abre un PR con un informe:
+
+- **Proponer agregar:** tipos o páginas nuevas que el curso todavía no conoce.
+- **Proponer retirar:** lo que ya no aparece en la fuente (contenido obsoleto).
+- **Revisar lecciones:** páginas cuyo texto cambió, con las lecciones que dependen de ellas.
+- **Anuncios relevantes:** novedades de AWS What's New filtradas por palabras clave.
+
+Nada se publica solo: una persona revisa el PR y decide. Detalles en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Desarrollo
+
+Solo necesitas Docker y `make` (o Node 22 y `npm`).
+
+```bash
+make up      # sitio en http://localhost:8082 — edita y recarga
+make test    # pruebas unitarias + paridad ES/EN + E2E (Playwright)
+make pages   # regenera las páginas estáticas por lección y el sitemap
+make watch   # revisa las fuentes oficiales y muestra las propuestas
+```
+
+El sitio también abre directo desde el disco (`index.html`).
+
+| Ruta | Contenido |
+|---|---|
+| `data/scenes.js` | Diagramas de cada paso (neutros en idioma) |
+| `i18n/es.js`, `i18n/en.js` | Textos de las lecciones; `i18n/labels.js`, etiquetas de los diagramas |
+| `js/` | Motor isométrico e interfaz |
+| `sources/` | Fuentes oficiales, catálogo de temas y última revisión |
+| `scripts/` | Generador de páginas y motor de actualización |
+| `leccion/`, `en/lesson/` | Páginas estáticas por lección (generadas) |
+
+## Créditos y licencia
+
+El motor de diagramas viene de [Kubernetes Visual](https://github.com/andrentfs/kubernetes-visual), de André Luiz, bajo licencia MIT; el código de este repositorio también es MIT ([LICENSE](LICENSE)). AWS y sus servicios son marcas de Amazon.com, Inc.; este proyecto es independiente y no está afiliado a AWS.
+
+---
+
+## English
+
+Learn the cloud **by seeing it**: animated, step-by-step isometric diagrams. First module: **AWS Cloud Governance** (AWS Organizations and its policies). Spanish is the default language; switch with **ES/EN**. A weekly workflow checks official sources and opens a PR proposing what to add, review or retire. Run `make test` to test and `make watch` to check the sources.
