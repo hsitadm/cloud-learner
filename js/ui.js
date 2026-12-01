@@ -89,7 +89,7 @@ function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='sim'||hv.star
  const dots=$('#dots');dots.innerHTML=les.steps.map((s,i)=>`<div class="dot ${i===si?'on':i<si?'past':''}"><button type="button" data-s="${i}" aria-label="${U_('step')} ${i+1}: ${esc(s.n)}">${i+1}</button><em>${esc(s.n)}</em></div>`).join('');
  requestAnimationFrame(()=>dots.classList.toggle('tight',dots.clientWidth/les.steps.length<62));
  $('#step').innerHTML=`<div class="sh"><span>${U_('step').toUpperCase()} ${si+1} / ${les.steps.length}</span><span class="kind ${st.k}">${TX().kinds[st.k]}</span></div><h2>${esc(st.h)}</h2>${st.p.map(p=>`<p>${esc(p)}</p>`).join('')}`+
-  (st.tbl?`<div class="tbl"><table><thead><tr>${st.tbl.h.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${st.tbl.r.map(r=>`<tr>${r.map((c,ci)=>ci?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table>${st.tbl.note?`<p class="note">${esc(st.tbl.note)}</p>`:''}</div>`:'')+
+  (st.tbl?`<div class="tbl"><table class="${st.tbl.h.length>2?'stack':'two'}"><thead><tr>${st.tbl.h.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${st.tbl.r.map(r=>`<tr>${r.map((c,ci)=>ci?`<td data-l="${esc(st.tbl.h[ci]||'')}">${esc(c).replace(/_/g,'_<wbr>')}</td>`:`<th>${esc(c).replace(/_/g,'_<wbr>')}</th>`).join('')}</tr>`).join('')}</tbody></table>${st.tbl.note?`<p class="note">${esc(st.tbl.note)}</p>`:''}</div>`:'')+
   (st.key?`<div class="call">${SV_SPARK}<div><small>${U_('key')}</small>${esc(st.key)}</div></div>`:'')+
   (st.good?`<div class="call good">${SV_GOOD}<div><small>${U_('good')}</small>${esc(st.good)}</div></div>`:'')+
   (st.warn?`<div class="call warn">${SV_WARN}<div><small>${U_('warn')}</small>${esc(st.warn)}</div></div>`:'')+

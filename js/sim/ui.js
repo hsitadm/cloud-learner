@@ -24,6 +24,10 @@
   const withParam = n => P(n).param ? `${n} (${(st.params[n] || []).join(', ')})` : n;
   const member = q => !['external', 'mgmt'].includes(q.principal);
 
+  // Etiqueta cada celda con el nombre de su columna, para apilar las tablas como tarjetas en pantallas angostas.
+  const lab = el => el.querySelectorAll('table').forEach(t => { const h = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((c, i) => { if (h[i]) c.dataset.l = h[i]; })); });
+
   /* ---------- Mapa de la organización ---------- */
   function layout() {
     // Cada OU ocupa tantos lugares como cuentas tiene (al menos uno); los lugares se reparten de arriba abajo.
@@ -114,6 +118,7 @@ ${D.accounts.map(a => `<tr><th>${esc(a.name)} <small>${esc(lvName(st.parents[a.i
 <p class="note simctx"><b>${esc(u('simCtx'))}</b> ${esc(r.resource)} · aws:RequestedRegion=${esc(r.ctx['aws:RequestedRegion'])}${r.ctx['ec2:InstanceType'] ? ' · ec2:InstanceType=' + esc(r.ctx['ec2:InstanceType']) : ''} · aws:PrincipalOrgID=${esc(r.ctx['aws:PrincipalOrgID'])} · aws:PrincipalARN=${esc(r.ctx['aws:PrincipalARN'])}</p>
 <details class="simjson"><summary>${esc(u('simJson'))} (${json.length})</summary>${json.map(n => `<h4>${tag(n)} ${esc(n)}</h4><pre><code>${esc(JSON.stringify(docOf(n), null, 2))}</code></pre>`).join('')}</details>
 ${matrix()}${overview()}`;
+    lab($('#check'));
     paint(scene(r), first); first = false;
   }
 
@@ -183,6 +188,7 @@ ${up.length ? `<h4 class="simsub">${esc(u('simAbove'))}</h4><ul class="simup">${
     C.innerHTML = `<h3>${esc(u('simEffective'))}</h3><p class="qlede">${esc(u('simMg_effNote'))}</p><div class="simjson"><pre><code>${esc(JSON.stringify(r.eff, null, 2))}</code></pre></div>
 <h3 class="simrh">${esc(u('simMg_steps'))}</h3><div class="tbl"><table class="simt"><thead><tr><th>${esc(u('simCol_level'))}</th><th>${esc(u('simMg_path'))}</th><th>${esc(u('simMg_op'))}</th><th>${esc(u('simCol_res'))}</th></tr></thead><tbody>${r.notes.map(n => `<tr class="${n.result === 'applied' ? 'allow' : 'deny'}"><td>${esc(n.level)}</td><td><code>${esc(n.path || '/')}</code></td><td><code>${esc((n.op || '') + (n.value !== undefined ? ' ' + JSON.stringify(n.value) : ''))}</code></td><td>${esc(u('simMg_' + n.result + '_' + n.why))}</td></tr>`).join('')}</tbody></table></div>
 ${parsed.filter(p => p.err).map(p => `<p class="note" style="color:var(--redink)">${esc(p.name)}: ${esc(p.err)}</p>`).join('')}`;
+    lab($('#check'));
     paint(mergeScene(r), first); first = false;
   }
   function mergeForm() {
@@ -239,6 +245,7 @@ ${p.accounts.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.ou)}</td><t
 ${p.policies.map(x => `<tr><td>${esc(lv(x.lv))}</td><td>${esc(kind(x.kind))}</td><td><b>${esc(fill('dzP_' + x.key, { r: (x.regions || []).join(', ') }))}</b><br><small>${esc(u('dzPW_' + x.key))}</small></td><td>${lessonLink(x.lesson)}</td></tr>`).join('')}</tbody></table></div>
 <h3 class="simrh">${esc(u('dz_phT'))}</h3>${p.phases.map((ph, i) => `<div class="qq"><p class="qn"><b>${esc(u('dz_ph' + (i + 1)))}</b></p><ul class="dzw">${ph.map(k => `<li>${esc(u('dzPh_' + k))}</li>`).join('')}</ul></div>`).join('')}
 <p class="note">${esc(u('dz_note'))}</p>`;
+    lab($('#check'));
     paint(dzScene(p), first); first = false;
   }
   function dzForm() {
