@@ -186,6 +186,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/observabilidad/"/>
   </url>
   <url>
+    <loc>https://hsitadm.github.io/cloud-learner/leccion/red/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/red/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/red/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/en/lesson/red/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/red/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/red/"/>
+  </url>
+  <url>
     <loc>https://hsitadm.github.io/cloud-learner/leccion/costos/</loc>
     <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/costos/"/>

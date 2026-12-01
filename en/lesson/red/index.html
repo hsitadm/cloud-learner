@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centralized network: one network for the whole organization — Cloud Learner</title>
+<meta name="description" content="How to concentrate networking in a Network account: non-overlapping addresses, a shared Transit Gateway, centralized internet egress, inspection and shared VPCs, with SCPs that prevent shortcuts. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/red/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/red/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/red/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Centralized network: one network for the whole organization">
+<meta property="og:description" content="How to concentrate networking in a Network account: non-overlapping addresses, a shared Transit Gateway, centralized internet egress, inspection and shared VPCs, with SCPs that prevent shortcuts.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/red/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Centralized network: one network for the whole organization">
+<meta name="twitter:description" content="How to concentrate networking in a Network account: non-overlapping addresses, a shared Transit Gateway, centralized internet egress, inspection and shared VPCs, with SCPs that prevent shortcuts.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Centralized network: one network for the whole organization","description":"How to concentrate networking in a Network account: non-overlapping addresses, a shared Transit Gateway, centralized internet egress, inspection and shared VPCs, with SCPs that prevent shortcuts.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/red/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Landing zone design · <a href="../../../leccion/red/" hreflang="es">Versión en español</a></p>
+<h1>Centralized network: one network for the whole organization</h1>
+<p class="lede">How to concentrate networking in a Network account: non-overlapping addresses, a shared Transit Gateway, centralized internet egress, inspection and shared VPCs, with SCPs that prevent shortcuts.</p>
+<p class="chips"><span>13 min</span><span>Advanced</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#red-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See the problems of each team building its own network</li><li>Plan addresses with IPAM</li><li>Connect accounts with Transit Gateway</li><li>Centralize egress and inspection</li><li>Prevent shortcuts with an SCP</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Each team builds its own network</h3>
+<p>Each account creates its VPC with 10.0.0.0/16, its Internet Gateway and its NAT gateway. It works, until they need to be connected.</p>
+<p>Addresses overlap and cannot be routed to each other, a NAT gateway is paid by the hour in every VPC, and internet traffic leaves through many places without inspection.</p>
+<p class="nt warn"><b>Watch out:</b> Changing the addresses of a VPC in use is very hard. Plan them from the start.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>One hub, many spokes</h3>
+<p>The AWS guidance proposes a Network account, in the Infrastructure OU, as the network hub: the Transit Gateway, internet egress, inspection and the connection to your data center live there.</p>
+<p>Workload accounts have private VPCs (the spokes) that connect to the hub.</p>
+</section>
+<section class="st"><h3><span>Step 3 · Solution</span>IPAM: addresses without overlaps</h3>
+<p>Amazon VPC IP Address Manager (IPAM) plans and monitors addresses across the organization. You delegate a member account as the IPAM account, for example Network; the management account cannot be it.</p>
+<p>Its pools are shared with RAM, so each account takes a CIDR that does not overlap, and IPAM imports the CIDRs of existing VPCs. It charges for each active IP address it monitors.</p>
+<p class="nt warn"><b>Watch out:</b> Enable it with enable-ipam-organization-admin-account. If you delegate it with register-delegated-administrator, the service-linked role is not created and it cannot monitor the organization.</p>
+<pre><code>aws ec2 enable-ipam-organization-admin-account --delegated-admin-account-id 555555555555</code></pre></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Transit Gateway: the connection hub</h3>
+<p>A Transit Gateway connects VPCs, VPNs, Direct Connect and other Transit Gateways. You create it in the Network account and share it with RAM: the other accounts attach their VPCs.</p>
+<p>With several route tables you separate environments: prod VPCs use one table and dev VPCs another, like isolated networks inside the same Transit Gateway.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Solution</span>Centralized internet egress</h3>
+<p>Instead of a NAT gateway in every VPC, you create an egress VPC in the Network account with NAT gateways, one per Availability Zone. Spoke VPCs send 0.0.0.0/0 to the Transit Gateway, and it sends it to the egress VPC.</p>
+<p>A blackhole route in the Transit Gateway table keeps spoke VPCs from talking to each other if you do not want them to.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Trade-off</span>Trade-off: fewer NATs, more processing</h3>
+<p>Centralizing saves the hourly charge of many NAT gateways. But traffic through the Transit Gateway pays a data processing charge.</p>
+<p>If a VPC sends huge amounts of data to the internet, keeping its local NAT may be cheaper.</p>
+<p class="nt warn"><b>Watch out:</b> Do the math with your real traffic before centralizing everything.</p></section>
+<section class="st"><h3><span>Step 7 · Solution</span>Centralized inspection with Network Firewall</h3>
+<p>To inspect traffic between VPCs or with your data center, you place AWS Network Firewall in an inspection VPC, attached to the Transit Gateway. Source and destination addresses are preserved.</p>
+<p>To control cost, define security zones (for example prod, dev and untrusted) and inspect only traffic crossing between untrusted zones.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Solution</span>Shared VPCs: fewer VPCs, separate accounts</h3>
+<p>The account that owns a VPC shares subnets with other accounts in the same organization. Those participant accounts create their resources in the shared subnets.</p>
+<p>A participant cannot view, modify or delete resources of other participants or of the owner. There are fewer VPCs to manage, and each team keeps its account for billing and access.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Solution</span>An SCP that prevents shortcuts</h3>
+<p>If a workload account can create its own Internet Gateway or a peering connection, the central network can be bypassed.</p>
+<p>The official examples repository has an SCP that denies creating or expanding public connectivity for VPCs (Internet Gateway, egress-only Internet Gateway, peering and Global Accelerator) except for a privileged role. VPCs that already have internet access keep it.</p>
+<p class="nt key"><b>Key idea:</b> It complements VPC Block Public Access from the EC2 declarative policy.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: the network as a platform service</h3>
+<p>The Network account offers the network to every account; SCPs keep anyone from building their own path.</p>
+
+<table><thead><tr><th>Piece</th><th>What for</th></tr></thead><tbody><tr><td>IPAM</td><td>Non-overlapping addresses for the whole organization</td></tr><tr><td>Transit Gateway</td><td>Connect VPCs, VPN and Direct Connect, with tables per environment</td></tr><tr><td>Egress VPC and Network Firewall</td><td>One internet exit and centralized inspection</td></tr><tr><td>Shared VPCs</td><td>Fewer VPCs, separate accounts</td></tr><tr><td>SCP</td><td>Nobody builds their own internet exit</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#red-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/observabilidad/" rel="prev">Previous lesson: Centralized observability: every account from one place</a><a href="../../../en/lesson/costos/" rel="next">Next lesson: Cost governance: who spends, early warning and action</a></nav>
+</main>
+</body>
+</html>

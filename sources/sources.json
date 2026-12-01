@@ -588,6 +588,78 @@
           "lessons": [
             "observabilidad"
           ]
+        },
+        {
+          "id": "tgw-what-is",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "tgw-sharing",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-transit-gateways.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "wp-net-centralized-egress",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/centralized-egress-to-internet.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "wp-net-nat-egress",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/using-nat-gateway-for-centralized-egress.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "wp-net-inspection",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/centralized-network-security-for-vpc-to-vpc-and-on-premises-to-vpc-traffic.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "vpc-sharing",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-sharing.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "ipam-what-is",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "ipam-organizations",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/vpc/latest/ipam/enable-integ-ipam.html",
+          "lessons": [
+            "red"
+          ]
+        },
+        {
+          "id": "scp-example-vpc-public",
+          "type": "page",
+          "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/Privileged-access-controls/README.md",
+          "lessons": [
+            "red"
+          ]
         }
       ]
     }

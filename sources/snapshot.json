@@ -367,6 +367,42 @@
     "security-lake": {
       "hash": "7fa6e943c090b76f",
       "chars": 8458
+    },
+    "tgw-what-is": {
+      "hash": "b47388141efa9d88",
+      "chars": 5412
+    },
+    "tgw-sharing": {
+      "hash": "e95fa09c44603840",
+      "chars": 3351
+    },
+    "wp-net-centralized-egress": {
+      "hash": "e32faf4e08028fb1",
+      "chars": 2029
+    },
+    "wp-net-nat-egress": {
+      "hash": "46a167809456fc78",
+      "chars": 5322
+    },
+    "wp-net-inspection": {
+      "hash": "2e92e19ed78e9ce7",
+      "chars": 5247
+    },
+    "vpc-sharing": {
+      "hash": "ba9eae7e0fa094e7",
+      "chars": 2276
+    },
+    "ipam-what-is": {
+      "hash": "480a6e4862d1e90d",
+      "chars": 1977
+    },
+    "ipam-organizations": {
+      "hash": "b424d111878ef20d",
+      "chars": 5801
+    },
+    "scp-example-vpc-public": {
+      "hash": "ee531de7253a9902",
+      "chars": 3944
     }
   }
 }

@@ -54,7 +54,7 @@ Basado en la guía de AWS [Organizing Your AWS Environment Using Multiple Accoun
 | `ous` Estrategia multicuenta y OUs | ✅ | Por qué no copiar el organigrama, principios de diseño, OUs fundacionales (Security, Infrastructure), Workloads con Prod y Test, Sandbox, OUs de procedimiento (Policy Staging, Suspended, Exceptions, Transitional), OUs avanzadas (Individual Business Users, Deployments, Business Continuity), empezar pequeño |
 | `cuentas` Qué va en cada cuenta | ✅ | Matriz de administradores delegados: Security Tooling, Log Archive, Identity, Network, Backup, Operations Tooling y Monitoring; delegación por región, el poder de StackSets, Audit Manager en mantenimiento |
 | `observabilidad` Observabilidad centralizada | ✅ | Monitoring vs. Log Archive, CloudWatch cross-account observability (sink, links, tipos de datos), centralización de CloudWatch Logs, protección de Log Archive, S3 Object Lock, Security Lake, costos y soberanía |
-| Red centralizada | Planificada | Cuenta Network, Transit Gateway, salida centralizada, IPAM, RAM |
+| `red` Red centralizada | ✅ | Cuenta Network como hub, IPAM delegado (y por qué no con register-delegated-administrator), Transit Gateway compartido con tablas por ambiente, salida centralizada con NAT y su costo, inspección con Network Firewall por zonas, VPC compartidas, SCP contra la conectividad pública |
 
 ## Módulo 07 · Costos y detección
 

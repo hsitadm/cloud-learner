@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red centralizada: una red para toda la organización — Cloud Learner</title>
+<meta name="description" content="Cómo concentrar la red en una cuenta Network: direcciones sin solapes, un Transit Gateway compartido, salida a internet centralizada, inspección y VPC compartidas, con SCP que evitan atajos. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/red/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/red/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/red/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Red centralizada: una red para toda la organización">
+<meta property="og:description" content="Cómo concentrar la red en una cuenta Network: direcciones sin solapes, un Transit Gateway compartido, salida a internet centralizada, inspección y VPC compartidas, con SCP que evitan atajos.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/red/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Red centralizada: una red para toda la organización">
+<meta name="twitter:description" content="Cómo concentrar la red en una cuenta Network: direcciones sin solapes, un Transit Gateway compartido, salida a internet centralizada, inspección y VPC compartidas, con SCP que evitan atajos.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Red centralizada: una red para toda la organización","description":"Cómo concentrar la red en una cuenta Network: direcciones sin solapes, un Transit Gateway compartido, salida a internet centralizada, inspección y VPC compartidas, con SCP que evitan atajos.","url":"https://hsitadm.github.io/cloud-learner/leccion/red/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Diseño de la landing zone · <a href="../../en/lesson/red/" hreflang="en">English version</a></p>
+<h1>Red centralizada: una red para toda la organización</h1>
+<p class="lede">Cómo concentrar la red en una cuenta Network: direcciones sin solapes, un Transit Gateway compartido, salida a internet centralizada, inspección y VPC compartidas, con SCP que evitan atajos.</p>
+<p class="chips"><span>13 min</span><span>Avanzado</span><span>10 pasos</span></p>
+<a class="cta" href="../../?lang=es#red-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver los problemas de que cada equipo arme su red</li><li>Planificar direcciones con IPAM</li><li>Conectar cuentas con Transit Gateway</li><li>Centralizar la salida y la inspección</li><li>Evitar atajos con una SCP</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Cada equipo arma su propia red</h3>
+<p>Cada cuenta crea su VPC con 10.0.0.0/16, su Internet Gateway y su NAT gateway. Funciona, hasta que hay que conectarlas.</p>
+<p>Las direcciones se repiten y no se pueden enrutar entre sí, se paga un NAT gateway por hora en cada VPC, y el tráfico a internet sale por muchos lados sin inspección.</p>
+<p class="nt warn"><b>Atención:</b> Cambiar las direcciones de una VPC en uso es muy difícil. Planifícalas desde el principio.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Un centro y muchos rayos</h3>
+<p>La guía de AWS propone una cuenta Network, en la OU Infrastructure, como centro de la red: ahí viven el Transit Gateway, la salida a internet, la inspección y la conexión con tu centro de datos.</p>
+<p>Las cuentas de cargas tienen VPC privadas (los rayos) que se conectan al centro.</p>
+</section>
+<section class="st"><h3><span>Paso 3 · Solución</span>IPAM: direcciones sin solapes</h3>
+<p>Amazon VPC IP Address Manager (IPAM) planifica y vigila las direcciones de toda la organización. Delegas una cuenta miembro como cuenta IPAM, por ejemplo Network; la cuenta de administración no puede serlo.</p>
+<p>Sus pools se comparten con RAM, así cada cuenta toma un CIDR que no se repite, e IPAM importa los CIDR de las VPC que ya existen. Cobra por cada IP activa que vigila.</p>
+<p class="nt warn"><b>Atención:</b> Actívalo con enable-ipam-organization-admin-account. Si lo delegas con register-delegated-administrator, no se crea el service-linked role y no puede vigilar la organización.</p>
+<pre><code>aws ec2 enable-ipam-organization-admin-account --delegated-admin-account-id 555555555555</code></pre></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Transit Gateway: el centro de conexiones</h3>
+<p>Un Transit Gateway conecta VPC, VPN, Direct Connect y otros Transit Gateway. Lo creas en la cuenta Network y lo compartes con RAM: las demás cuentas conectan sus VPC.</p>
+<p>Con varias tablas de rutas separas los ambientes: las VPC de prod usan una tabla y las de dev otra, como redes aisladas dentro del mismo Transit Gateway.</p>
+</section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Salida a internet centralizada</h3>
+<p>En lugar de un NAT gateway en cada VPC, creas una VPC de salida en la cuenta Network con NAT gateways, uno por zona de disponibilidad. Las VPC rayo mandan 0.0.0.0/0 al Transit Gateway, y este a la VPC de salida.</p>
+<p>Una ruta blackhole en la tabla del Transit Gateway evita que las VPC rayo se hablen entre sí si no lo quieres.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Trade-off</span>Trade-off: menos NAT, más procesamiento</h3>
+<p>Centralizar ahorra el cargo por hora de muchos NAT gateways. Pero el tráfico que pasa por el Transit Gateway paga procesamiento de datos.</p>
+<p>Si una VPC envía muchísimos datos a internet, puede salir más barato dejarle su NAT local.</p>
+<p class="nt warn"><b>Atención:</b> Calcula con tu tráfico real antes de centralizar todo.</p></section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Inspección centralizada con Network Firewall</h3>
+<p>Para revisar el tráfico entre VPC o con tu centro de datos, pones AWS Network Firewall en una VPC de inspección, conectada al Transit Gateway. Las direcciones de origen y destino se conservan.</p>
+<p>Para controlar el costo, define zonas de seguridad (por ejemplo prod, dev y no confiable) e inspecciona solo el tráfico que cruza entre zonas no confiables.</p>
+</section>
+<section class="st"><h3><span>Paso 8 · Solución</span>VPC compartidas: menos VPC, cuentas separadas</h3>
+<p>La cuenta dueña de una VPC comparte subredes con otras cuentas de la misma organización. Esas cuentas participantes crean sus recursos en las subredes compartidas.</p>
+<p>Un participante no puede ver, cambiar ni borrar los recursos de otros participantes ni del dueño. Hay menos VPC que administrar, y cada equipo mantiene su cuenta para facturación y accesos.</p>
+</section>
+<section class="st"><h3><span>Paso 9 · Solución</span>Una SCP que evita atajos</h3>
+<p>Si una cuenta de cargas puede crear su propio Internet Gateway o un peering, la red centralizada se puede saltar.</p>
+<p>El repositorio oficial de ejemplos tiene una SCP que niega crear o ampliar la conectividad pública de las VPC (Internet Gateway, egress-only Internet Gateway, peering y Global Accelerator) salvo a un rol privilegiado. Las VPC que ya tienen acceso a internet lo conservan.</p>
+<p class="nt key"><b>Idea clave:</b> Se complementa con el bloqueo de acceso público de VPC de la política declarativa de EC2.</p></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: la red como servicio de la plataforma</h3>
+<p>La cuenta Network ofrece la red a todas las cuentas; las SCP evitan que alguien se arme un camino propio.</p>
+
+<table><thead><tr><th>Pieza</th><th>Para qué</th></tr></thead><tbody><tr><td>IPAM</td><td>Direcciones sin solapes para toda la organización</td></tr><tr><td>Transit Gateway</td><td>Conectar VPC, VPN y Direct Connect, con tablas por ambiente</td></tr><tr><td>VPC de salida y Network Firewall</td><td>Una salida a internet e inspección centralizada</td></tr><tr><td>VPC compartidas</td><td>Menos VPC, cuentas separadas</td></tr><tr><td>SCP</td><td>Nadie crea su propia salida a internet</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#red-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/observabilidad/" rel="prev">Lección anterior: Observabilidad centralizada: todas las cuentas desde un lugar</a><a href="../../leccion/costos/" rel="next">Siguiente lección: Gobierno de costos: quién gasta, avisar a tiempo y actuar</a></nav>
+</main>
+</body>
+</html>

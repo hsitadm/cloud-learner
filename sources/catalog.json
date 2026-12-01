@@ -164,8 +164,8 @@
       },
       "CENTRALIZED_NETWORK": {
         "name": "Centralized network (Network account, Transit Gateway, centralized egress, IPAM, RAM)",
-        "status": "planned",
-        "lesson": null
+        "status": "covered",
+        "lesson": "red"
       }
     }
   }
