@@ -201,6 +201,66 @@ ${LV().map(([id, name], i) => `<label class="simf2"><span>${esc(name)}</span><te
   }
   let mq = 0;
   $('#step').addEventListener('input', e => { if (!SIMUI.active || !e.target.dataset.m) return; clearTimeout(mq); mq = setTimeout(mergeRender, 250); });
+
+  /* ---------- Diseñador de landing zone (#sim/diseno) ---------- */
+  const DZ = () => window.CLDZ;
+  let dz = { size: 'medium', teams: 2, regulated: false, sandbox: true, onprem: false, cicd: true, acquisitions: false, regions: ['us-east-1', 'sa-east-1'] };
+  const lessonLink = id => { const l = (typeof L !== 'undefined' ? L : []).find(x => x.id === id); return `<a href="#${id}-1">${esc(l ? l.title : id)}</a>`; };
+  // Mapa: el Root al centro y las OUs en dos columnas; cada OU muestra sus cuentas (o cuántas son) como insignia.
+  function dzScene(p) {
+    const col = { foundational: 'red', applications: 'green', experimental: 'orange', procedural: 'grey', advanced: 'violet' };
+    const accts = o => [...o.accounts, ...(o.kids || []).flatMap(k => k.accounts)];
+    const badge = o => { const a = accts(o);
+      if (o.kids && o.kids.length) return [o.kids.map(k => k.name).join(' · ') + ' · ' + fill('dzNAcc', { n: a.length }), 'ok'];
+      if (!a.length) return [u('dzEmpty')];
+      return [a.length <= 2 ? a.map(x => x.name).join(' · ') : fill('dzNAcc', { n: a.length }), 'ok']; };
+    const n = p.ous.length, left = Math.ceil(n / 2), stp = 12, e = [], f = [];
+    const yAt = (i, k) => -14 - stp * (k - 1) / 2 + stp * i;
+    e.push(blk('dz-root', ...at(13, -14), 'violet', 'Root', { ic: 'org', s: 2, h: 32, b: [fill('dzRootBadge', { n: p.policies.filter(x => x.lv === 'root').length }), 'ok'] }));
+    p.ous.forEach((o, i) => { const L0 = i < left, k = L0 ? left : n - left, row = L0 ? i : i - left;
+      e.push(blk('dz-' + o.id, ...at(L0 ? -3 : 29, yAt(row, k)), col[o.type] || 'violet', 'OU ' + o.name, { ic: 'ou', s: 1.8, h: 28, b: badge(o) }));
+      f.push(['dz-root', 'dz-' + o.id, 1]); });
+    return { e, f };
+  }
+  function dzRender() {
+    const p = DZ().plan(dz), c = p.counts;
+    $('#mets').innerHTML = [[u('dzM_ous'), c.ous], [u('dzM_acc'), c.accounts], [u('dzM_deleg'), c.deleg], [u('dzM_pol'), c.policies, 'ok']]
+      .map(([lb, v, k]) => `<div class="met ${k || ''}"><small>${esc(lb)}</small><b>${esc(String(v))}</b></div>`).join('');
+    $('#cap').innerHTML = `<small>${esc(u('simCapT'))}</small>${esc(fill('dz_cap', { ous: c.ous, acc: c.accounts }))}`;
+    const lv = x => u('dzL_' + x), kind = x => u('dzK_' + x);
+    const C = $('#check'); C.hidden = false;
+    C.innerHTML = `<h3>${esc(u('dz_accT'))}</h3><p class="qlede">${esc(u('dz_accNote'))}</p>
+<div class="tbl"><table class="simt dzt"><thead><tr><th>${esc(u('dz_col_acc'))}</th><th>${esc(u('dz_col_ou'))}</th><th>${esc(u('dz_col_deleg'))}</th><th>${esc(u('dz_col_why'))}</th></tr></thead><tbody>
+<tr><td><b>${esc(u('simPS_mgmt'))}</b></td><td>Root</td><td>${esc(u('dzS_mgmt'))}</td><td>${esc(u('dzR_mgmt'))}</td></tr>
+${p.accounts.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.ou)}</td><td>${x.deleg.map(d => esc(u('dzS_' + d))).join(', ') || '—'}</td><td>${esc(u('dzR_' + x.role))}</td></tr>`).join('')}</tbody></table></div>
+<h3 class="simrh">${esc(u('dz_ouT'))}</h3><ul class="dzw">${p.ous.map(o => `<li><b>OU ${esc(o.name)}</b> <small>${esc(u('dzT_' + o.type))}</small> — ${esc(u('dzO_' + o.id))}</li>`).join('')}</ul>
+<h3 class="simrh">${esc(u('dz_polT'))}</h3>
+<div class="tbl"><table class="simt dzt"><thead><tr><th>${esc(u('dz_col_lv'))}</th><th>${esc(u('dz_col_kind'))}</th><th>${esc(u('dz_col_pol'))}</th><th>${esc(u('dz_col_lesson'))}</th></tr></thead><tbody>
+${p.policies.map(x => `<tr><td>${esc(lv(x.lv))}</td><td>${esc(kind(x.kind))}</td><td><b>${esc(fill('dzP_' + x.key, { r: (x.regions || []).join(', ') }))}</b><br><small>${esc(u('dzPW_' + x.key))}</small></td><td>${lessonLink(x.lesson)}</td></tr>`).join('')}</tbody></table></div>
+<h3 class="simrh">${esc(u('dz_phT'))}</h3>${p.phases.map((ph, i) => `<div class="qq"><p class="qn"><b>${esc(u('dz_ph' + (i + 1)))}</b></p><ul class="dzw">${ph.map(k => `<li>${esc(u('dzPh_' + k))}</li>`).join('')}</ul></div>`).join('')}
+<p class="note">${esc(u('dz_note'))}</p>`;
+    paint(dzScene(p), first); first = false;
+  }
+  function dzForm() {
+    const ck = (k, lb) => `<label class="simf2 chk"><input type="checkbox" data-dz="${k}" ${dz[k] ? 'checked' : ''}> <span>${esc(u(lb))}</span></label>`;
+    $('#step').innerHTML = `<div class="sh"><span>${esc(u('simTag'))}</span><span class="kind conceito">${esc(u('simKind'))}</span></div>
+<h2>${esc(u('dz_h'))}</h2><p>${esc(u('dz_intro'))}</p>
+<label class="simf2"><span>${esc(u('dz_size'))}</span><select data-dz="size">${['small', 'medium', 'large'].map(x => `<option value="${x}"${dz.size === x ? ' selected' : ''}>${esc(u('dz_size_' + x))}</option>`).join('')}</select></label>
+<label class="simf2"><span>${esc(u('dz_teams'))}</span><select data-dz="teams">${[1, 2, 3, 4, 5].map(x => `<option value="${x}"${+dz.teams === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', 'dz_onprem')}${ck('cicd', 'dz_cicd')}${ck('acquisitions', 'dz_acq')}
+<fieldset class="simparam"><legend>${esc(u('dz_regions'))}</legend>${D.regions.map(r => `<label><input type="checkbox" data-dz="region" value="${r}" ${dz.regions.includes(r) ? 'checked' : ''}> ${r}</label>`).join('')}</fieldset>
+<div class="simbtn"><button type="button" class="pop go" data-a="dzsim">${esc(u('dz_toSim'))}</button></div><p class="note">${esc(u('dz_toSimNote'))}</p>`;
+  }
+  function openDesigner() {
+    mode = null;
+    $('#title').textContent = u('dz_t'); $('#lede').textContent = u('dz_lede');
+    $('#chips').innerHTML = `<span class="chip a">OUs · ${esc(u('dzM_acc'))} · SCP</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`;
+    $('#learn').innerHTML = u('dz_goals').split('|').map(g => `<li><i></i>${esc(g)}</li>`).join('');
+    $('#dots').innerHTML = `<div class="simpre"><a class="chip" href="#sim">← ${esc(u('simMg_back'))}</a><a class="chip" href="#ous-1">${esc(u('dz_lessons'))}</a></div>`;
+    document.title = `${u('dz_t')} · Cloud Learner`;
+    dzForm(); dzRender();
+  }
+
   function update() { form(); render(); }
   function start(id) {
     hints = 0; mode = null;
@@ -213,6 +273,7 @@ ${LV().map(([id, name], i) => `<label class="simf2"><span>${esc(name)}</span><te
     open(id) {
       SIMUI.active = true; document.body.classList.add('simmode'); first = true;
       if (id === 'merge' || (id || '').startsWith('merge-')) { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#chips').innerHTML = `<span class="chip a">@@assign · @@append · @@remove</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`; openMerge((id || '').slice(6)); applyUI(); return; }
+      if (id === 'diseno') { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#trkn').textContent = ''; openDesigner(); applyUI(); return; }
       start(id);
       $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`;
       $('#title').textContent = mode ? u(mode.k === 'ch' ? 'simCh_' + mode.id + '_t' : 'simPre_' + mode.id) : u('simT'); $('#lede').textContent = u('simLede');
@@ -221,7 +282,7 @@ ${LV().map(([id, name], i) => `<label class="simf2"><span>${esc(name)}</span><te
       $('#trkn').textContent = '';
       $('#dots').innerHTML = `<div class="simpre"><b class="simpl">${esc(u('simChT'))}</b>${Object.keys(D.challenges).map(p => `<a class="chip q${mode && mode.k === 'ch' && mode.id === p ? ' on' : ''}" href="#sim/reto-${p}">${esc(u('simCh_' + p + '_t'))}</a>`).join('')}</div>
 <div class="simpre"><b class="simpl">${esc(u('simPresets'))}</b>${Object.keys(D.presets).map(p => `<a class="chip${mode && mode.k === 'preset' && mode.id === p ? ' on' : ''}" href="#sim/${p}">${esc(u('simPre_' + p))}</a>`).join('')}</div>
-<div class="simpre"><a class="chip" href="#sim">${esc(u('simFree'))}</a><a class="chip" href="#sim/merge">${esc(u('simMg_go'))} →</a></div>`;
+<div class="simpre"><a class="chip" href="#sim">${esc(u('simFree'))}</a><a class="chip" href="#sim/merge">${esc(u('simMg_go'))} →</a><a class="chip q" href="#sim/diseno">${esc(u('dz_t'))} →</a></div>`;
       document.title = `${$('#title').textContent} · Cloud Learner`;
       update(); applyUI();
     },
@@ -234,6 +295,10 @@ ${LV().map(([id, name], i) => `<label class="simf2"><span>${esc(name)}</span><te
     const t = e.target, k = t.dataset.k;
     if (t.dataset.m) return;
     if (k === 'mpreset') { if (t.value) location.hash = 'sim/merge-' + t.value; return; }
+    if (t.dataset.dz) { const z = t.dataset.dz;
+      if (z === 'region') { const v = new Set(dz.regions); t.checked ? v.add(t.value) : v.delete(t.value); dz.regions = D.regions.filter(r => v.has(r)); }
+      else dz[z] = t.type === 'checkbox' ? t.checked : t.value;
+      dzRender(); return; }
     if (t.dataset.param) { const n = t.dataset.param, v = new Set(st.params[n] || []); t.checked ? v.add(t.value) : v.delete(t.value); st.params[n] = opts(n).filter(o => v.has(o)); }
     else if (k === 'sel') st.sel = t.value;
     else if (k === 'attach') { if (!t.value) return; const a = st.attach[st.sel] = st.attach[st.sel] || []; a.push(t.value); }
@@ -244,8 +309,11 @@ ${LV().map(([id, name], i) => `<label class="simf2"><span>${esc(name)}</span><te
     update();
   });
   function onClick(e) {
-    if (!SIMUI.active || !st) return;
-    const b = e.target.closest('button'); if (!b) return;
+    if (!SIMUI.active) return;
+    const b0 = e.target.closest('button');
+    if (b0 && b0.dataset.a === 'dzsim') { st = DZ().simSeed(DZ().plan(dz), D.base); st.sel = 'root'; mode = null; location.hash = 'sim'; return; }
+    if (!st) return;
+    const b = b0; if (!b) return;
     if (b.dataset.a === 'reset') { start(mode ? (mode.k === 'ch' ? 'reto-' + mode.id : mode.id) : ''); if (!mode) { st = D.base(); st.sel = 'root'; } first = true; update(); }
     else if (b.dataset.a === 'hint') { hints = Math.min(3, hints + 1); form(); }
     else if (b.dataset.detach) { const a = st.attach[st.sel]; a.splice(a.indexOf(b.dataset.detach), 1); update(); }

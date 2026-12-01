@@ -18,6 +18,8 @@ Una lección es la suma de:
 - `js/sim/engine.js`: evalúa una solicitud sin DOM (se prueba en `tests/unit/sim.test.mjs`): SCP con Allow en cada nivel y Deny que gana, RCP sobre el camino del recurso y solo para servicios soportados, excepciones (cuenta de administración, service-linked roles), y luego IAM y política del recurso (misma cuenta o entre cuentas). Soporta `Action`/`NotAction`, `Resource`/`NotResource`, comodines y condiciones `String*`, `Arn*`, `Bool` y `…IfExists`.
 - `js/sim/ui.js`: la pantalla `#sim`, cargada bajo demanda; dibuja con el mismo motor de las lecciones. El diagrama es el mapa completo de la organización (cada nodo con sus políticas; clic para editarlo) y la solicitud se dibuja como un camino. Rutas: `#sim` (modo libre), `#sim/<escenario>` (con situación y qué observar), `#sim/reto-<id>` (reto guiado: situación, objetivo, pruebas en vivo y tres pistas en `simCh_<id>_h1..3`), `#sim/merge`. Debajo: evaluación paso a paso, matriz cuentas × regiones y tabla de lo configurado.
 
+- `js/sim/designer.js`: el diseñador de landing zone (`#sim/diseno`), sin DOM: `CLDZ.plan(respuestas)` propone OUs, cuentas, delegaciones, políticas base y fases según la guía de AWS de organización multicuenta; `CLDZ.simSeed` lleva las SCP y RCP base al simulador. Se prueba en `tests/unit/designer.test.mjs`; los textos son las claves `dz*` de `i18n/*.js`.
+
 Si agregas una política o una condición nueva al simulador, agrega también su prueba en `tests/unit/sim.test.mjs`.
 
 ## Motor de actualización

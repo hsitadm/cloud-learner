@@ -76,3 +76,18 @@ test('herencia declarativa: el Root bloquea a los hijos y editar el JSON recalcu
   expect(await page.evaluate(() => window.__audit())).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test('diseñador de landing zone: las respuestas cambian la propuesta y se prueba en el simulador', async ({ page }) => {
+  const errors = await open(page, 'sim/diseno');
+  await expect(page.locator('#title')).toHaveText('Diseñador de landing zone');
+  await expect(page.locator('#check')).toContainText('Security Tooling');
+  await expect(page.locator('#dia g.ent[data-id="dz-transitional"]')).toHaveCount(0);
+  await page.locator('input[data-dz="acquisitions"]').check();
+  await expect(page.locator('#dia g.ent[data-id="dz-transitional"]')).toHaveCount(1);
+  await page.locator('select[data-dz="size"]').selectOption('large');
+  await expect(page.locator('#check')).toContainText('Identity');
+  expect(await page.evaluate(() => window.__audit())).toEqual([]);
+  await page.locator('button[data-a="dzsim"]').click();
+  await expect(page.locator('#check .simov')).toContainText('DenyOtherRegions (us-east-1, sa-east-1)');
+  expect(errors).toEqual([]);
+});
