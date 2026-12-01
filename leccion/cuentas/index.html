@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qué va en cada cuenta: la estrategia de administradores delegados — Cloud Learner</title>
+<meta name="description" content="Cómo repartir la administración de los servicios entre cuentas especializadas, según la guía de AWS, para dejar la cuenta de administración casi vacía. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/cuentas/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/cuentas/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/cuentas/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Qué va en cada cuenta: la estrategia de administradores delegados">
+<meta property="og:description" content="Cómo repartir la administración de los servicios entre cuentas especializadas, según la guía de AWS, para dejar la cuenta de administración casi vacía.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/cuentas/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Qué va en cada cuenta: la estrategia de administradores delegados">
+<meta name="twitter:description" content="Cómo repartir la administración de los servicios entre cuentas especializadas, según la guía de AWS, para dejar la cuenta de administración casi vacía.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Qué va en cada cuenta: la estrategia de administradores delegados","description":"Cómo repartir la administración de los servicios entre cuentas especializadas, según la guía de AWS, para dejar la cuenta de administración casi vacía.","url":"https://hsitadm.github.io/cloud-learner/leccion/cuentas/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Diseño de la landing zone · <a href="../../en/lesson/cuentas/" hreflang="en">English version</a></p>
+<h1>Qué va en cada cuenta: la estrategia de administradores delegados</h1>
+<p class="lede">Cómo repartir la administración de los servicios entre cuentas especializadas, según la guía de AWS, para dejar la cuenta de administración casi vacía.</p>
+<p class="chips"><span>12 min</span><span>Avanzado</span><span>9 pasos</span></p>
+<a class="cta" href="../../?lang=es#cuentas-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver el riesgo de administrar todo desde la cuenta de administración</li><li>Conocer las cuentas especializadas</li><li>Saber qué servicio delegar a cada cuenta</li><li>Conocer las trampas de la delegación</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Todo se administra desde la cuenta de administración</h3>
+<p>GuardDuty, el backup e IAM Identity Center se administran desde la cuenta de administración. Cada equipo necesita entrar ahí.</p>
+<p>Pero en esa cuenta se pueden hacer operaciones privilegiadas y las SCP no la afectan. Cuantas más personas entran, mayor es el riesgo.</p>
+<p class="nt warn"><b>Atención:</b> Cada persona más en la cuenta de administración es un riesgo más para toda la organización.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Una cuenta por función</h3>
+<p>Muchos servicios integrados con Organizations permiten registrar una cuenta miembro como administradora delegada. Así se reduce la cantidad de personas que necesitan entrar a la cuenta de administración.</p>
+<p>La guía de AWS propone cuentas especializadas: Security Tooling y Log Archive en la OU Security; Network, Identity, Backup, Operations Tooling y Monitoring en la OU Infrastructure.</p>
+<p class="nt key"><b>Idea clave:</b> Cómo se delega lo vimos en la lección de administrador delegado. Aquí decidimos a qué cuenta.</p></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Security Tooling (Audit): las herramientas de seguridad</h3>
+<p>Es el punto de reunión de los servicios de seguridad. GuardDuty, Security Hub CSPM y Macie admiten un solo administrador delegado por organización, y la guía recomienda que sea la misma cuenta, para pasar fácil de uno a otro. Detective debe estar en esa misma cuenta.</p>
+<p>También van aquí Inspector, Firewall Manager e IAM Access Analyzer, con la organización como zona de confianza. Solo entra el personal autorizado de seguridad y cumplimiento.</p>
+<p class="nt warn"><b>Atención:</b> Varios de estos servicios se delegan por región: en la región principal y en cada región donde operas.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Log Archive: solo registros</h3>
+<p>Reúne copias de los registros de auditoría, de configuración y de operación de todas las cuentas, por ejemplo de CloudTrail y de Config. También puede alojar Security Lake.</p>
+<p>La guía recomienda guardar solo registros en esta cuenta, para limitar mucho quién entra. Quien consume los registros usa roles de solo lectura, y una SCP en la OU Security impide modificar o borrar los archivos del bucket.</p>
+</section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Identity: identidades y accesos</h3>
+<p>La cuenta Identity puede ser la administradora delegada de IAM Identity Center, para administrar los accesos fuera de la cuenta de administración.</p>
+<p>También puede recibir la delegación de las políticas de Organizations y del acceso root centralizado. IAM Access Analyzer va aquí o en Security Tooling, según qué equipo audite los accesos externos.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Network y Backup</h3>
+<p>Network es el centro de la red: IPAM, con una sola cuenta delegada para toda la organización, Network Manager y Reachability Analyzer. El Transit Gateway se crea aquí y se comparte con RAM.</p>
+<p>Backup es el centro del respaldo: administradora delegada de AWS Backup y de las políticas de backup, con llaves de KMS centralizadas para cifrar los respaldos.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Operations Tooling y Monitoring</h3>
+<p>Operations Tooling sirve para la operación diaria: Account Management (contactos alternativos de las cuentas), Systems Manager, StackSets y otros servicios de operación.</p>
+<p>Monitoring solo observa y no cambia nada: AWS Health (admite hasta 5 cuentas delegadas), S3 Storage Lens y la observabilidad de CloudWatch entre cuentas, que vemos en la próxima lección.</p>
+</section>
+<section class="st"><h3><span>Paso 8 · Trade-off</span>Trade-off: delegar mueve el poder</h3>
+<p>Delegar StackSets le da a esa cuenta acceso administrativo completo para desplegar recursos en las demás. Protégela como a la de administración.</p>
+<p>Recuerda también que las SCP sí aplican a las cuentas delegadas, que varios servicios se delegan por región, y que la guía todavía menciona AWS Audit Manager, que hoy está en modo mantenimiento.</p>
+<p class="nt warn"><b>Atención:</b> Una cuenta delegada mal protegida es una nueva cuenta de administración.</p></section>
+<section class="st"><h3><span>Paso 9 · Resumen</span>Resumen: cada función en su cuenta</h3>
+<p>La cuenta de administración queda para Organizations y la facturación. Cada función vive en su propia cuenta.</p>
+
+<table><thead><tr><th>Cuenta</th><th>Administra</th></tr></thead><tbody><tr><td>Security Tooling</td><td>GuardDuty, Security Hub CSPM, Macie, Detective, Inspector, Firewall Manager, Access Analyzer</td></tr><tr><td>Log Archive</td><td>Registros; Security Lake</td></tr><tr><td>Identity</td><td>IAM Identity Center, políticas de Organizations, acceso root</td></tr><tr><td>Network</td><td>IPAM, Network Manager, Transit Gateway</td></tr><tr><td>Backup</td><td>AWS Backup y políticas de backup</td></tr><tr><td>Operations Tooling · Monitoring</td><td>Systems Manager, StackSets, Health, Storage Lens, CloudWatch</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#cuentas-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/ous/" rel="prev">Lección anterior: Estrategia multicuenta: cómo organizar las OUs</a><a href="../../leccion/observabilidad/" rel="next">Siguiente lección: Observabilidad centralizada: todas las cuentas desde un lugar</a></nav>
+</main>
+</body>
+</html>

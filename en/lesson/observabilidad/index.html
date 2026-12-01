@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centralized observability: every account from one place — Cloud Learner</title>
+<meta name="description" content="How to gather metrics, logs and traces from every account to operate, and keep security logs immutable for auditing. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/observabilidad/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/observabilidad/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/observabilidad/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Centralized observability: every account from one place">
+<meta property="og:description" content="How to gather metrics, logs and traces from every account to operate, and keep security logs immutable for auditing.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/observabilidad/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Centralized observability: every account from one place">
+<meta name="twitter:description" content="How to gather metrics, logs and traces from every account to operate, and keep security logs immutable for auditing.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Centralized observability: every account from one place","description":"How to gather metrics, logs and traces from every account to operate, and keep security logs immutable for auditing.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/observabilidad/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Landing zone design · <a href="../../../leccion/observabilidad/" hreflang="es">Versión en español</a></p>
+<h1>Centralized observability: every account from one place</h1>
+<p class="lede">How to gather metrics, logs and traces from every account to operate, and keep security logs immutable for auditing.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#observabilidad-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Separate operational observability from security logs</li><li>Connect accounts with CloudWatch cross-account observability</li><li>Centralize logs across accounts and Regions</li><li>Protect logs with Object Lock</li><li>Know Security Lake and the costs</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>An incident spanning three accounts</h3>
+<p>A bug in api-prod affects web-prod and data-prod. The on-call engineer signs in to each account separately to see metrics and logs.</p>
+<p>Time is lost switching accounts, and an administrator in any of those accounts could delete the logs.</p>
+<p class="nt warn"><b>Watch out:</b> With data scattered, diagnosis is slow and evidence is fragile.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Two needs, two accounts</h3>
+<p>The AWS guidance separates two things. The Monitoring account is for operating: metrics, logs and traces. It only observes; it changes nothing in other accounts.</p>
+<p>The Log Archive account keeps copies of audit and security logs, protected against changes. Also, each team can see its logs in its own account for a short time.</p>
+
+<table><thead><tr><th>Account</th><th>For</th><th>Retention</th></tr></thead><tbody><tr><td>Monitoring</td><td>Operate and diagnose</td><td>Whatever operations needs</td></tr><tr><td>Log Archive</td><td>Audit and investigate</td><td>Whatever your policies and laws require</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 3 · Solution</span>CloudWatch cross-account observability</h3>
+<p>You set up a monitoring account and link the source accounts. From the monitoring account you see and analyze metrics, logs, X-Ray traces, Application Signals and more, without switching accounts.</p>
+<p>The monitoring account has a sink (one per Region) and each source account creates a link to it. It works within a Region. With Organizations, new accounts are added automatically.</p>
+<p class="nt key"><b>Key idea:</b> There is no extra cost for logs and metrics.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>Which data is shared</h3>
+<p>The monitoring account says which data types it accepts and each source account says which ones it shares. Only the types selected in both are shared.</p>
+<p>If a source account selects more types than the monitoring account accepts, the link fails and nothing is shared. A monitoring account supports up to 100,000 source accounts, and each source can share with up to five monitoring accounts.</p>
+<p class="nt warn"><b>Watch out:</b> data-prod asks to share a type the monitoring account does not accept: its link is not created.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Centralize logs across accounts and Regions</h3>
+<p>With CloudWatch Logs centralization rules, the management account or a delegated administrator copies logs from many accounts and Regions to a destination account. You can choose a backup Region for more resilience.</p>
+<p>The copy happens as data arrives: only new logs are centralized, not those that existed before the rule was created.</p>
+<p class="nt warn"><b>Watch out:</b> Create the rule early: older data is not copied.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Log Archive: logs nobody changes</h3>
+<p>CloudTrail and Config consolidate their logs in an S3 bucket in the Log Archive account; Control Tower does this by default.</p>
+<p>The guidance recommends: only logs in that account, read-only roles for consumers, an SCP on the Security OU that prevents modifying or deleting files in the bucket, and S3 versioning to see the complete history.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Solution</span>S3 Object Lock: write once, read many</h3>
+<p>S3 Object Lock stores objects in WORM mode: they cannot be deleted or overwritten during the retention period. It only works with versioning enabled.</p>
+<p>In governance mode, someone with the s3:BypassGovernanceRetention permission can change the retention. In compliance mode, nobody can delete the object early, not even the root user. A legal hold protects with no expiry until someone removes it.</p>
+<p class="nt warn"><b>Watch out:</b> In compliance mode, the only way to delete early is to close the account. Test in governance mode first.</p></section>
+<section class="st"><h3><span>Step 8 · Concept</span>Security Lake: security data together</h3>
+<p>Amazon Security Lake gathers security data from AWS, SaaS applications, your data centers and third parties into a data lake in your account, on S3 buckets that remain yours.</p>
+<p>It converts data to Parquet and to the open OCSF schema, and other services, such as your SIEM, subscribe to it. The guidance places it in the Log Archive account.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: costs, laws and irreversible decisions</h3>
+<p>Copying data across Regions has a transfer cost. And if your data is subject to data protection or sovereignty laws, you may not be able to move it out of the country.</p>
+<p>Object Lock compliance mode cannot be reversed. Define retention with your legal and compliance teams before turning it on.</p>
+<p class="nt warn"><b>Watch out:</b> Centralizing does not mean copying everything everywhere.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: operate and audit from one place</h3>
+<p>Operations watches everything from the Monitoring account; auditing relies on immutable logs in Log Archive.</p>
+
+<table><thead><tr><th>Need</th><th>Solution</th></tr></thead><tbody><tr><td>Operate every account</td><td>Monitoring account with CloudWatch cross-account observability</td></tr><tr><td>Logs together from several Regions</td><td>CloudWatch Logs centralization rules</td></tr><tr><td>Audit logs</td><td>Log Archive with SCP, versioning and Object Lock</td></tr><tr><td>Security analysis</td><td>Security Lake and your SIEM</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#observabilidad-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/cuentas/" rel="prev">Previous lesson: What goes in each account: the delegated administrator strategy</a><a href="../../../en/lesson/costos/" rel="next">Next lesson: Cost governance: who spends, early warning and action</a></nav>
+</main>
+</body>
+</html>

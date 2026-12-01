@@ -190,7 +190,8 @@
           "type": "page",
           "url": "https://docs.aws.amazon.com/controltower/latest/userguide/how-control-tower-works.html",
           "lessons": [
-            "controltower"
+            "controltower",
+            "ous"
           ]
         },
         {
@@ -496,6 +497,96 @@
           "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html",
           "lessons": [
             "detectivos"
+          ]
+        },
+        {
+          "id": "wp-recommended-ous",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/recommended-ous-and-accounts.html",
+          "lessons": [
+            "ous"
+          ]
+        },
+        {
+          "id": "wp-design-principles",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/design-principles-for-your-multi-account-strategy.html",
+          "lessons": [
+            "ous"
+          ]
+        },
+        {
+          "id": "wp-foundational-ous",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/foundational-ous.html",
+          "lessons": [
+            "ous",
+            "cuentas",
+            "observabilidad"
+          ]
+        },
+        {
+          "id": "wp-application-ous",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/application-ous.html",
+          "lessons": [
+            "ous"
+          ]
+        },
+        {
+          "id": "wp-experimental-ous",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/experimental-ous.html",
+          "lessons": [
+            "ous"
+          ]
+        },
+        {
+          "id": "wp-procedural-ous",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/procedural-ous.html",
+          "lessons": [
+            "ous"
+          ]
+        },
+        {
+          "id": "wp-advanced-ous",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/advanced-ous.html",
+          "lessons": [
+            "ous"
+          ]
+        },
+        {
+          "id": "cw-cross-account",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html",
+          "lessons": [
+            "observabilidad"
+          ]
+        },
+        {
+          "id": "cw-logs-centralization",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_Centralization.html",
+          "lessons": [
+            "observabilidad"
+          ]
+        },
+        {
+          "id": "s3-object-lock",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+          "lessons": [
+            "observabilidad"
+          ]
+        },
+        {
+          "id": "security-lake",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html",
+          "lessons": [
+            "observabilidad"
           ]
         }
       ]

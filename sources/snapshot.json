@@ -323,6 +323,50 @@
     "audit-manager-availability": {
       "hash": "45c054ebc27725d6",
       "chars": 18459
+    },
+    "wp-recommended-ous": {
+      "hash": "5846bdeb98ca2846",
+      "chars": 3809
+    },
+    "wp-design-principles": {
+      "hash": "cd43c4f136c7f171",
+      "chars": 14851
+    },
+    "wp-foundational-ous": {
+      "hash": "de6a33541858245d",
+      "chars": 32097
+    },
+    "wp-application-ous": {
+      "hash": "a8af693e1172d62e",
+      "chars": 1584
+    },
+    "wp-experimental-ous": {
+      "hash": "3315705cf0753482",
+      "chars": 4924
+    },
+    "wp-procedural-ous": {
+      "hash": "96ce69cf5088a0f6",
+      "chars": 8080
+    },
+    "wp-advanced-ous": {
+      "hash": "3e027926a2eb2f84",
+      "chars": 19072
+    },
+    "cw-cross-account": {
+      "hash": "a5e79b177e160e3d",
+      "chars": 5800
+    },
+    "cw-logs-centralization": {
+      "hash": "7c289d4ab21aebd7",
+      "chars": 24841
+    },
+    "s3-object-lock": {
+      "hash": "a13f3fdd2e036f99",
+      "chars": 15417
+    },
+    "security-lake": {
+      "hash": "7fa6e943c090b76f",
+      "chars": 8458
     }
   }
 }

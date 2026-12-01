@@ -45,14 +45,25 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 | `identidad` IAM Identity Center y acceso root centralizado | ✅ | Permission sets y asignaciones, credenciales temporales, borrar credenciales root de las cuentas miembro, tareas privilegiadas con `sts:AssumeRoot` |
 | `delegado` Administrador delegado | ✅ | Por qué vaciar la cuenta de administración, delegación de políticas (`put-resource-policy`) vs. administrador delegado de servicios, AttachPolicy aparte, permisos de solo lectura, las SCP sí aplican |
 
-## Módulo 06 · Costos y detección
+## Módulo 06 · Diseño de la landing zone
+
+Basado en la guía de AWS [Organizing Your AWS Environment Using Multiple Accounts](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html).
+
+| Lección | Estado | Qué enseña |
+|---|---|---|
+| `ous` Estrategia multicuenta y OUs | ✅ | Por qué no copiar el organigrama, principios de diseño, OUs fundacionales (Security, Infrastructure), Workloads con Prod y Test, Sandbox, OUs de procedimiento (Policy Staging, Suspended, Exceptions, Transitional), OUs avanzadas (Individual Business Users, Deployments, Business Continuity), empezar pequeño |
+| `cuentas` Qué va en cada cuenta | ✅ | Matriz de administradores delegados: Security Tooling, Log Archive, Identity, Network, Backup, Operations Tooling y Monitoring; delegación por región, el poder de StackSets, Audit Manager en mantenimiento |
+| `observabilidad` Observabilidad centralizada | ✅ | Monitoring vs. Log Archive, CloudWatch cross-account observability (sink, links, tipos de datos), centralización de CloudWatch Logs, protección de Log Archive, S3 Object Lock, Security Lake, costos y soberanía |
+| Red centralizada | Planificada | Cuenta Network, Transit Gateway, salida centralizada, IPAM, RAM |
+
+## Módulo 07 · Costos y detección
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
 | `costos` Gobierno de costos | ✅ | Facturación consolidada, compartir RI y Savings Plans (abierto, priorizado, restringido), etiquetas de asignación de costos (activación y backfill), Cost Categories, AWS Budgets con pronóstico, acciones de presupuesto (SCP, IAM, detener EC2/RDS), Cost Anomaly Detection, y por qué avisar no es detener |
 | `detectivos` Controles detectivos | ✅ | Trail de organización en Log Archive, AWS Config (recorder y reglas), reglas de organización con `PutOrganizationConfigRule`, conformance packs, agregador, remediación con SSM Automation; Audit Manager en mantenimiento desde el 30/04/2026 |
 
-## Módulo 07 · Casos reales
+## Módulo 08 · Casos reales
 
 | Lección | Estado | Qué enseña |
 |---|---|---|

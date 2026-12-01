@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What goes in each account: the delegated administrator strategy — Cloud Learner</title>
+<meta name="description" content="How to split service administration across specialized accounts, following the AWS guidance, to leave the management account almost empty. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/cuentas/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/cuentas/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/cuentas/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="What goes in each account: the delegated administrator strategy">
+<meta property="og:description" content="How to split service administration across specialized accounts, following the AWS guidance, to leave the management account almost empty.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/cuentas/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What goes in each account: the delegated administrator strategy">
+<meta name="twitter:description" content="How to split service administration across specialized accounts, following the AWS guidance, to leave the management account almost empty.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What goes in each account: the delegated administrator strategy","description":"How to split service administration across specialized accounts, following the AWS guidance, to leave the management account almost empty.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/cuentas/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Landing zone design · <a href="../../../leccion/cuentas/" hreflang="es">Versión en español</a></p>
+<h1>What goes in each account: the delegated administrator strategy</h1>
+<p class="lede">How to split service administration across specialized accounts, following the AWS guidance, to leave the management account almost empty.</p>
+<p class="chips"><span>12 min</span><span>Advanced</span><span>9 steps</span></p>
+<a class="cta" href="../../../?lang=en#cuentas-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See the risk of managing everything from the management account</li><li>Know the specialized accounts</li><li>Know which service to delegate to which account</li><li>Know the delegation pitfalls</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Everything is managed from the management account</h3>
+<p>GuardDuty, backup and IAM Identity Center are managed from the management account. Every team needs to sign in there.</p>
+<p>But that account can perform privileged operations and SCPs do not affect it. The more people sign in, the bigger the risk.</p>
+<p class="nt warn"><b>Watch out:</b> Every extra person in the management account is one more risk for the whole organization.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>One account per function</h3>
+<p>Many services integrated with Organizations let you register a member account as delegated administrator. That reduces how many people need to sign in to the management account.</p>
+<p>The AWS guidance proposes specialized accounts: Security Tooling and Log Archive in the Security OU; Network, Identity, Backup, Operations Tooling and Monitoring in the Infrastructure OU.</p>
+<p class="nt key"><b>Key idea:</b> We saw how to delegate in the delegated administrator lesson. Here we decide to which account.</p></section>
+<section class="st"><h3><span>Step 3 · Solution</span>Security Tooling (Audit): the security tools</h3>
+<p>It is the gathering point for security services. GuardDuty, Security Hub CSPM and Macie allow a single delegated administrator per organization, and the guidance recommends using the same account, to move easily between them. Detective must be in that same account.</p>
+<p>Inspector, Firewall Manager and IAM Access Analyzer, with the organization as the zone of trust, also go here. Only authorized security and compliance staff sign in.</p>
+<p class="nt warn"><b>Watch out:</b> Several of these services are delegated per Region: in the home Region and in every Region you operate in.</p></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Log Archive: logs only</h3>
+<p>It gathers copies of audit, configuration and operational logs from every account, for example from CloudTrail and Config. It can also host Security Lake.</p>
+<p>The guidance recommends keeping only logs in this account, to strongly limit who signs in. Log consumers use read-only roles, and an SCP on the Security OU prevents modifying or deleting the files in the bucket.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Solution</span>Identity: identities and access</h3>
+<p>The Identity account can be the delegated administrator for IAM Identity Center, to manage access outside the management account.</p>
+<p>It can also receive delegation of Organizations policies and centralized root access. IAM Access Analyzer goes here or in Security Tooling, depending on which team audits external access.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>Network and Backup</h3>
+<p>Network is the hub of the network: IPAM, with a single delegated account for the whole organization, Network Manager and Reachability Analyzer. The Transit Gateway is created here and shared with RAM.</p>
+<p>Backup is the hub for backups: delegated administrator for AWS Backup and backup policies, with centralized KMS keys to encrypt the backups.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Solution</span>Operations Tooling and Monitoring</h3>
+<p>Operations Tooling is for day-to-day operations: Account Management (alternate account contacts), Systems Manager, StackSets and other operations services.</p>
+<p>Monitoring only observes and changes nothing: AWS Health (allows up to 5 delegated accounts), S3 Storage Lens and CloudWatch cross-account observability, which we cover in the next lesson.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Trade-off</span>Trade-off: delegating moves power</h3>
+<p>Delegating StackSets gives that account full administrative access to deploy resources in the other accounts. Protect it like the management account.</p>
+<p>Also remember that SCPs do apply to delegated accounts, that several services are delegated per Region, and that the guidance still mentions AWS Audit Manager, which is now in maintenance mode.</p>
+<p class="nt warn"><b>Watch out:</b> A poorly protected delegated account is a new management account.</p></section>
+<section class="st"><h3><span>Step 9 · Summary</span>Summary: each function in its own account</h3>
+<p>The management account is left for Organizations and billing. Each function lives in its own account.</p>
+
+<table><thead><tr><th>Account</th><th>Manages</th></tr></thead><tbody><tr><td>Security Tooling</td><td>GuardDuty, Security Hub CSPM, Macie, Detective, Inspector, Firewall Manager, Access Analyzer</td></tr><tr><td>Log Archive</td><td>Logs; Security Lake</td></tr><tr><td>Identity</td><td>IAM Identity Center, Organizations policies, root access</td></tr><tr><td>Network</td><td>IPAM, Network Manager, Transit Gateway</td></tr><tr><td>Backup</td><td>AWS Backup and backup policies</td></tr><tr><td>Operations Tooling · Monitoring</td><td>Systems Manager, StackSets, Health, Storage Lens, CloudWatch</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#cuentas-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/ous/" rel="prev">Previous lesson: Multi-account strategy: how to organize OUs</a><a href="../../../en/lesson/observabilidad/" rel="next">Next lesson: Centralized observability: every account from one place</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-account strategy: how to organize OUs — Cloud Learner</title>
+<meta name="description" content="How to design your organization structure with the OUs AWS recommends: what goes in each one, which principles to follow and where to start. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/ous/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/ous/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/ous/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Multi-account strategy: how to organize OUs">
+<meta property="og:description" content="How to design your organization structure with the OUs AWS recommends: what goes in each one, which principles to follow and where to start.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/ous/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Multi-account strategy: how to organize OUs">
+<meta name="twitter:description" content="How to design your organization structure with the OUs AWS recommends: what goes in each one, which principles to follow and where to start.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Multi-account strategy: how to organize OUs","description":"How to design your organization structure with the OUs AWS recommends: what goes in each one, which principles to follow and where to start.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/ous/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Landing zone design · <a href="../../../leccion/ous/" hreflang="es">Versión en español</a></p>
+<h1>Multi-account strategy: how to organize OUs</h1>
+<p class="lede">How to design your organization structure with the OUs AWS recommends: what goes in each one, which principles to follow and where to start.</p>
+<p class="chips"><span>13 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#ous-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See why you should not organize by org chart</li><li>Apply the design principles</li><li>Know the foundational OUs</li><li>Separate workloads, sandboxes and processes</li><li>Start small</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>The common mistake: copying the org chart</h3>
+<p>A company creates one OU per department: Marketing and Finance. Each one holds development and production accounts.</p>
+<p>Now it wants stricter SCPs for production. It cannot put them on the OU, because they would also affect development. It ends up attaching SCPs account by account.</p>
+<p class="nt warn"><b>Watch out:</b> Accounts in an OU get the same policies. If an OU mixes prod and dev, its controls fit neither.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Group by function and by controls</h3>
+<p>The AWS guidance recommends organizing accounts into OUs based on function, compliance requirements or a common set of controls, not on the company's reporting structure.</p>
+<p>Controls such as SCPs are applied to OUs, not to each account. And avoid deep hierarchies: Organizations supports up to five levels of OUs, but every level adds complexity.</p>
+<p class="nt key"><b>Key idea:</b> The question for each OU: do all its accounts need the same controls?</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>The other design principles</h3>
+<p>Do not put workloads in the management account: SCPs do not affect it. Separate production from non-production, and give each production account one workload, or a small set of related workloads.</p>
+<p>Also: federated access with IAM Identity Center and temporary credentials, automation to create accounts, MFA for everyone and emergency access (break-glass).</p>
+</section>
+<section class="st"><h3><span>Step 4 · Solution</span>The foundational OUs: Security and Infrastructure</h3>
+<p>Security groups the accounts that apply security and compliance across the organization. The recommended accounts are Log Archive, for logs only, and Security Tooling (Audit), for security tools.</p>
+<p>Infrastructure groups shared infrastructure, for example the Network, Identity, Backup, Operations Tooling and Monitoring accounts. It holds no applications and generally does not need prod and test variants.</p>
+<p class="nt key"><b>Key idea:</b> When you create the landing zone in the console, Control Tower creates the Security OU with the Log Archive and Audit accounts. Since version 4.0, that OU is no longer required.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Workloads: applications, with prod and test apart</h3>
+<p>The Workloads OU holds most business workloads, both production and non-production. The guidance example uses two child OUs: Prod and Test.</p>
+<p>That way each environment gets its own controls. Shared data services, such as a production data lake, also go here, in their own account.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>Sandbox: experiment without risk</h3>
+<p>The Sandbox OU holds accounts where each person or team can explore freely, with a spend budget. They are disconnected from the internal network and use no non-public data.</p>
+<p>Resources are considered temporary and can be purged automatically. A sandbox account is never promoted to Workloads, and it is not the same as a development account, which does access source code and internal services.</p>
+<p class="nt warn"><b>Watch out:</b> An organization has a maximum number of accounts: with thousands of people, recycle sandbox accounts.</p></section>
+<section class="st"><h3><span>Step 7 · Solution</span>Procedural OUs: test, suspend, exempt, migrate</h3>
+<p>Policy Staging is for testing SCPs, tag policies and baseline roles before applying them everywhere. Suspended is for unused accounts: moving them does not close them; they are blocked with an SCP and tagged with the reason.</p>
+<p>Exceptions is for the few accounts that need different rules, with account-level SCPs and more scrutiny. Transitional is for incoming accounts, for example from an acquisition, before placing them where they belong.</p>
+
+<table><thead><tr><th>OU</th><th>What for</th></tr></thead><tbody><tr><td>Policy Staging</td><td>Test policies before applying them</td></tr><tr><td>Suspended</td><td>Unused accounts, before closing them</td></tr><tr><td>Exceptions</td><td>A few accounts with different rules</td></tr><tr><td>Transitional</td><td>Accounts joining the organization</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 8 · Concept</span>Advanced OUs for specific cases</h3>
+<p>Individual Business Users is for business people who manage a few resources outside a workload, such as sharing videos with a partner. Deployments is for CI/CD, kept apart from workloads, because pipelines need to reach both prod and test.</p>
+<p>Business Continuity is a nearly isolated data &quot;bunker&quot; to recover from severe disasters such as ransomware. It does not replace the normal recovery plan: most strategies use the Backup account.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: you do not need everything on day one</h3>
+<p>The guidance recommends starting with some of the OUs and growing when needed. You do not need to design today the structure for the next few years.</p>
+<p>A good start: Security with Log Archive and Audit, Workloads, and Sandbox if people experiment. But think before moving accounts: when an account changes OU, it changes policies.</p>
+<p class="nt warn"><b>Watch out:</b> Before reorganizing, test the policies in Policy Staging.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: the OUs and what they are for</h3>
+<p>OUs group accounts that need the same controls. Start with a few and add the rest when you need them.</p>
+
+<table><thead><tr><th>Type</th><th>OUs</th></tr></thead><tbody><tr><td>Foundational</td><td>Security, Infrastructure</td></tr><tr><td>Applications</td><td>Workloads (Prod, Test)</td></tr><tr><td>Experimental</td><td>Sandbox</td></tr><tr><td>Procedural</td><td>Policy Staging, Suspended, Exceptions, Transitional</td></tr><tr><td>Advanced</td><td>Individual Business Users, Deployments, Business Continuity</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#ous-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/operativas/" rel="prev">Previous lesson: S3, upgrades and chat: operational policies</a><a href="../../../en/lesson/cuentas/" rel="next">Next lesson: What goes in each account: the delegated administrator strategy</a></nav>
+</main>
+</body>
+</html>

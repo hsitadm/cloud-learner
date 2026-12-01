@@ -146,6 +146,26 @@
         "status": "planned",
         "lesson": null,
         "note": "Detectado por watch-sources el 01/12/2026: aws-samples/service-control-policy-examples agregó (28 y 30/11/2026) Deny-OAuth-sign-in-sessions-longer-than-5-days (signin:CreateOAuth2Token + signin:MaxSigninSessionDuration) y Deny-configuring-sign-in-session-duration-longer-than-5-days (iam:RequestSigninSessionDuration). La parte de Bedrock que usa la lección recetas no cambió. Candidato para la lección de gobierno de IAM dentro de las cuentas."
+      },
+      "LZ_OU_STRATEGY": {
+        "name": "Multi-account strategy and recommended OUs",
+        "status": "covered",
+        "lesson": "ous"
+      },
+      "DELEGATED_ADMIN_STRATEGY": {
+        "name": "Which service is delegated to which account (Security Tooling, Log Archive, Identity, Network, Backup, Operations, Monitoring)",
+        "status": "covered",
+        "lesson": "cuentas"
+      },
+      "CENTRALIZED_OBSERVABILITY": {
+        "name": "Centralized observability (CloudWatch cross-account, Logs centralization, Log Archive, Object Lock, Security Lake)",
+        "status": "covered",
+        "lesson": "observabilidad"
+      },
+      "CENTRALIZED_NETWORK": {
+        "name": "Centralized network (Network account, Transit Gateway, centralized egress, IPAM, RAM)",
+        "status": "planned",
+        "lesson": null
       }
     }
   }
