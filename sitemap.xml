@@ -6,6 +6,18 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://hsitadm.github.io/cloud-learner/leccion/nube/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/nube/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/nube/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/en/lesson/nube/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/nube/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/nube/"/>
+  </url>
+  <url>
     <loc>https://hsitadm.github.io/cloud-learner/leccion/org/</loc>
     <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/org/"/>
@@ -52,6 +64,18 @@
     <lastmod>2026-11-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/recetas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/recetas/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/"/>
   </url>
   <url>
     <loc>https://hsitadm.github.io/cloud-learner/leccion/declarativas/</loc>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Políticas como código: SCP con revisión, pruebas y despliegue — Cloud Learner</title>
+<meta name="description" content="Cómo dejar de editar SCP a mano en la consola: guardarlas en Git, validarlas automáticamente, desplegarlas con un pipeline y aplicarlas de a poco. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Políticas como código: SCP con revisión, pruebas y despliegue">
+<meta property="og:description" content="Cómo dejar de editar SCP a mano en la consola: guardarlas en Git, validarlas automáticamente, desplegarlas con un pipeline y aplicarlas de a poco.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Políticas como código: SCP con revisión, pruebas y despliegue">
+<meta name="twitter:description" content="Cómo dejar de editar SCP a mano en la consola: guardarlas en Git, validarlas automáticamente, desplegarlas con un pipeline y aplicarlas de a poco.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Políticas como código: SCP con revisión, pruebas y despliegue","description":"Cómo dejar de editar SCP a mano en la consola: guardarlas en Git, validarlas automáticamente, desplegarlas con un pipeline y aplicarlas de a poco.","url":"https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / SCP en la práctica · <a href="../../en/lesson/politicascodigo/" hreflang="en">English version</a></p>
+<h1>Políticas como código: SCP con revisión, pruebas y despliegue</h1>
+<p class="lede">Cómo dejar de editar SCP a mano en la consola: guardarlas en Git, validarlas automáticamente, desplegarlas con un pipeline y aplicarlas de a poco.</p>
+<p class="chips"><span>13 min</span><span>Avanzado</span><span>10 pasos</span></p>
+<a class="cta" href="../../?lang=es#politicascodigo-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver el riesgo de editar SCP a mano</li><li>Armar el flujo de Git, revisión, chequeos y despliegue</li><li>Validar SCP con Access Analyzer</li><li>Desplegar con CloudFormation y de a poco</li><li>Detectar cambios fuera del flujo</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Una SCP editada a mano</h3>
+<p>Alguien edita una SCP en la consola un viernes. Un error de tipeo en una condición deja a toda una OU sin poder trabajar. Nadie sabe quién la cambió, por qué, ni cuál era la versión anterior.</p>
+<p>Las SCP son de los cambios con más alcance de una organización: tratarlas como código no es burocracia, es supervivencia.</p>
+<p class="nt warn"><b>Atención:</b> Un cambio en el Root afecta a todas las cuentas miembro a la vez.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>El flujo: Git, revisión, chequeos y despliegue</h3>
+<p>Las políticas viven en un repositorio. Cada cambio entra por un pull request que otra persona revisa, pasa chequeos automáticos y lo aplica un pipeline, no una persona.</p>
+<p>Volver atrás es revertir un commit, y el historial dice quién cambió qué y por qué.</p>
+</section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Qué guardar en el repositorio</h3>
+<p>Las políticas en JSON (SCP, RCP y declarativas), dónde se adjunta cada una (Root, OU o cuenta) y las pruebas: solicitudes con el resultado esperado, como &quot;dev no puede lanzar instancias en ap-east-1&quot;.</p>
+<p>Así el repositorio describe el estado completo de tus guardrails.</p>
+</section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Validar con IAM Access Analyzer</h3>
+<p>ValidatePolicy de IAM Access Analyzer revisa una política contra la gramática y las buenas prácticas, y acepta el tipo SERVICE_CONTROL_POLICY (y también RESOURCE_CONTROL_POLICY).</p>
+<p>Devuelve hallazgos de cuatro tipos: ERROR (algo no funciona), SECURITY_WARNING (demasiado permisiva), WARNING (no sigue las buenas prácticas) y SUGGESTION (estilo). En el pipeline, un ERROR frena el despliegue.</p>
+
+<pre><code>aws accessanalyzer validate-policy --policy-type SERVICE_CONTROL_POLICY --policy-document file://deny-regions.json</code></pre></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Lo que Access Analyzer no hace por las SCP</h3>
+<p>Los chequeos propios de Access Analyzer, como CheckNoNewAccess (¿esta versión da acceso nuevo?), aceptan políticas de identidad y de recurso, pero no SCP ni RCP.</p>
+<p>Para las SCP, suma tus propias reglas: el tamaño (hasta 10.240 caracteres), que cada Deny tenga excepción para un rol de emergencia y que el bloqueo de regiones no rompa los servicios globales. Es lo que hace el revisor de SCP del simulador.</p>
+<p class="nt key"><b>Idea clave:</b> Pruébalo: Simulador → Revisor de SCP.</p></section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Desplegar con infraestructura como código</h3>
+<p>En CloudFormation, el recurso AWS::Organizations::Policy crea la política y la adjunta a sus destinos con TargetIds. Se ejecuta desde la cuenta de administración o desde un administrador delegado, y el tipo de política tiene que estar habilitado.</p>
+<p>Terraform y otras herramientas tienen recursos equivalentes. Lo importante: aplica el pipeline, no las personas.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Aplicar de a poco</h3>
+<p>El repositorio oficial de ejemplos lo recomienda: prueba primero en una organización u OU separada que represente producción, después aplica en OUs más específicas y, con el tiempo, en OUs cada vez más amplias.</p>
+<p>Un orden posible: Policy Staging, Sandbox, Workloads Test y al final Workloads Prod.</p>
+</section>
+<section class="st"><h3><span>Paso 8 · Concepto</span>Ver lo que la SCP bloquea</h3>
+<p>Cuando una SCP niega algo, el mensaje de error dice &quot;with an explicit deny in a service control policy&quot; y, si está disponible, incluye el ARN de la política. Si lo que falta es un Allow, el mensaje dice que ninguna SCP permite la acción.</p>
+<p>Revisar en CloudTrail las solicitudes denegadas después de cada despliegue muestra si algo legítimo quedó bloqueado.</p>
+</section>
+<section class="st"><h3><span>Paso 9 · Trade-off</span>Trade-off: cambios por fuera del flujo</h3>
+<p>Si alguien edita una SCP en la consola, el repositorio queda desactualizado. Detecta esos cambios con CloudTrail o EventBridge y limita quién puede editar políticas: solo el rol del pipeline y uno de emergencia.</p>
+<p>Ojo con Control Tower: sus SCP las administra Control Tower, que las revisa todos los días y marca drift si alguien las modifica. Cámbialas desde Control Tower, no desde tu pipeline.</p>
+<p class="nt warn"><b>Atención:</b> Un repositorio que no refleja la realidad es peor que no tener repositorio.</p></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: SCP como código</h3>
+<p>Cada cambio de SCP pasa por revisión, chequeos automáticos, un despliegue repetible y una aplicación gradual.</p>
+
+<table><thead><tr><th>Etapa</th><th>Herramienta</th></tr></thead><tbody><tr><td>Guardar y revisar</td><td>Git y pull requests</td></tr><tr><td>Validar</td><td>ValidatePolicy y reglas propias (revisor de SCP)</td></tr><tr><td>Desplegar</td><td>CloudFormation u otra herramienta de IaC</td></tr><tr><td>Aplicar de a poco</td><td>Policy Staging → Sandbox → Test → Prod</td></tr><tr><td>Vigilar</td><td>CloudTrail y EventBridge</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#politicascodigo-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/recetas/" rel="prev">Lección anterior: SCP en la práctica: recetas y riesgos</a><a href="../../leccion/declarativas/" rel="next">Siguiente lección: Políticas declarativas: configurar sin perseguir APIs</a></nav>
+</main>
+</body>
+</html>

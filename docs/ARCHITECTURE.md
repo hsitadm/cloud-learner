@@ -20,6 +20,8 @@ Una lección es la suma de:
 
 - `js/sim/designer.js`: el diseñador de landing zone (`#sim/diseno`), sin DOM: `CLDZ.plan(respuestas)` propone OUs, cuentas, delegaciones, políticas base y fases según la guía de AWS de organización multicuenta; `CLDZ.simSeed` lleva las SCP y RCP base al simulador. Se prueba en `tests/unit/designer.test.mjs`; los textos son las claves `dz*` de `i18n/*.js`.
 
+- `js/sim/reviewer.js`: el revisor de SCP (`#sim/revisor`), sin DOM: `CLRV.review(texto)` devuelve errores, advertencias, notas y tamaño (sin espacios, como la consola, y con espacios, como la CLI). Se prueba en `tests/unit/reviewer.test.mjs`; los textos son las claves `rv_*`.
+
 Si agregas una política o una condición nueva al simulador, agrega también su prueba en `tests/unit/sim.test.mjs`.
 
 ## Motor de actualización

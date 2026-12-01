@@ -483,6 +483,50 @@
     "budgets-block-bedrock": {
       "hash": "acb56cf9f633da0b",
       "chars": 6159
+    },
+    "orgs-quotas": {
+      "hash": "dacb8ca45c237a0f",
+      "chars": 13562
+    },
+    "orgs-scp-syntax": {
+      "hash": "647f1012a354f71d",
+      "chars": 12830
+    },
+    "aa-validate-policy": {
+      "hash": "a022ddd167aca180",
+      "chars": 5000
+    },
+    "aa-check-no-new-access": {
+      "hash": "1f8efff6a30d466a",
+      "chars": 4032
+    },
+    "cfn-organizations-policy": {
+      "hash": "b24fa465b53bcc09",
+      "chars": 9450
+    },
+    "iam-access-denied": {
+      "hash": "3d539b8a4f6aab1a",
+      "chars": 21254
+    },
+    "aws-regions": {
+      "hash": "9d8e3b440991b765",
+      "chars": 9048
+    },
+    "aws-azs": {
+      "hash": "617d125fb452b248",
+      "chars": 9920
+    },
+    "aws-account-what-is": {
+      "hash": "ae881280a3129187",
+      "chars": 6078
+    },
+    "iam-evaluation-logic": {
+      "hash": "19bafd6c7f6f7de9",
+      "chars": 9737
+    },
+    "shared-responsibility": {
+      "hash": "a1aef3f7e1b5a69f",
+      "chars": 12722
     }
   }
 }

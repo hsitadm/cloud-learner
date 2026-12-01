@@ -827,6 +827,95 @@
             "costos",
             "recetas"
           ]
+        },
+        {
+          "id": "orgs-quotas",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html",
+          "lessons": [
+            "politicascodigo",
+            "scp"
+          ]
+        },
+        {
+          "id": "orgs-scp-syntax",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.html",
+          "lessons": [
+            "politicascodigo"
+          ]
+        },
+        {
+          "id": "aa-validate-policy",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/access-analyzer/latest/APIReference/API_ValidatePolicy.html",
+          "lessons": [
+            "politicascodigo"
+          ]
+        },
+        {
+          "id": "aa-check-no-new-access",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/access-analyzer/latest/APIReference/API_CheckNoNewAccess.html",
+          "lessons": [
+            "politicascodigo"
+          ]
+        },
+        {
+          "id": "cfn-organizations-policy",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-organizations-policy.html",
+          "lessons": [
+            "politicascodigo"
+          ]
+        },
+        {
+          "id": "iam-access-denied",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html",
+          "lessons": [
+            "politicascodigo"
+          ]
+        },
+        {
+          "id": "aws-regions",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+          "lessons": [
+            "nube"
+          ]
+        },
+        {
+          "id": "aws-azs",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html",
+          "lessons": [
+            "nube"
+          ]
+        },
+        {
+          "id": "aws-account-what-is",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/accounts/latest/reference/accounts-welcome.html",
+          "lessons": [
+            "nube"
+          ]
+        },
+        {
+          "id": "iam-evaluation-logic",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
+          "lessons": [
+            "nube"
+          ]
+        },
+        {
+          "id": "shared-responsibility",
+          "type": "page",
+          "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+          "lessons": [
+            "nube"
+          ]
         }
       ]
     }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy as code: SCPs with review, tests and deployment — Cloud Learner</title>
+<meta name="description" content="How to stop editing SCPs by hand in the console: keep them in Git, validate them automatically, deploy them with a pipeline and roll them out gradually. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/politicascodigo/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Policy as code: SCPs with review, tests and deployment">
+<meta property="og:description" content="How to stop editing SCPs by hand in the console: keep them in Git, validate them automatically, deploy them with a pipeline and roll them out gradually.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Policy as code: SCPs with review, tests and deployment">
+<meta name="twitter:description" content="How to stop editing SCPs by hand in the console: keep them in Git, validate them automatically, deploy them with a pipeline and roll them out gradually.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Policy as code: SCPs with review, tests and deployment","description":"How to stop editing SCPs by hand in the console: keep them in Git, validate them automatically, deploy them with a pipeline and roll them out gradually.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/politicascodigo/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / SCPs in practice · <a href="../../../leccion/politicascodigo/" hreflang="es">Versión en español</a></p>
+<h1>Policy as code: SCPs with review, tests and deployment</h1>
+<p class="lede">How to stop editing SCPs by hand in the console: keep them in Git, validate them automatically, deploy them with a pipeline and roll them out gradually.</p>
+<p class="chips"><span>13 min</span><span>Advanced</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#politicascodigo-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See the risk of editing SCPs by hand</li><li>Build the Git, review, checks and deploy flow</li><li>Validate SCPs with Access Analyzer</li><li>Deploy with CloudFormation and gradually</li><li>Detect changes outside the flow</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>An SCP edited by hand</h3>
+<p>Someone edits an SCP in the console on a Friday. A typo in a condition leaves an entire OU unable to work. Nobody knows who changed it, why, or what the previous version was.</p>
+<p>SCPs are among the widest-reaching changes in an organization: treating them as code is not bureaucracy, it is survival.</p>
+<p class="nt warn"><b>Watch out:</b> A change on the Root affects every member account at once.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>The flow: Git, review, checks and deployment</h3>
+<p>Policies live in a repository. Each change comes in through a pull request that someone else reviews, passes automatic checks and is applied by a pipeline, not a person.</p>
+<p>Going back means reverting a commit, and the history says who changed what and why.</p>
+</section>
+<section class="st"><h3><span>Step 3 · Solution</span>What to keep in the repository</h3>
+<p>The policies in JSON (SCPs, RCPs and declarative policies), where each one is attached (Root, OU or account) and the tests: requests with the expected result, such as &quot;dev cannot launch instances in ap-east-1&quot;.</p>
+<p>That way the repository describes the complete state of your guardrails.</p>
+</section>
+<section class="st"><h3><span>Step 4 · Solution</span>Validate with IAM Access Analyzer</h3>
+<p>IAM Access Analyzer ValidatePolicy checks a policy against grammar and best practices, and it accepts the SERVICE_CONTROL_POLICY type (and also RESOURCE_CONTROL_POLICY).</p>
+<p>It returns four kinds of findings: ERROR (something does not work), SECURITY_WARNING (too permissive), WARNING (does not follow best practices) and SUGGESTION (style). In the pipeline, an ERROR stops the deployment.</p>
+
+<pre><code>aws accessanalyzer validate-policy --policy-type SERVICE_CONTROL_POLICY --policy-document file://deny-regions.json</code></pre></section>
+<section class="st"><h3><span>Step 5 · Concept</span>What Access Analyzer does not do for SCPs</h3>
+<p>Access Analyzer custom checks, such as CheckNoNewAccess (does this version grant new access?), accept identity and resource policies, but not SCPs or RCPs.</p>
+<p>For SCPs, add your own rules: size (up to 10,240 characters), every Deny having an exception for an emergency role, and Region blocking not breaking global services. That is what the simulator's SCP reviewer does.</p>
+<p class="nt key"><b>Key idea:</b> Try it: Simulator → SCP reviewer.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Deploy with infrastructure as code</h3>
+<p>In CloudFormation, the AWS::Organizations::Policy resource creates the policy and attaches it to its targets with TargetIds. It runs from the management account or a delegated administrator, and the policy type must be enabled.</p>
+<p>Terraform and other tools have equivalent resources. What matters: the pipeline applies, not people.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Solution</span>Roll out gradually</h3>
+<p>The official examples repository recommends it: test first in a separate organization or OU that represents production, then apply to more specific OUs and, over time, to broader and broader OUs.</p>
+<p>One possible order: Policy Staging, Sandbox, Workloads Test and finally Workloads Prod.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Concept</span>See what the SCP blocks</h3>
+<p>When an SCP denies something, the error message says &quot;with an explicit deny in a service control policy&quot; and, when available, includes the policy ARN. If an Allow is missing, the message says no SCP allows the action.</p>
+<p>Reviewing denied requests in CloudTrail after each deployment shows whether something legitimate got blocked.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: changes outside the flow</h3>
+<p>If someone edits an SCP in the console, the repository becomes outdated. Detect those changes with CloudTrail or EventBridge and limit who can edit policies: only the pipeline role and an emergency one.</p>
+<p>Watch out for Control Tower: its SCPs are managed by Control Tower, which checks them every day and reports drift if someone modifies them. Change them from Control Tower, not from your pipeline.</p>
+<p class="nt warn"><b>Watch out:</b> A repository that does not reflect reality is worse than having no repository.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: SCPs as code</h3>
+<p>Every SCP change goes through review, automatic checks, a repeatable deployment and a gradual rollout.</p>
+
+<table><thead><tr><th>Stage</th><th>Tool</th></tr></thead><tbody><tr><td>Store and review</td><td>Git and pull requests</td></tr><tr><td>Validate</td><td>ValidatePolicy and your own rules (SCP reviewer)</td></tr><tr><td>Deploy</td><td>CloudFormation or another IaC tool</td></tr><tr><td>Roll out gradually</td><td>Policy Staging → Sandbox → Test → Prod</td></tr><tr><td>Watch</td><td>CloudTrail and EventBridge</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#politicascodigo-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/recetas/" rel="prev">Previous lesson: SCPs in practice: recipes and risks</a><a href="../../../en/lesson/declarativas/" rel="next">Next lesson: Declarative policies: configure instead of chasing APIs</a></nav>
+</main>
+</body>
+</html>

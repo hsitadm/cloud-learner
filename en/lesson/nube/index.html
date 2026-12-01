@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before you start: the cloud in 10 ideas — Cloud Learner</title>
+<meta name="description" content="The core concepts you need for the rest of the course, even if you have never used AWS. And why this course is different: it comes from the experience of managing real organizations. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/nube/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/nube/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/nube/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Before you start: the cloud in 10 ideas">
+<meta property="og:description" content="The core concepts you need for the rest of the course, even if you have never used AWS. And why this course is different: it comes from the experience of managing real organizations.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/nube/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Before you start: the cloud in 10 ideas">
+<meta name="twitter:description" content="The core concepts you need for the rest of the course, even if you have never used AWS. And why this course is different: it comes from the experience of managing real organizations.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Before you start: the cloud in 10 ideas","description":"The core concepts you need for the rest of the course, even if you have never used AWS. And why this course is different: it comes from the experience of managing real organizations.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/nube/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Before you start · <a href="../../../leccion/nube/" hreflang="es">Versión en español</a></p>
+<h1>Before you start: the cloud in 10 ideas</h1>
+<p class="lede">The core concepts you need for the rest of the course, even if you have never used AWS. And why this course is different: it comes from the experience of managing real organizations.</p>
+<p class="chips"><span>12 min</span><span>Beginner</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#nube-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Know where this course comes from</li><li>Understand what an account and a Region are</li><li>Know the shared responsibility model</li><li>Understand how AWS decides whether something is allowed</li><li>Recognize the first mistakes</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Field experience, verified</h3>
+<p>This course comes from the experience of managing multiple AWS organizations. Each lesson tells what works, what breaks and why: incidents, frequent mistakes and how to avoid them.</p>
+<p>Every technical fact is verified against the official AWS documentation, and an engine reviews those sources every week to keep the content current.</p>
+<p class="nt key"><b>Key idea:</b> Theory is everywhere. Here the focus is protecting you from what really happens.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>The cloud: services you request through an API</h3>
+<p>In the cloud you do not buy servers: you request them when you need them and pay for what you use. Servers (EC2), storage (S3), databases (RDS) and hundreds more services.</p>
+<p>Everything is a call to the AWS API: when you click in the console, use the CLI or an SDK, you send a request that AWS authenticates and authorizes.</p>
+<p class="nt key"><b>Key idea:</b> If everything is an API, everything can be controlled with policies. That is what governance is about.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>The AWS account: container and boundary</h3>
+<p>An AWS account contains your resources and has a unique 12-digit ID; every resource has an ARN that includes that ID.</p>
+<p>It is also a security boundary: by default, no account can access another. That is why separating production and development into different accounts isolates mistakes.</p>
+</section>
+<section class="st"><h3><span>Step 4 · Concept</span>Regions and Availability Zones</h3>
+<p>AWS is spread across Regions, geographic locations such as us-east-1 (Virginia) or sa-east-1 (São Paulo). Today there are 34 Regions for a standard AWS account, and some must be enabled (opt-in).</p>
+<p>Each Region has at least three Availability Zones (AZs). The Region matters for latency, for available services and for laws about where data must live.</p>
+<p class="nt key"><b>Key idea:</b> That is why one of the first SCPs organizations apply limits Regions.</p></section>
+<section class="st"><h3><span>Step 5 · Concept</span>Shared responsibility</h3>
+<p>AWS takes care of security OF the cloud: the hardware, software, networking and facilities that run its services.</p>
+<p>You take care of security IN the cloud, and it depends on the service: on EC2, for example, the operating system, its patches and your applications. Your data, IAM access and configuration are always your responsibility.</p>
+<p class="nt key"><b>Key idea:</b> A service being AWS's does not mean its configuration is AWS's responsibility.</p></section>
+<section class="st"><h3><span>Step 6 · Concept</span>Who does things: identities</h3>
+<p>Every account has a root user with full access: it is almost never used and always with MFA. IAM users have long-term credentials, which are a risk.</p>
+<p>Roles give temporary credentials to people, applications and services. IAM Identity Center is the recommended way for people to access many accounts.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Concept</span>How AWS decides: policies</h3>
+<p>Permissions are written in JSON policies: Effect (Allow or Deny), Action (what), Resource (on what) and, optionally, Condition (when).</p>
+<p>The golden rule: by default everything is denied (except for the root user). An Allow is needed to allow, and an explicit Deny always wins over any Allow.</p>
+<p class="nt key"><b>Key idea:</b> With this rule you understand SCPs, RCPs, permission boundaries and almost the whole course.</p></section>
+<section class="st"><h3><span>Step 8 · Concept</span>From one account to an organization</h3>
+<p>As they grow, companies use many accounts: per team, per environment, per function. AWS Organizations groups them into OUs and applies common rules (guardrails) from above.</p>
+<p>That is cloud governance: teams move fast within safe limits, without reviewing everything by hand.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>What we see in the field: the first mistakes</h3>
+<p>The mistakes we see repeated over and over when starting out: everything in one account, the root user without MFA and in daily use, access keys for people and pipelines, and everyone with administrator permissions.</p>
+<p>Each one has a lesson in this course that explains how to fix it.</p>
+<p class="nt warn"><b>Watch out:</b> None of these mistakes is noticed until the day of the incident.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: the course map</h3>
+<p>If you are just starting, follow the order. If you already have experience, go straight to the module you need and use the simulator, the designer and the SCP reviewer.</p>
+
+<table><thead><tr><th>Modules</th><th>What you learn</th></tr></thead><tbody><tr><td>Organizations, authorization and SCPs in practice</td><td>Organizations, SCPs, RCPs and proven recipes</td></tr><tr><td>Declarative policies</td><td>Configuration at scale</td></tr><tr><td>Landing zone and identity · Design</td><td>How to build and organize accounts</td></tr><tr><td>IAM: the front door</td><td>How attackers get in and how to close the door</td></tr><tr><td>Cost and detection · Real cases</td><td>Spend with control, see what happens and everything together in real cases</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#nube-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/org/" rel="next">Next lesson: The organization: root, OUs and accounts</a></nav>
+</main>
+</body>
+</html>

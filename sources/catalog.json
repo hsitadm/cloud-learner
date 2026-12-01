@@ -181,6 +181,16 @@
         "name": "Permission boundaries, scoped PassRole, ABAC and IAM Access Analyzer",
         "status": "covered",
         "lesson": "iamminimo"
+      },
+      "CLOUD_BASICS": {
+        "name": "Cloud fundamentals for beginners (API, account, Regions/AZs, shared responsibility, identities, policy evaluation)",
+        "status": "covered",
+        "lesson": "nube"
+      },
+      "POLICY_AS_CODE": {
+        "name": "Policy as code (Git, ValidatePolicy, AWS::Organizations::Policy, gradual rollout, drift)",
+        "status": "covered",
+        "lesson": "politicascodigo"
       }
     }
   }

@@ -261,6 +261,52 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
     dzForm(); dzRender();
   }
 
+
+  /* ---------- Revisor de SCP (#sim/revisor) ---------- */
+  const RV = () => window.CLRV;
+  let rvText = null;
+  const RT = (id, pos, lb, c, ic, b) => blk(id, ...at(31, pos === 'up' ? -28 : pos === 'dn' ? 0 : -14), c, lb, { ic, s: 1.8, h: 28, b });
+  const rvMsg = f => fill('rv_' + f.k, Object.fromEntries(Object.entries(f.p).map(([k, v]) => [k, String(v)])));
+  function rvScene(r) {
+    const n = (r.errors.length), w = r.warnings.length, ok = r.oks.length;
+    return { e: [blk('sc', ...at(1, -14), 'violet', 'SCP', { ic: 'pol', s: 2, h: 32, b: [r.size.min != null ? `${r.size.min} / ${r.size.limit}` : 'JSON ✗', r.size.min != null && r.size.min <= r.size.limit ? 'ok' : 'bad'] }),
+      RT('re', 'up', u('rvM_err'), n ? 'red' : 'green', 'deny', [String(n), n ? 'bad' : 'ok']),
+      RT('rw', 'mid', u('rvM_warn'), w ? 'yellow' : 'green', 'shield', [String(w), w ? 'bad' : 'ok']),
+      RT('ro', 'dn', u('rvM_ok'), 'green', 'key', [String(ok), 'ok'])],
+      f: [['sc', 're', 1, n ? 'bad' : undefined], ['sc', 'rw', 1, w ? 'bad' : undefined], ['sc', 'ro', 1]] };
+  }
+  function rvRender() {
+    const r = RV().review(rvText);
+    $('#mets').innerHTML = [[u('rvM_err'), r.errors.length, r.errors.length ? 'bad' : 'ok'], [u('rvM_warn'), r.warnings.length, r.warnings.length ? 'bad' : 'ok'], [u('rvM_size'), r.size.min != null ? `${r.size.min} / ${r.size.limit}` : '—'], [u('rvM_stmts'), r.stmts]]
+      .map(([lb, v, c]) => `<div class="met ${c || ''}"><small>${esc(lb)}</small><b>${esc(String(v))}</b></div>`).join('');
+    $('#cap').innerHTML = `<small>${esc(u('simCapT'))}</small>${esc(u(r.errors.length ? 'rv_capErr' : r.warnings.length ? 'rv_capWarn' : 'rv_capOk'))}`;
+    const sec = (cls, title, list) => list.length ? `<h3 class="simrh">${esc(u(title))}</h3><ul class="rvl ${cls}">${list.map(f => `<li>${esc(rvMsg(f))}</li>`).join('')}</ul>` : '';
+    const C = $('#check'); C.hidden = false;
+    C.innerHTML = `<h3>${esc(u('rv_resT'))}</h3><p class="qlede">${esc(u('rv_resNote'))}</p>${sec('err', 'rv_errT', r.errors)}${sec('warn', 'rv_warnT', r.warnings)}${sec('ok', 'rv_okT', r.oks)}${sec('info', 'rv_infoT', r.infos)}
+<p class="note">${esc(u('rv_note'))}</p>`;
+    paint(rvScene(r), first); first = false;
+    const b = document.querySelector('#step button[data-a="rvsim"]'); if (b) b.disabled = !r.doc || r.errors.length > 0;
+  }
+  function rvForm() {
+    $('#step').innerHTML = `<div class="sh"><span>${esc(u('simTag'))}</span><span class="kind conceito">${esc(u('simKind'))}</span></div>
+<h2>${esc(u('rv_h'))}</h2><p>${esc(u('rv_intro'))}</p>
+<div class="simbtn"><button type="button" class="pop" data-a="rvbad">${esc(u('rv_sampleBad'))}</button><button type="button" class="pop" data-a="rvgood">${esc(u('rv_sampleGood'))}</button></div>
+<label class="simf2"><span>${esc(u('rv_label'))}</span><textarea data-rv="1" rows="18" spellcheck="false">${esc(rvText)}</textarea></label>
+<div class="simbtn"><button type="button" class="pop go" data-a="rvsim">${esc(u('rv_toSim'))}</button></div><p class="note">${esc(u('rv_toSimNote'))}</p>`;
+  }
+  function openReviewer() {
+    mode = null;
+    if (rvText == null) rvText = JSON.stringify(RV().samples.bad, null, 2);
+    $('#title').textContent = u('rv_t'); $('#lede').textContent = u('rv_lede');
+    $('#chips').innerHTML = `<span class="chip a">SCP · JSON</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`;
+    $('#learn').innerHTML = u('rv_goals').split('|').map(g => `<li><i></i>${esc(g)}</li>`).join('');
+    $('#dots').innerHTML = `<div class="simpre"><a class="chip" href="#sim">← ${esc(u('simMg_back'))}</a><a class="chip" href="#politicascodigo-1">${esc(u('rv_lesson'))}</a></div>`;
+    document.title = `${u('rv_t')} · Cloud Learner`;
+    rvForm(); rvRender();
+  }
+  let rq = 0;
+  $('#step').addEventListener('input', e => { if (!SIMUI.active || !e.target.dataset.rv) return; rvText = e.target.value; clearTimeout(rq); rq = setTimeout(rvRender, 250); });
+
   function update() { form(); render(); }
   function start(id) {
     hints = 0; mode = null;
@@ -273,6 +319,7 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
     open(id) {
       SIMUI.active = true; document.body.classList.add('simmode'); first = true;
       if (id === 'merge' || (id || '').startsWith('merge-')) { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#chips').innerHTML = `<span class="chip a">@@assign · @@append · @@remove</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`; openMerge((id || '').slice(6)); applyUI(); return; }
+      if (id === 'revisor') { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#trkn').textContent = ''; openReviewer(); applyUI(); return; }
       if (id === 'diseno') { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#trkn').textContent = ''; openDesigner(); applyUI(); return; }
       start(id);
       $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`;
@@ -282,7 +329,7 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
       $('#trkn').textContent = '';
       $('#dots').innerHTML = `<div class="simpre"><b class="simpl">${esc(u('simChT'))}</b>${Object.keys(D.challenges).map(p => `<a class="chip q${mode && mode.k === 'ch' && mode.id === p ? ' on' : ''}" href="#sim/reto-${p}">${esc(u('simCh_' + p + '_t'))}</a>`).join('')}</div>
 <div class="simpre"><b class="simpl">${esc(u('simPresets'))}</b>${Object.keys(D.presets).map(p => `<a class="chip${mode && mode.k === 'preset' && mode.id === p ? ' on' : ''}" href="#sim/${p}">${esc(u('simPre_' + p))}</a>`).join('')}</div>
-<div class="simpre"><a class="chip" href="#sim">${esc(u('simFree'))}</a><a class="chip" href="#sim/merge">${esc(u('simMg_go'))} →</a><a class="chip q" href="#sim/diseno">${esc(u('dz_t'))} →</a></div>`;
+<div class="simpre"><a class="chip" href="#sim">${esc(u('simFree'))}</a><a class="chip" href="#sim/merge">${esc(u('simMg_go'))} →</a><a class="chip q" href="#sim/diseno">${esc(u('dz_t'))} →</a><a class="chip q" href="#sim/revisor">${esc(u('rv_t'))} →</a></div>`;
       document.title = `${$('#title').textContent} · Cloud Learner`;
       update(); applyUI();
     },
@@ -293,7 +340,7 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
   $('#step').addEventListener('change', e => {
     if (!SIMUI.active) return;
     const t = e.target, k = t.dataset.k;
-    if (t.dataset.m) return;
+    if (t.dataset.m || t.dataset.rv) return;
     if (k === 'mpreset') { if (t.value) location.hash = 'sim/merge-' + t.value; return; }
     if (t.dataset.dz) { const z = t.dataset.dz;
       if (z === 'region') { const v = new Set(dz.regions); t.checked ? v.add(t.value) : v.delete(t.value); dz.regions = D.regions.filter(r => v.has(r)); }
@@ -311,6 +358,8 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
   function onClick(e) {
     if (!SIMUI.active) return;
     const b0 = e.target.closest('button');
+    if (b0 && (b0.dataset.a === 'rvbad' || b0.dataset.a === 'rvgood')) { rvText = JSON.stringify(RV().samples[b0.dataset.a === 'rvbad' ? 'bad' : 'good'], null, 2); rvForm(); rvRender(); return; }
+    if (b0 && b0.dataset.a === 'rvsim') { const r = RV().review(rvText); if (!r.doc || r.errors.length) return; D.policies.MiSCP = { type: 'scp', doc: r.doc }; st = D.base(); st.attach.root.push('MiSCP'); st.sel = 'root'; mode = null; location.hash = 'sim'; return; }
     if (b0 && b0.dataset.a === 'dzsim') { st = DZ().simSeed(DZ().plan(dz), D.base); st.sel = 'root'; mode = null; location.hash = 'sim'; return; }
     if (!st) return;
     const b = b0; if (!b) return;

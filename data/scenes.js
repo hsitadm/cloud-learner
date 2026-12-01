@@ -58,7 +58,20 @@ const RXC=(who,bad)=>[[who,'gr',1],['gr','go',1],['go','ga',1]].map((f,i)=>bad==
 
 return {
 /* ---------- Lección 1: la organización ---------- */
-org:{min:9,lvl:'beg',mod:0,steps:[
+/* ---------- Lección 0: antes de empezar (conceptos base) ---------- */
+nube:{min:12,lvl:'beg',mod:0,steps:[
+{k:'contexto',s:()=>({e:[blk('gr',...at(1,-14),'violet','Cloud Learner',{ic:'cloud',s:2,h:32,b:[tl('realExperience'),'ok']}),RX.t('x1','up',tl('multiOrgs'),'blue','org',[tl('field')]),RX.t('x2','mid',tl('whatBreaks'),'red','gauge',[tl('lessons')]),RX.t('x3','dn',tl('officialDocs'),'green','log',[tl('verified'),'ok'])],f:[['x1','gr',1],['x2','gr',1],['x3','gr',1]]})},
+{k:'conceito',s:()=>({e:[blk('yo',...at(-11,-14),'orange',tl('you'),{ic:'user',s:2,h:30}),blk('api',...at(3,-14),'violet','API de AWS',{ic:'api',s:2,h:32,b:[tl('consoleCliSdk')]}),RX.t('s1','up','EC2','blue','srv',[tl('servers')]),RX.t('s2','mid','S3','yellow','db',[tl('storage')]),RX.t('s3','dn','RDS','green','db',[tl('databases')])],f:[['yo','api',1],['api','s1',1],['api','s2',1],['api','s3',1]]})},
+{k:'conceito',s:()=>({e:[blk('ac',...at(1,-14),'blue',tl('awsAccount'),{ic:'acct',s:2,h:32,b:['123456789012','ok']}),RX.t('c1','up',tl('resources'),'yellow','box',[tl('arnWithId')]),RX.t('c2','mid',tl('identities'),'green','user',['IAM']),RX.t('c3','dn',tl('otherAccountLbl'),'red','acct',[tl('noAccessDefault'),'bad'])],f:[['ac','c1',1],['ac','c2',1],['ac','c3',1,'bad']]})},
+{k:'conceito',s:()=>({e:[blk('aw',...at(-11,-14),'violet','AWS',{ic:'globe',s:2,h:32,b:['34 '+tl('regionsWord')]}),blk('r1',...at(7,-24),'blue','us-east-1',{ic:'region',s:1.9,h:30,b:['6 AZ']}),blk('r2',...at(7,-4),'blue','sa-east-1',{ic:'region',s:1.9,h:30,b:['3 AZ']}),RX.t('z1','up','us-east-1a','green','box',['AZ']),RX.t('z2','mid','us-east-1b','green','box',['AZ']),RX.t('z3','dn','sa-east-1a','green','box',['AZ'])],f:[['aw','r1',1],['aw','r2',1],['r1','z1',1],['r1','z2',1],['r2','z3',1]]})},
+{k:'conceito',s:()=>({e:[blk('aw',...at(1,-24),'violet','AWS',{ic:'cloud',s:2,h:30,b:[tl('securityOf'),'ok']}),blk('yo',...at(1,-4),'orange',tl('you'),{ic:'user',s:2,h:30,b:[tl('securityIn'),'bad']}),RX.t('r1','up',tl('hwNetBuildings'),'violet','srv',['AWS']),RX.t('r2','mid',tl('ec2Os'),'orange','srv',[tl('you')]),RX.t('r3','dn',tl('dataIamConfig'),'orange','key',[tl('you')])],f:[['aw','r1',1],['yo','r2',1],['yo','r3',1]]})},
+{k:'conceito',s:()=>({e:[blk('gr',...at(13,-14),'blue',tl('awsAccount'),{ic:'acct',s:2,h:32}),blk('p1',...at(1,-26),'red',tl('rootUser'),{ic:'key',s:1.8,h:28,b:[tl('fullAccess'),'bad']}),blk('p2',...at(1,-2),'yellow',tl('iamUsers'),{ic:'user',s:1.8,h:28,b:[tl('longKeys')]}),blk('p3',...at(25,-26),'green',tl('roles'),{ic:'key',s:1.8,h:28,b:[tl('temporary'),'ok']}),blk('p4',...at(25,-2),'green','IAM Identity Center',{ic:'user',s:1.8,h:28,b:[tl('people'),'ok']})],f:[['p1','gr',1,'bad'],['p2','gr',1],['p3','gr',1],['p4','gr',1]]})},
+{k:'conceito',s:()=>({e:[blk('rq',...at(-11,-14),'orange',tl('request'),{ic:'user',s:2,h:30,b:['s3:GetObject']}),blk('pl',...at(3,-14),'violet',tl('policy'),{ic:'pol',s:2,h:32,b:['Effect · Action · Resource']}),RX.t('d1','up',tl('noAllow'),'grey','lock',[tl('implicitDeny')]),RX.t('d2','mid','Allow','green','key',[tl('allowed'),'ok']),RX.t('d3','dn',tl('explicitDeny'),'red','deny',[tl('alwaysWins'),'bad'])],f:[['rq','pl',1],['pl','d1',1],['pl','d2',1],['pl','d3',1,'bad']]})},
+{k:'conceito',s:()=>TREE([{id:'o1',lb:'OU Security',c:'red',k:[AC('a1','Log Archive'),AC('a2','Audit')]},{id:'o2',lb:'OU Workloads',c:'green',k:[AC('a3','dev'),AC('a4','prod')]}],{rb:['guardrails','ok']})},
+{k:'tradeoff',s:()=>({e:[blk('gr',...at(13,-14),'red',tl('firstMistakes'),{ic:'gauge',s:2,h:32}),blk('p1',...at(1,-26),'red',tl('oneAccountAll'),{ic:'acct',s:1.8,h:28,b:['!','bad']}),blk('p2',...at(1,-2),'red',tl('rootNoMfa'),{ic:'key',s:1.8,h:28,b:['!','bad']}),blk('p3',...at(25,-26),'red',tl('accessKeys'),{ic:'key',s:1.8,h:28,b:['!','bad']}),blk('p4',...at(25,-2),'red',tl('adminAll'),{ic:'user',s:1.8,h:28,b:['!','bad']})],f:[['p1','gr',1,'bad'],['p2','gr',1,'bad'],['p3','gr',1,'bad'],['p4','gr',1,'bad']]})},
+{k:'resumo',s:()=>({e:[blk('gr',...at(13,-14),'violet','Cloud Learner',{ic:'cloud',s:2,h:32}),blk('p1',...at(1,-26),'violet','Organizations · SCP',{ic:'org',s:1.8,h:28,b:['02–05','ok']}),blk('p2',...at(1,-2),'yellow','Landing zone',{ic:'ou',s:1.8,h:28,b:['06–07','ok']}),blk('p3',...at(25,-26),'red','IAM',{ic:'key',s:1.8,h:28,b:['08','ok']}),blk('p4',...at(25,-2),'green',tl('costsDetection'),{ic:'gauge',s:1.8,h:28,b:['09–10','ok']})],f:[['gr','p1',1],['gr','p2',1],['gr','p3',1],['gr','p4',1]]})}
+]},
+org:{min:9,lvl:'beg',mod:1,steps:[
 {k:'contexto',s:()=>({e:[{...node(1,{id:'v0',lb:tl('oneAccount')}),w:10.5,d:7},users(4,...at(2,-7)),pod('w',1,0,'cont','app',{ic:'web'}),pod('d',1,2,'cont','db',{ic:'db'})],f:[['u','w',2],['w','d',1]]})},
 {k:'problema',s:()=>({e:[node(0,{id:'v0',lb:tl('account')+' dev'}),node(1,{id:'v1',lb:tl('account')+' prod'}),node(2,{id:'v2',lb:tl('account')+' data'}),
  pod('a0',0,0,'cont','app',{ic:'web'}),pod('t0',0,2,'plain','trail',{ic:'log',b:[tl('noTrail'),'bad']}),
@@ -76,7 +89,7 @@ org:{min:9,lvl:'beg',mod:0,steps:[
 ]},
 
 /* ---------- Lección 2: SCP ---------- */
-scp:{min:12,lvl:'beg',mod:1,steps:[
+scp:{min:12,lvl:'beg',mod:2,steps:[
 {k:'contexto',cmd:'aws ec2 run-instances --region us-east-1 --image-id ami-0abc --instance-type t3.micro',s:()=>({e:[G.dev(['AdministratorAccess']),G.acc(),G.r1(),G.r2()],f:[['dev','ga',2],['ga','r1',1],['ga','r2',1]]})},
 {k:'problema',cmd:'aws cloudtrail stop-logging --name org-trail',s:()=>({e:[G.dev(['AdministratorAccess']),G.acc(),G.r1(),G.r2([tl('notApproved'),'bad']),G.trail(['StopLogging','bad'])],f:[['dev','ga',2],['ga','r1',1],['ga','r2',1,'bad'],['ga','trail',1,'bad']]})},
 {k:'conceito',s:()=>({e:[G.dev(['IAM: AdministratorAccess']),G.root(['SCP']),G.ou(['SCP']),G.acc(['SCP']),G.r1(),G.r2()],l:[['dev','gr'],['gr','go'],['go','ga']]})},
@@ -90,7 +103,7 @@ scp:{min:12,lvl:'beg',mod:1,steps:[
 {k:'resumo',s:()=>({e:[G.dev(['IAM']),G.root(['FullAWSAccess','ok']),G.ou(['DenyOtherRegions','bad']),G.acc(['FullAWSAccess','ok']),G.r1(['✓','ok']),G.r2(['Deny','bad'])],f:[...CH(),['ga','r1',1],['ga','r2',1,'bad']]})}
 ]},
 /* ---------- Lección 3: RCP ---------- */
-rcp:{min:12,lvl:'int',mod:1,steps:[
+rcp:{min:12,lvl:'int',mod:2,steps:[
 {k:'contexto',cmd:'aws s3api get-bucket-policy --bucket loja-datos',s:()=>({e:[RC.dev(),RC.ext([tl('partner')]),RC.s3(['bucket policy'])],f:[['dev','s3',1],['ext','s3',1]]})},
 {k:'problema',s:()=>({e:[RC.dev(),RC.ext(['Principal: *','bad']),RC.s3([tl('exposed'),'bad']),G.acc(['SCP'])],f:[['ext','s3',2,'bad'],['dev','ga',1]]})},
 {k:'conceito',s:()=>({e:[RC.dev(),RC.ext(),G.root(['RCP']),G.ou(['RCP']),G.acc(['RCP']),RC.s3()],l:[['gr','go'],['go','ga'],['ga','s3']]})},
@@ -104,7 +117,7 @@ rcp:{min:12,lvl:'int',mod:1,steps:[
 {k:'resumo',s:()=>({e:[RC.dev(['SCP: '+tl('yourIds')]),RC.ext(['RCP: '+tl('yourRes')]),G.root(['SCP · RCP']),G.ou(),G.acc(),RC.s3(['✓','ok'])],f:[...RCH('dev'),['ext','gr',1,'bad']]})}
 ]},
 /* ---------- Lección 4: SCP en la práctica ---------- */
-recetas:{min:15,lvl:'int',mod:2,steps:[
+recetas:{min:15,lvl:'int',mod:3,steps:[
 {k:'contexto',s:()=>({e:[RX.atk(['AKIA…','bad']),G.acc([tl('leaked')]),RX.t('r1','up','us-east-1','green','region'),RX.t('big','mid','p5.48xlarge','red','srv',['GPU × 8','bad']),RX.t('r2','dn','sa-east-1','red','region',[tl('unused'),'bad'])],f:[['atk','ga',2,'bad'],['ga','big',2,'bad'],['ga','r2',2,'bad']]})},
 {k:'conceito',s:()=>({e:[RX.atk(['AKIA…','bad']),G.root(['SCP']),G.ou(['SCP']),G.acc(['SCP']),RX.t('r1','up','us-east-1','green','region'),RX.t('big','mid','p5.48xlarge','grey','srv'),RX.t('r2','dn','sa-east-1','grey','region')],f:RXC('atk')})},
 {k:'solucao',cmd:'aws organizations attach-policy --policy-id p-regions --target-id r-ab12',s:()=>({e:[RX.dev(),G.root(['DenyOtherRegions','bad']),G.ou(),G.acc(),RX.t('r1','up','us-east-1','green','region',['✓','ok']),RX.t('iam','mid','IAM','blue','key',['global ✓','ok']),RX.t('r2','dn','sa-east-1','red','region',['Deny','bad'])],f:[...RXC('dev'),['ga','r1',1],['ga','iam',1],['ga','r2',1,'bad']]})},
@@ -119,7 +132,7 @@ recetas:{min:15,lvl:'int',mod:2,steps:[
 {k:'resumo',s:()=>({e:[RX.dev(),G.root(['Regions · IAM · Org','bad']),G.ou(['Instances · Bedrock','bad']),G.acc(),RX.t('r1','up','us-east-1','green','region',['✓','ok']),RX.t('sm','mid','t3.medium','green','srv',['✓','ok']),RX.t('m1','dn',tl('approved'),'green','loop',['✓','ok'])],f:[...RXC('dev'),['ga','r1',1],['ga','sm',1],['ga','m1',1]]})}
 ]},
 /* ---------- Lección 5: políticas declarativas ---------- */
-declarativas:{min:14,lvl:'int',mod:3,steps:[
+declarativas:{min:14,lvl:'int',mod:4,steps:[
 {k:'contexto',s:()=>({e:[RX.dev(['AdministratorAccess']),G.acc(),RX.t('md','up','IMDSv1','red','srv',[tl('weak'),'bad']),RX.t('ami','mid','AMI','red','box',[tl('public'),'bad']),RX.t('vpc','dn','VPC · IGW','red','globe',[tl('open'),'bad'])],f:[['dev','ga',1],['ga','md',1,'bad'],['ga','ami',1,'bad'],['ga','vpc',1,'bad']]})},
 {k:'conceito',s:()=>({e:[RX.dev(),G.root([tl('declar')]),G.ou(),G.acc(),RX.t('md','up','IMDSv2','green','srv',['✓','ok']),RX.t('ami','mid','AMI','green','box',[tl('private'),'ok']),RX.t('vpc','dn','VPC · IGW','green','globe',['block_ingress','ok'])],l:[['gr','go'],['go','ga']],f:[['ga','md',1],['ga','ami',1],['ga','vpc',1]]})},
 {k:'conceito',s:()=>({e:[MGMT([tl('alsoApplies'),'ok']),ROOT(['13 '+tl('types')]),...ORG({s0:'hi',s1:'hi',s2:'hi'})],l:[['mgmt','root'],...ROOTL()],f:[['root','ou0',1],['root','ou1',1],['root','ou2',1]]})},
@@ -134,7 +147,7 @@ declarativas:{min:14,lvl:'int',mod:3,steps:[
 {k:'resumo',s:()=>({e:[MGMT(),ROOT(['SCP · RCP · '+tl('declar')]),...ORG({s0:'hi',s1:'hi',s2:'hi'})],l:[['mgmt','root'],...ROOTL()]})}
 ]},
 /* ---------- Lección 6: Backup y exclusión de IA ---------- */
-backupia:{min:11,lvl:'int',mod:3,steps:[
+backupia:{min:11,lvl:'int',mod:4,steps:[
 {k:'contexto',s:()=>({e:[MGMT(),ROOT(),...ORG({devb:[tl('noBackup'),'bad'],prdb:['backup?','bad'],dev:'web',prd:'web'})],l:[['mgmt','root'],...ROOTL()]})},
 {k:'conceito',s:()=>({e:[G.root(['backup policy']),G.ou(),G.acc(),RX.t('rul','up','rules','yellow','cal',['cron · vault']),RX.t('reg','mid','regions','green','region',['us-east-1']),RX.t('sel','dn','selections','blue','db',['tag + IAM role'])],f:[['gr','go',1],['go','ga',1],['ga','rul',1],['ga','reg',1],['ga','sel',1]]})},
 {k:'solucao',cmd:'aws organizations describe-effective-policy --policy-type BACKUP_POLICY --target-id 111122223333',s:()=>({e:[MGMT(),ROOT(['DynamoDB · '+tl('daily'),'ok']),...ORG({devb:[tl('weekly'),'ok'],prdb:[tl('daily'),'ok']})],l:[['mgmt','root'],...ROOTL()],f:[['root','ou2',1]]})},
@@ -146,7 +159,7 @@ backupia:{min:11,lvl:'int',mod:3,steps:[
 {k:'resumo',s:()=>({e:[MGMT(),ROOT(['Backup · AI opt-out','ok']),...ORG({s0:'hi',s1:'hi',s2:'hi',devb:[tl('weekly'),'ok'],prdb:[tl('daily'),'ok']})],l:[['mgmt','root'],...ROOTL()]})}
 ]},
 /* ---------- Lección 7: AWS Control Tower ---------- */
-controltower:{min:13,lvl:'int',mod:4,steps:[
+controltower:{min:13,lvl:'int',mod:5,steps:[
 {k:'contexto',s:()=>({e:[MGMT([tl('manual'),'bad']),ROOT(),...ORG({log:'web',aud:'web',devb:['CloudTrail?','bad'],prdb:['Config?','bad']})],l:[['mgmt','root'],...ROOTL()]})},
 {k:'conceito',s:()=>({e:[blk('ct',...at(2,-12),'orange','Control Tower',{ic:'shield',s:2.3,h:36,b:['landing zone','ok']}),ROOT(),blk('sc',...at(-9,-24),'yellow','Service Catalog',{ic:'box',s:1.9,h:28}),blk('idc',...at(-11,-4),'blue','IAM Identity Center',{ic:'user',s:1.9,h:28}),...ORG()],l:[['ct','root'],...ROOTL(),['ct','sc','d'],['ct','idc','d']]})},
 {k:'conceito',cmd:'aws controltower list-landing-zones',s:()=>({e:[MGMT(),ROOT(['landing zone','ok']),...ORG({s0:'hi',log:'v2',aud:'v2'})],l:[['mgmt','root'],...ROOTL()]})},
@@ -160,7 +173,7 @@ controltower:{min:13,lvl:'int',mod:4,steps:[
 ]},
 
 /* ---------- Lección 8: IAM Identity Center y acceso root centralizado ---------- */
-identidad:{min:12,lvl:'int',mod:4,steps:[
+identidad:{min:12,lvl:'int',mod:5,steps:[
 {k:'contexto',s:()=>({e:[node(0,{id:'v0',lb:tl('account')+' dev'}),node(1,{id:'v1',lb:tl('account')+' prod'}),node(2,{id:'v2',lb:tl('account')+' data'}),pod('u0',0,0,'cont','IAM ana',{ic:'user',b:['AKIA…','bad']}),pod('u1',1,0,'cont','IAM ana',{ic:'user',b:[tl('password')]}),pod('u2',2,0,'cont','IAM ana',{ic:'user',b:['AKIA…','bad']}),pod('r0',0,2,'plain','root',{ic:'lock'}),pod('r1',1,2,'plain','root',{ic:'lock'}),pod('r2',2,2,'plain','root',{ic:'lock'})]})},
 {k:'conceito',s:()=>({e:[blk('idp',...at(-11,-14),'orange','IdP',{ic:'user',s:2,h:30,b:['Okta · Entra ID · …']}),blk('ic',...at(-1,-14),'blue','Identity Center',{ic:'user',s:2,h:32,b:[tl('usersGroups'),'ok']}),RX.t('a1','up',tl('account')+' dev','blue','acct'),RX.t('a2','mid',tl('account')+' prod','blue','acct'),RX.t('app','dn','Kiro · AWS Quick','green','globe',['apps'])],f:[['idp','ic',1],['ic','a1',1],['ic','a2',1],['ic','app',1]]})},
 {k:'conceito',cmd:'aws sso-admin create-account-assignment --instance-arn arn:aws:sso:::instance/ssoins-1234 --target-id 111122223333 --target-type AWS_ACCOUNT --permission-set-arn arn:aws:sso:::permissionSet/ssoins-1234/ps-abcd --principal-type GROUP --principal-id dba-group-id',s:()=>({e:[blk('dev',...at(-11,-14),'orange',tl('groupDba'),{ic:'user',s:2,h:30}),blk('ic',...at(-1,-14),'blue','Identity Center',{ic:'user',s:2,h:32}),blk('ps',...at(9,-14),'violet','DatabaseAdmin',{ic:'pol',s:2,h:32,b:['permission set']}),RX.t('a1','up','dev','blue','acct',['role ✓','ok']),RX.t('a2','mid','prod','blue','acct',['role ✓','ok']),RX.t('a3','dn','data','blue','acct',['role ✓','ok'])],f:[['dev','ic',1],['ic','ps',1],['ps','a1',1],['ps','a2',1],['ps','a3',1]]})},
@@ -172,7 +185,7 @@ identidad:{min:12,lvl:'int',mod:4,steps:[
 {k:'resumo',s:()=>({e:[blk('idp',...at(-11,-14),'orange','IdP',{ic:'user',s:2,h:30}),blk('ic',...at(-1,-14),'blue','Identity Center',{ic:'user',s:2,h:32,b:['permission sets','ok']}),blk('ps',...at(9,-14),'violet','SCP',{ic:'shield',s:2,h:32}),G.acc([tl('noRootCreds'),'ok'],'prod'),RX.t('cr','mid',tl('tempCreds'),'green','key',['✓','ok'])],f:[['idp','ic',1],['ic','ps',1],['ps','ga',1],['ga','cr',1]]})}
 ]},
 /* ---------- Lección 9: administrador delegado ---------- */
-delegado:{min:9,lvl:'int',mod:4,steps:[
+delegado:{min:9,lvl:'int',mod:5,steps:[
 {k:'contexto',s:()=>({e:[MGMT([tl('everything'),'bad']),ROOT(),...ORG({aud:'web'})],l:[['mgmt','root'],...ROOTL()],f:[['mgmt','root',3,'bad']]})},
 {k:'conceito',s:()=>({e:[G.mg(['management']),blk('pol',...at(11,-26),'violet',tl('delegPolicies'),{ic:'pol',s:2,h:30,b:['put-resource-policy']}),blk('svc',...at(13,-2),'yellow',tl('delegServices'),{ic:'shield',s:2,h:30,b:['register-delegated-administrator']}),G.acc(['audit'],'audit')],f:[['mg','pol',1],['mg','svc',1],['pol','ga',1],['svc','ga',1]]})},
 {k:'solucao',cmd:'aws organizations put-resource-policy --content file://delegacion-scp.json',s:()=>({e:[G.mg(),G.acc(['security'],'audit'),RX.t('r1','up','Describe · List','green','log',['✓','ok']),RX.t('r2','mid','Create · Update SCP','green','pol',['✓','ok']),RX.t('r3','dn','AttachPolicy','red','link',[tl('notGranted'),'bad'])],f:[['mg','ga',1],['ga','r1',1],['ga','r2',1],['ga','r3',1,'bad']]})},
@@ -183,7 +196,7 @@ delegado:{min:9,lvl:'int',mod:4,steps:[
 ]},
 
 /* ---------- Lección 10: perímetro de datos ---------- */
-perimetro:{min:14,lvl:'adv',mod:1,steps:[
+perimetro:{min:14,lvl:'adv',mod:2,steps:[
 {k:'contexto',s:()=>({e:[RC.ext(['GetObject','bad']),RX.dev(['PutObject','bad']),G.acc(null,'dev'),RC.s3([tl('ourData')]),RX.t('ex','up',tl('foreignBucket'),'red','db',[tl('exfil'),'bad']),RX.t('net','dn',tl('foreignNet'),'red','globe',[tl('stolenKey'),'bad'])],f:[['ext','s3',1,'bad'],['dev','ga',1],['ga','ex',1,'bad'],['net','ga',1,'bad']]})},
 {k:'conceito',s:()=>({e:[RX.t('i','up',tl('trustedIds'),'blue','user',['aws:PrincipalOrgID']),RX.t('r','mid',tl('trustedRes'),'yellow','db',['aws:ResourceOrgID']),RX.t('n','dn',tl('expectedNets'),'green','globe',['aws:SourceVpc · aws:VpceOrgID']),G.acc(null,'dev')],f:[['ga','i',1],['ga','r',1],['ga','n',1]]})},
 {k:'conceito',s:()=>({e:[blk('scp',...at(9,-27),'violet','SCP',{ic:'shield',s:2,h:30,b:[tl('onIds')]}),blk('rcp',...at(9,-2),'yellow','RCP',{ic:'shield',s:2,h:30,b:[tl('onRes')]}),blk('vpce',...at(1,-14),'green','VPC endpoint policy',{ic:'globe',s:2,h:30,b:[tl('onNet')]}),G.acc(null,'dev'),RC.s3()],f:[['scp','ga',1],['rcp','s3',1],['vpce','ga',1],['ga','s3',1]]})},
@@ -196,7 +209,7 @@ perimetro:{min:14,lvl:'adv',mod:1,steps:[
 ]},
 
 /* ---------- Lección 11: servicios de seguridad centralizados ---------- */
-segcentral:{min:11,lvl:'int',mod:3,steps:[
+segcentral:{min:11,lvl:'int',mod:4,steps:[
 {k:'contexto',s:()=>({e:[G.root(),G.ou(),G.acc([tl('newAcct'),'bad'],'nueva'),RX.t('gd','up','GuardDuty','red','shield',[tl('off'),'bad']),RX.t('sh','mid','Security Hub','red','log',[tl('off'),'bad']),RX.t('in','dn','Inspector','red','srv',[tl('off'),'bad'])],f:[['gr','go',1],['go','ga',1],['ga','gd',1,'bad'],['ga','sh',1,'bad'],['ga','in',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('gr',...at(13,-14),'violet','Root',{ic:'org',s:2,h:32}),blk('p1',...at(1,-26),'blue','Security Hub',{ic:'log',s:1.8,h:28,b:['SECURITYHUB_POLICY']}),blk('p2',...at(1,-2),'blue','Security Hub CSPM',{ic:'pol',s:1.8,h:28,b:['SECURITYHUB_CSPM_POLICY']}),blk('p3',...at(25,-26),'green','GuardDuty',{ic:'shield',s:1.8,h:28,b:['GUARDDUTY_POLICY']}),blk('p4',...at(25,-2),'yellow','Inspector',{ic:'srv',s:1.8,h:28,b:['INSPECTOR_POLICY']})],f:[['gr','p1',1],['gr','p2',1],['gr','p3',1],['gr','p4',1]]})},
 {k:'solucao',cmd:'aws organizations enable-policy-type --root-id r-a1b2 --policy-type GUARDDUTY_POLICY',s:()=>({e:[G.mg(['trusted access','ok']),G.acc([tl('delegatedAdmin'),'ok'],'audit'),RX.t('dp','up',tl('delegPolicy'),'violet','pol',['✓','ok']),RX.t('pt','mid','GUARDDUTY_POLICY','violet','pol',[tl('enabled'),'ok']),RX.t('cs','dn',tl('consoleGd'),'green','shield',[tl('onlyDelegated')])],f:[['mg','ga',1],['ga','dp',1],['ga','pt',1],['ga','cs',1]]})},
@@ -208,7 +221,7 @@ segcentral:{min:11,lvl:'int',mod:3,steps:[
 ]},
 
 /* ---------- Lección 12: políticas operativas (S3, actualizaciones, chat) y un tipo retirado ---------- */
-operativas:{min:10,lvl:'int',mod:3,steps:[
+operativas:{min:10,lvl:'int',mod:4,steps:[
 {k:'conceito',s:()=>({e:[blk('gr',...at(13,-14),'violet','Root',{ic:'org',s:2,h:32}),blk('p1',...at(1,-26),'yellow','S3',{ic:'db',s:1.8,h:28,b:['S3_POLICY']}),blk('p2',...at(1,-2),'blue',tl('upgrades'),{ic:'loop',s:1.8,h:28,b:['UPGRADE_ROLLOUT_POLICY']}),blk('p3',...at(25,-26),'green',tl('chatApps'),{ic:'web',s:1.8,h:28,b:['CHATBOT_POLICY']}),blk('p4',...at(25,-2),'grey','Network Security Director',{ic:'globe',s:1.8,h:28,b:[tl('retired'),'bad']})],f:[['gr','p1',1],['gr','p2',1],['gr','p3',1],['gr','p4',1,'bad']]})},
 {k:'solucao',s:()=>({e:[G.root(['S3 policy · BPA','ok']),G.ou(),G.acc(),RX.t('bp','up','Block Public Access ×4','green','lock',['✓','ok']),RX.t('ch','mid','PutPublicAccessBlock','red','db',[tl('blockedChange'),'bad']),RX.t('nw','dn',tl('newAcct'),'green','acct',[tl('inherits'),'ok'])],f:[['gr','go',1],['go','ga',1],['ga','bp',1],['ga','ch',1,'bad'],['ga','nw',1]]})},
 {k:'tradeoff',s:()=>({e:[G.root([tl('detached'),'bad']),G.ou(),G.acc(),RX.t('pv','mid',tl('prevSettings'),'yellow','db',[tl('restored'),'ok'])],f:[['gr','go',1],['go','ga',1],['ga','pv',1]]})},
@@ -221,7 +234,7 @@ operativas:{min:10,lvl:'int',mod:3,steps:[
 
 
 /* ---------- Lección 16: estrategia multicuenta y OUs ---------- */
-ous:{min:13,lvl:'int',mod:5,steps:[
+ous:{min:13,lvl:'int',mod:6,steps:[
 {k:'contexto',s:()=>TREE([{id:'o1',lb:'OU Marketing',bd:[tl('prodDevMixed'),'bad'],k:[AC('a1','mk-dev'),AC('a2','mk-prod')]},{id:'o2',lb:'OU Finanzas',bd:[tl('prodDevMixed'),'bad'],k:[AC('a3','fin-dev'),AC('a4','fin-prod')]}],{rb:[tl('orgChart'),'bad']})},
 {k:'conceito',s:()=>TREE([{id:'o1',lb:'OU Workloads',k:[{id:'o2',lb:'OU Prod',bd:[tl('strictScp'),'ok'],k:[AC('a1','pagos-prod'),AC('a2','web-prod')]},{id:'o3',lb:'OU Test',bd:[tl('flexScp')],k:[AC('a3','pagos-test'),AC('a4','web-test')]}]}],{rb:[tl('max5'),'ok']})},
 {k:'conceito',s:()=>({e:[G.mg([tl('noWorkloads'),'ok']),blk('gr',...at(-1,-14),'violet',tl('principles'),{ic:'pol',s:2,h:32}),RX.t('p1','up',tl('prodApart'),'green','acct',['prod ≠ test','ok']),RX.t('p2','mid',tl('fewWorkloads'),'green','box',[tl('perProdAccount'),'ok']),RX.t('p3','dn','IAM Identity Center','green','user',['MFA · break-glass','ok'])],f:[['mg','gr',1],['gr','p1',1],['gr','p2',1],['gr','p3',1]]})},
@@ -235,7 +248,7 @@ ous:{min:13,lvl:'int',mod:5,steps:[
 ]},
 
 /* ---------- Lección 17: qué va en cada cuenta (administradores delegados) ---------- */
-cuentas:{min:12,lvl:'adv',mod:5,steps:[
+cuentas:{min:12,lvl:'adv',mod:6,steps:[
 {k:'contexto',s:()=>({e:[blk('gr',...at(1,-14),'orange',tl('mgmt'),{ic:'acct',s:2,h:32,b:['GuardDuty · Backup · Identity Center','bad']}),RX.t('r1','up',tl('manyAdmins'),'red','user',['!','bad']),RX.t('r2','mid',tl('noScp'),'red','shield',['SCP ✗','bad']),RX.t('r3','dn',tl('singlePoint'),'red','key',['!','bad'])],f:[['gr','r1',1,'bad'],['gr','r2',1,'bad'],['gr','r3',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('gr',...at(1,-14),'orange',tl('mgmt'),{ic:'acct',s:2,h:32,b:['Organizations · '+tl('billing'),'ok']}),RX.t('s','up','Security Tooling','red','shield',[tl('security')]),RX.t('i','mid','Infrastructure','yellow','globe',[tl('netIdBackup')]),RX.t('o','dn','Operations · Monitoring','blue','gauge',[tl('operations')])],f:[['gr','s',1],['gr','i',1],['gr','o',1]]})},
 {k:'solucao',s:()=>({e:[blk('gr',...at(1,-14),'red','Security Tooling',{ic:'shield',s:2,h:32,b:['audit','ok']}),RX.t('d1','up',tl('detection'),'green','shield',['GuardDuty · Security Hub CSPM · Macie','ok']),RX.t('d2','mid',tl('investigation'),'green','log',['Detective · Inspector']),RX.t('d3','dn',tl('access'),'green','lock',['Firewall Manager · Access Analyzer'])],f:[['gr','d1',1],['gr','d2',1],['gr','d3',1]]})},
@@ -248,7 +261,7 @@ cuentas:{min:12,lvl:'adv',mod:5,steps:[
 ]},
 
 /* ---------- Lección 18: observabilidad centralizada ---------- */
-observabilidad:{min:12,lvl:'int',mod:5,steps:[
+observabilidad:{min:12,lvl:'int',mod:6,steps:[
 {k:'contexto',s:()=>({e:[blk('who',...at(-11,-14),'orange',tl('engineer'),{ic:'user',s:2,h:30,b:['03:00','bad']}),blk('a1',...at(9,-26),'blue','web-prod',{ic:'acct',s:1.8,h:28,b:[tl('logsHere')]}),blk('a2',...at(9,-14),'blue','api-prod',{ic:'acct',s:1.8,h:28,b:[tl('logsHere')]}),blk('a3',...at(9,-2),'blue','data-prod',{ic:'acct',s:1.8,h:28,b:[tl('logsHere')]}),RX.t('x','mid',tl('incident'),'red','gauge',['?','bad'])],f:[['who','a1',1,'bad'],['who','a2',1,'bad'],['who','a3',1,'bad'],['a2','x',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('src',...at(-9,-14),'blue',tl('accounts'),{ic:'acct',s:2,h:30}),blk('la',...at(9,-24),'red','Log Archive',{ic:'db',s:2,h:30,b:[tl('immutable'),'ok']}),blk('mon',...at(9,-4),'blue','Monitoring',{ic:'gauge',s:2,h:30,b:[tl('readOnly'),'ok']}),RX.t('au','up',tl('securityAudit'),'red','shield',[tl('longRetention')]),RX.t('op','dn',tl('operations'),'blue','gauge',[tl('shortRetention')])],f:[['src','la',1],['src','mon',1],['la','au',1],['mon','op',1]]})},
 {k:'solucao',s:()=>({e:[blk('a1',...at(-11,-26),'blue','web-prod',{ic:'acct',s:1.8,h:28,b:['link']}),blk('a2',...at(-11,-14),'blue','api-prod',{ic:'acct',s:1.8,h:28,b:['link']}),blk('a3',...at(-11,-2),'blue','data-prod',{ic:'acct',s:1.8,h:28,b:['link']}),blk('sk',...at(7,-14),'violet','sink',{ic:'link',s:2,h:30,b:[tl('onePerRegion')]}),blk('mon',...at(25,-14),'blue','Monitoring',{ic:'gauge',s:2,h:32,b:[tl('metricsLogsTraces'),'ok']})],f:[['a1','sk',1],['a2','sk',1],['a3','sk',1],['sk','mon',1]]})},
@@ -262,7 +275,7 @@ observabilidad:{min:12,lvl:'int',mod:5,steps:[
 ]},
 
 /* ---------- Lección 19: red centralizada ---------- */
-red:{min:13,lvl:'adv',mod:5,steps:[
+red:{min:13,lvl:'adv',mod:6,steps:[
 {k:'contexto',s:()=>({e:[blk('a1',...at(-7,-26),'blue','pagos-prod',{ic:'acct',s:1.8,h:28,b:['10.0.0.0/16','bad']}),blk('a2',...at(-7,-14),'blue','web-prod',{ic:'acct',s:1.8,h:28,b:['10.0.0.0/16','bad']}),blk('a3',...at(-7,-2),'blue','data-prod',{ic:'acct',s:1.8,h:28,b:['10.0.0.0/16','bad']}),RX.t('x1','up','NAT ×3','red','globe',[tl('hourlyCost'),'bad']),RX.t('x2','mid','IGW ×3','red','globe',[tl('noInspection'),'bad']),RX.t('x3','dn',tl('connect'),'red','link',[tl('overlap'),'bad'])],f:[['a1','x1',1,'bad'],['a2','x2',1,'bad'],['a3','x3',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('gr',...at(13,-14),'yellow','Network',{ic:'globe',s:2,h:32,b:['hub','ok']}),blk('p1',...at(1,-26),'blue','pagos-prod',{ic:'acct',s:1.8,h:28,b:['spoke']}),blk('p2',...at(1,-2),'blue','web-prod',{ic:'acct',s:1.8,h:28,b:['spoke']}),blk('p3',...at(25,-26),'green',tl('internet'),{ic:'cloud',s:1.8,h:28,b:['egress VPC']}),blk('p4',...at(25,-2),'grey',tl('onPrem'),{ic:'srv',s:1.8,h:28,b:['VPN · Direct Connect']})],f:[['p1','gr',1],['p2','gr',1],['gr','p3',1],['gr','p4',1]]})},
 {k:'solucao',cmd:'aws ec2 enable-ipam-organization-admin-account --delegated-admin-account-id 555555555555',s:()=>({e:[blk('ip',...at(-5,-14),'yellow','IPAM',{ic:'gauge',s:2,h:32,b:['Network','ok']}),blk('pl',...at(9,-14),'violet','pool 10.0.0.0/8',{ic:'pol',s:2,h:30,b:['RAM','ok']}),RX.t('v1','up','pagos-prod','green','acct',['10.1.0.0/16','ok']),RX.t('v2','mid','web-prod','green','acct',['10.2.0.0/16','ok']),RX.t('v3','dn',tl('mgmt'),'red','acct',[tl('notIpam'),'bad'])],f:[['ip','pl',1],['pl','v1',1],['pl','v2',1],['ip','v3',1,'bad']]})},
@@ -276,7 +289,7 @@ red:{min:13,lvl:'adv',mod:5,steps:[
 ]},
 
 /* ---------- Lección 20: cómo entran de verdad (ataques a IAM) ---------- */
-iamataques:{min:15,lvl:'adv',mod:6,steps:[
+iamataques:{min:15,lvl:'adv',mod:7,steps:[
 {k:'contexto',s:()=>({e:[blk('gr',...at(13,-14),'blue',tl('yourAccounts'),{ic:'acct',s:2,h:32}),blk('p1',...at(1,-26),'red',tl('leakedKey'),{ic:'key',s:1.8,h:28,b:['AKIA…','bad']}),blk('p2',...at(1,-2),'red',tl('consoleNoMfa'),{ic:'user',s:1.8,h:28,b:[tl('password'),'bad']}),blk('p3',...at(25,-26),'red','IMDSv1 · SSRF',{ic:'srv',s:1.8,h:28,b:[tl('instanceCreds'),'bad']}),blk('p4',...at(25,-2),'red',tl('openTrust'),{ic:'link',s:1.8,h:28,b:['Principal: *','bad']})],f:[['p1','gr',1,'bad'],['p2','gr',1,'bad'],['p3','gr',1,'bad'],['p4','gr',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('q',...at(1,-14),'grey','AWSCompromisedKeyQuarantineV3',{ic:'lock',s:2,h:32,b:[tl('appliedByAws'),'ok']}),RX.t('c1','up',tl('computeAbuse'),'red','srv',['RunInstances · Lambda · Bedrock','bad']),RX.t('c2','mid',tl('persistence'),'red','user',['CreateUser · CreateAccessKey','bad']),RX.t('c3','dn',tl('destruction'),'red','db',['DeleteBucket · ScheduleKeyDeletion','bad'])],f:[['q','c1',1,'bad'],['q','c2',1,'bad'],['q','c3',1,'bad']]})},
 {k:'contexto',s:()=>({e:[RX.atk([tl('keyOnGit'),'bad']),G.acc([tl('iamUser'),'bad'],'dev'),RX.t('k1','up','CreateAccessKey','red','user',[tl('persistence'),'bad']),RX.t('k2','mid','RunInstances','red','srv',[tl('computeAbuse'),'bad']),RX.t('k3','dn','bedrock:InvokeModel','red','loop',[tl('computeAbuse'),'bad'])],f:[['atk','ga',2,'bad'],['ga','k1',1,'bad'],['ga','k2',1,'bad'],['ga','k3',1,'bad']]})},
@@ -290,7 +303,7 @@ iamataques:{min:15,lvl:'adv',mod:6,steps:[
 ]},
 
 /* ---------- Lección 21: dónde y cuánto (red, consola y sesiones) ---------- */
-iamsesiones:{min:14,lvl:'adv',mod:6,steps:[
+iamsesiones:{min:14,lvl:'adv',mod:7,steps:[
 {k:'contexto',s:()=>({e:[blk('atk',...at(-9,-14),'red',tl('attacker'),{ic:'globe',s:2,h:30,b:[tl('otherNetwork'),'bad']}),blk('ac',...at(7,-14),'blue',tl('account'),{ic:'acct',s:2,h:32,b:[tl('session12h'),'bad']}),RX.t('c1','up',tl('console'),'red','web',['✓','bad']),RX.t('c2','dn','CLI · API','red','srv',['✓','bad'])],f:[['atk','ac',1,'bad'],['ac','c1',1,'bad'],['ac','c2',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('pl',...at(1,-14),'violet','aws:SourceIp',{ic:'pol',s:2,h:32,b:['Deny ≠ 203.0.113.0/24']}),RX.t('s1','up',tl('office'),'green','user',['✓','ok']),RX.t('s2','mid','VPC endpoint','yellow','globe',[tl('noSourceIp')]),RX.t('s3','dn',tl('awsServiceFas'),'yellow','loop',['aws:ViaAWSService'])],f:[['pl','s1',1],['pl','s2',1],['pl','s3',1]]})},
 {k:'solucao',s:()=>({e:[G.root(['SCP','ok']),G.ou(),G.acc(),RX.t('u1','up',tl('userKeyOffice'),'green','key',['✓','ok']),RX.t('u2','mid',tl('userKeyOutside'),'red','key',['Deny','bad']),RX.t('u3','dn',tl('lambdaRole'),'green','loop',[tl('notApplied'),'ok'])],f:[['gr','go',1],['go','ga',1],['ga','u1',1],['ga','u2',1,'bad'],['ga','u3',1]]})},
@@ -304,7 +317,7 @@ iamsesiones:{min:14,lvl:'adv',mod:6,steps:[
 ]},
 
 /* ---------- Lección 22: mínimo privilegio en la práctica ---------- */
-iamminimo:{min:13,lvl:'adv',mod:6,steps:[
+iamminimo:{min:13,lvl:'adv',mod:7,steps:[
 {k:'contexto',s:()=>({e:[blk('dv',...at(-9,-14),'orange','dev',{ic:'user',s:2,h:30,b:['iam:*','bad']}),blk('rl',...at(7,-14),'red',tl('newRole'),{ic:'key',s:2,h:30,b:['AdministratorAccess','bad']}),blk('ac',...at(23,-14),'red',tl('wholeAccount'),{ic:'acct',s:2,h:32,b:[tl('escalation'),'bad']})],f:[['dv','rl',1,'bad'],['rl','ac',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('s1',...at(-9,-26),'violet','SCP',{ic:'shield',s:1.8,h:28}),blk('s2',...at(-9,-14),'blue',tl('identityPolicy'),{ic:'pol',s:1.8,h:28}),blk('s3',...at(-9,-2),'yellow','permission boundary',{ic:'lock',s:1.8,h:28}),blk('ef',...at(11,-14),'green',tl('effectivePerms'),{ic:'key',s:2,h:32,b:[tl('intersection'),'ok']})],f:[['s1','ef',1],['s2','ef',1],['s3','ef',1]]})},
 {k:'solucao',s:()=>({e:[blk('dv',...at(1,-14),'orange','dev',{ic:'user',s:2,h:30,b:['iam:CreateRole']}),RX.t('b1','up',tl('withBoundary'),'green','key',['iam:PermissionsBoundary','ok']),RX.t('b2','mid',tl('withoutBoundary'),'red','key',['✗','bad']),RX.t('b3','dn','DeleteRolePermissionsBoundary','red','lock',['✗','bad'])],f:[['dv','b1',1],['dv','b2',1,'bad'],['dv','b3',1,'bad']]})},
@@ -316,8 +329,22 @@ iamminimo:{min:13,lvl:'adv',mod:6,steps:[
 {k:'resumo',s:()=>({e:[blk('gr',...at(13,-14),'violet',tl('leastPrivilege'),{ic:'key',s:2,h:32}),blk('p1',...at(1,-26),'yellow','permission boundaries',{ic:'lock',s:1.8,h:28,b:[tl('safeDelegation'),'ok']}),blk('p2',...at(1,-2),'yellow','iam:PassRole',{ic:'key',s:1.8,h:28,b:[tl('scoped'),'ok']}),blk('p3',...at(25,-26),'blue','ABAC',{ic:'pol',s:1.8,h:28,b:[tl('tags'),'ok']}),blk('p4',...at(25,-2),'green','Access Analyzer',{ic:'gauge',s:1.8,h:28,b:[tl('unusedAccess'),'ok']})],f:[['gr','p1',1],['gr','p2',1],['gr','p3',1],['gr','p4',1]]})}
 ]},
 
+/* ---------- Lección 23: políticas como código ---------- */
+politicascodigo:{min:13,lvl:'adv',mod:3,steps:[
+{k:'contexto',s:()=>({e:[blk('ad',...at(-11,-14),'orange','admin',{ic:'user',s:2,h:30,b:[tl('console')]}),blk('sc',...at(3,-14),'violet','SCP',{ic:'pol',s:2,h:30,b:[tl('typo'),'bad']}),blk('ou',...at(17,-14),'red','OU Workloads',{ic:'ou',s:2,h:30,b:[tl('locked'),'bad']}),blk('q',...at(31,-14),'yellow',tl('whoWhy'),{ic:'user',s:2,h:30,b:['?','bad']})],f:[['ad','sc',1],['sc','ou',1,'bad'],['ou','q',1,'bad']]})},
+{k:'conceito',s:()=>({e:[blk('g',...at(-13,-14),'grey','Git',{ic:'log',s:1.9,h:30,b:[tl('history')]}),blk('pr',...at(-1,-14),'blue','pull request',{ic:'user',s:1.9,h:30,b:[tl('review')]}),blk('ck',...at(11,-14),'yellow',tl('checks'),{ic:'shield',s:1.9,h:30,b:[tl('automatic'),'ok']}),blk('dp',...at(23,-14),'green',tl('deploy'),{ic:'loop',s:1.9,h:30,b:['pipeline','ok']})],f:[['g','pr',1],['pr','ck',1],['ck','dp',1]]})},
+{k:'solucao',s:()=>({e:[blk('rp',...at(1,-14),'grey',tl('repository'),{ic:'log',s:2,h:32,b:['policies/']}),RX.t('f1','up',tl('jsonPolicies'),'violet','pol',['scp · rcp · declar.']),RX.t('f2','mid',tl('whereAttached'),'blue','org',['Root · OU · '+tl('account')]),RX.t('f3','dn',tl('tests'),'green','shield',[tl('expectedResults'),'ok'])],f:[['rp','f1',1],['rp','f2',1],['rp','f3',1]]})},
+{k:'solucao',cmd:'aws accessanalyzer validate-policy --policy-type SERVICE_CONTROL_POLICY --policy-document file://deny-regions.json',s:()=>({e:[blk('sc',...at(-7,-14),'violet','SCP',{ic:'pol',s:2,h:30}),blk('va',...at(9,-14),'green','ValidatePolicy',{ic:'shield',s:2,h:32,b:['SERVICE_CONTROL_POLICY','ok']}),RX.t('v1','up','ERROR','red','deny',[tl('notFunctional'),'bad']),RX.t('v2','mid','SECURITY_WARNING','yellow','shield',[tl('tooPermissive')]),RX.t('v3','dn','WARNING · SUGGESTION','blue','log',[tl('bestPractices')])],f:[['sc','va',1],['va','v1',1,'bad'],['va','v2',1],['va','v3',1]]})},
+{k:'conceito',s:()=>({e:[blk('ck',...at(1,-14),'yellow',tl('customChecks'),{ic:'shield',s:2,h:32}),RX.t('k1','up','CheckNoNewAccess','green','key',[tl('identityResource'),'ok']),RX.t('k2','mid','SCP · RCP','red','pol',[tl('notSupported'),'bad']),RX.t('k3','dn',tl('yourReviewer'),'green','gauge',[tl('ownRules'),'ok'])],f:[['ck','k1',1],['ck','k2',1,'bad'],['ck','k3',1]]})},
+{k:'solucao',s:()=>({e:[blk('cf',...at(1,-14),'yellow','CloudFormation',{ic:'box',s:2,h:32,b:['AWS::Organizations::Policy','ok']}),RX.t('t1','up','Root','violet','org',['TargetIds']),RX.t('t2','mid','OU Workloads','violet','ou',['TargetIds']),RX.t('t3','dn',tl('account'),'blue','acct',['TargetIds'])],f:[['cf','t1',1],['cf','t2',1],['cf','t3',1]]})},
+{k:'solucao',s:()=>({e:[blk('a',...at(-13,-14),'yellow','Policy Staging',{ic:'ou',s:1.9,h:30,b:['1','ok']}),blk('b',...at(-1,-14),'orange','Sandbox',{ic:'ou',s:1.9,h:30,b:['2','ok']}),blk('c',...at(11,-14),'green','Workloads · Test',{ic:'ou',s:1.9,h:30,b:['3','ok']}),blk('d',...at(23,-14),'green','Workloads · Prod',{ic:'ou',s:1.9,h:30,b:['4','ok']})],f:[['a','b',1],['b','c',1],['c','d',1]]})},
+{k:'conceito',s:()=>({e:[blk('ct',...at(-5,-14),'yellow','CloudTrail',{ic:'log',s:2,h:32,b:['AccessDenied','bad']}),blk('ms',...at(11,-14),'violet',tl('errorMessage'),{ic:'pol',s:2,h:32,b:['explicit deny in a service control policy']}),RX.t('m1','up',tl('scpArn'),'green','pol',['p-…','ok']),RX.t('m2','dn',tl('implicitScp'),'yellow','lock',[tl('missingAllow')])],f:[['ct','ms',1,'bad'],['ms','m1',1],['ms','m2',1]]})},
+{k:'tradeoff',s:()=>({e:[blk('cn',...at(-9,-14),'red',tl('consoleChange'),{ic:'user',s:2,h:30,b:['!','bad']}),blk('rp',...at(7,-14),'grey',tl('repository'),{ic:'log',s:2,h:32,b:[tl('outdated'),'bad']}),RX.t('d1','up',tl('detectChanges'),'yellow','gauge',['CloudTrail · EventBridge']),RX.t('d2','dn','Control Tower','grey','shield',[tl('ctManaged')])],f:[['cn','rp',1,'bad'],['rp','d1',1],['rp','d2',1]]})},
+{k:'resumo',s:()=>({e:[blk('gr',...at(13,-14),'violet',tl('policyAsCode'),{ic:'pol',s:2,h:32}),blk('p1',...at(1,-26),'grey','Git · pull request',{ic:'log',s:1.8,h:28,b:[tl('review'),'ok']}),blk('p2',...at(1,-2),'green','ValidatePolicy',{ic:'shield',s:1.8,h:28,b:['+ '+tl('yourReviewer'),'ok']}),blk('p3',...at(25,-26),'yellow','CloudFormation',{ic:'box',s:1.8,h:28,b:[tl('deploy'),'ok']}),blk('p4',...at(25,-2),'green',tl('gradualRollout'),{ic:'ou',s:1.8,h:28,b:['Policy Staging → Prod','ok']})],f:[['gr','p1',1],['gr','p2',1],['gr','p3',1],['gr','p4',1]]})}
+]},
+
 /* ---------- Lección 14: gobierno de costos ---------- */
-costos:{min:13,lvl:'int',mod:7,steps:[
+costos:{min:13,lvl:'int',mod:8,steps:[
 {k:'contexto',s:()=>({e:[G.root(),G.ou(),G.acc([tl('gpuOn'),'bad'],'dev'),RX.t('who','up',tl('whoSpent'),'yellow','user',['?','bad']),RX.t('bill','mid',tl('bill'),'red','gauge',[tl('surprise'),'bad']),RX.t('when','dn',tl('whenKnow'),'yellow','cal',[tl('endOfMonth'),'bad'])],f:[['gr','go',1],['go','ga',1],['ga','who',1,'bad'],['ga','bill',1,'bad'],['ga','when',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('a1',...at(-11,-26),'blue','dev',{ic:'acct',s:1.8,h:28}),blk('a2',...at(-11,-14),'blue','prod',{ic:'acct',s:1.8,h:28}),blk('a3',...at(-11,-2),'blue','ml',{ic:'acct',s:1.8,h:28}),blk('cb',...at(7,-14),'violet',tl('consBilling'),{ic:'gauge',s:2,h:32,b:[tl('combinedUsage'),'ok']}),blk('pay',...at(25,-14),'orange',tl('mgmt'),{ic:'acct',s:2,h:30,b:[tl('oneBill'),'ok']})],f:[['a1','cb',1],['a2','cb',1],['a3','cb',1],['cb','pay',1]]})},
 {k:'conceito',s:()=>({e:[blk('sp',...at(1,-14),'green','prod',{ic:'acct',s:2,h:32,b:['Savings Plan','ok']}),RX.t('s1','up','dev','blue','acct',[tl('shared'),'ok']),RX.t('s2','mid','ml','blue','acct',[tl('shared'),'ok']),RX.t('s3','dn','audit','grey','acct',[tl('sharingOff'),'bad'])],f:[['sp','s1',1],['sp','s2',1],['sp','s3',1,'bad']]})},
@@ -331,7 +358,7 @@ costos:{min:13,lvl:'int',mod:7,steps:[
 ]},
 
 /* ---------- Lección 15: controles detectivos y auditoría continua ---------- */
-detectivos:{min:13,lvl:'int',mod:7,steps:[
+detectivos:{min:13,lvl:'int',mod:8,steps:[
 {k:'contexto',s:()=>({e:[G.root(['SCP','ok']),G.ou(),G.acc(),RX.t('pb','up',tl('publicBucket'),'red','db',[tl('unseen'),'bad']),RX.t('sg','mid','SSH 0.0.0.0/0','red','lock',[tl('unseen'),'bad']),RX.t('ch','dn',tl('whoChanged'),'yellow','user',['?','bad'])],f:[['gr','go',1],['go','ga',1],['ga','pb',1,'bad'],['ga','sg',1,'bad'],['ga','ch',1,'bad']]})},
 {k:'conceito',s:()=>({e:[blk('gr',...at(13,-14),'blue',tl('account'),{ic:'acct',s:2,h:32}),blk('p1',...at(1,-26),'yellow','CloudTrail',{ic:'log',s:1.8,h:28,b:[tl('whoDidWhat')]}),blk('p2',...at(1,-2),'green','AWS Config',{ic:'pol',s:1.8,h:28,b:[tl('howConfigured')]}),blk('p3',...at(25,-26),'blue','Security Hub CSPM',{ic:'shield',s:1.8,h:28,b:[tl('vsStandards')]}),blk('p4',...at(25,-2),'violet','GuardDuty',{ic:'shield',s:1.8,h:28,b:[tl('threats')]})],f:[['gr','p1',1],['gr','p2',1],['gr','p3',1],['gr','p4',1]]})},
 {k:'solucao',cmd:'aws cloudtrail create-trail --name org-trail --s3-bucket-name log-archive-trail --is-organization-trail --is-multi-region-trail',s:()=>({e:[blk('a1',...at(-11,-26),'blue','dev',{ic:'acct',s:1.8,h:28,b:[tl('readOnly')]}),blk('a2',...at(-11,-14),'blue','prod',{ic:'acct',s:1.8,h:28,b:[tl('readOnly')]}),blk('a3',...at(-11,-2),'orange',tl('mgmt'),{ic:'acct',s:1.8,h:28}),blk('tr',...at(7,-14),'yellow','organization trail',{ic:'log',s:2,h:32,b:[tl('multiRegion'),'ok']}),blk('la',...at(25,-14),'green','Log Archive',{ic:'db',s:2,h:32,b:['S3','ok']})],f:[['a1','tr',1],['a2','tr',1],['a3','tr',1],['tr','la',1]]})},
@@ -345,7 +372,7 @@ detectivos:{min:13,lvl:'int',mod:7,steps:[
 ]},
 
 /* ---------- Lección 13: casos reales de punta a punta ---------- */
-casos:{min:14,lvl:'adv',mod:8,steps:[
+casos:{min:14,lvl:'adv',mod:9,steps:[
 {k:'contexto',s:()=>({e:[MGMT([tl('day1'),'ok']),ROOT(),...ORG({})],l:[['mgmt','root'],...ROOTL()],f:[['mgmt','root',2]]})},
 {k:'solucao',s:()=>({e:[G.root([tl('baseline'),'ok']),G.ou(),G.acc(),RX.t('a','up','SCP','violet','shield',[tl('regionsProtect'),'ok']),RX.t('b','mid','RCP','yellow','shield',['PrincipalOrgID','ok']),RX.t('c','dn',tl('declar'),'green','pol',['IMDSv2 · S3 BPA','ok'])],f:[['gr','go',1],['go','ga',1],['ga','a',1],['ga','b',1],['ga','c',1]]})},
 {k:'contexto',s:()=>({e:[RX.atk([tl('keyOnGit'),'bad']),G.root(['SCP','bad']),G.ou(),G.acc(),RX.t('gp','up','p5.48xlarge','red','srv',['Deny','bad']),RX.t('rg','mid','ap-east-1','red','region',['Deny','bad']),RX.t('ex','dn',tl('foreignBucket'),'red','db',['Deny','bad'])],f:[...RXC('atk'),['ga','gp',1,'bad'],['ga','rg',1,'bad'],['ga','ex',1,'bad']]})},
@@ -356,4 +383,4 @@ casos:{min:14,lvl:'adv',mod:8,steps:[
 {k:'resumo',s:()=>({e:[G.mg(['Organizations · billing','ok']),G.root([tl('baseline'),'ok']),G.ou(),G.acc(['✓','ok']),RX.t('a','up',tl('detect'),'blue','shield',['GuardDuty · Security Hub','ok']),RX.t('b','mid',tl('prevent'),'violet','lock',['SCP · RCP · declar.','ok']),RX.t('c','dn',tl('recover'),'green','db',['Backup · break-glass','ok'])],f:[['gr','go',1],['go','ga',1],['ga','a',1],['ga','b',1],['ga','c',1],['mg','gr',1]]})}
 ]}
 };};
-window.LESSON_ORDER=['org','scp','rcp','recetas','declarativas','backupia','controltower','identidad','delegado','perimetro','segcentral','operativas','ous','cuentas','observabilidad','red','iamataques','iamsesiones','iamminimo','costos','detectivos','casos'];
+window.LESSON_ORDER=['nube','org','scp','rcp','recetas','politicascodigo','declarativas','backupia','controltower','identidad','delegado','perimetro','segcentral','operativas','ous','cuentas','observabilidad','red','iamataques','iamsesiones','iamminimo','costos','detectivos','casos'];

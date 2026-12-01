@@ -91,3 +91,20 @@ test('diseñador de landing zone: las respuestas cambian la propuesta y se prueb
   await expect(page.locator('#check .simov')).toContainText('DenyOtherRegions (us-east-1, sa-east-1)');
   expect(errors).toEqual([]);
 });
+
+test('revisor de SCP: detecta errores, corrige con el ejemplo bueno y lo prueba en el simulador', async ({ page }) => {
+  const errors = await open(page, 'sim/revisor');
+  await expect(page.locator('#title')).toHaveText('Revisor de SCP');
+  await expect(page.locator('#check .rvl.err')).toContainText('Principal');
+  await expect(page.locator('#check .rvl.warn')).toContainText('aws:ViaAWSService');
+  await page.locator('button[data-a="rvgood"]').click();
+  await expect(page.locator('#check .rvl.err')).toHaveCount(0);
+  await expect(page.locator('#check .rvl.warn')).toHaveCount(0);
+  await page.locator('textarea[data-rv]').fill('{ roto');
+  await expect(page.locator('#check .rvl.err')).toContainText('JSON');
+  await page.locator('button[data-a="rvgood"]').click();
+  await page.locator('button[data-a="rvsim"]').click();
+  await expect(page.locator('#check .simov')).toContainText('MiSCP');
+  expect(await page.evaluate(() => window.__audit())).toEqual([]);
+  expect(errors).toEqual([]);
+});

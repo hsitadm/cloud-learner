@@ -5,13 +5,19 @@ Verificado contra la documentación oficial el 30/11/2026:
 [EnablePolicyType (API)](https://docs.aws.amazon.com/organizations/latest/APIReference/API_EnablePolicyType.html).
 La fuente de verdad del estado de cada tema es [`sources/catalog.json`](../sources/catalog.json); este documento explica el orden y el enfoque.
 
-## Módulo 01 · Fundamentos de AWS Organizations
+## Módulo 01 · Antes de empezar
+
+| Lección | Estado | Qué enseña |
+|---|---|---|
+| `nube` La nube en 10 ideas | ✅ | De dónde viene el curso (experiencia de gestionar múltiples organizaciones, verificada con la documentación), la nube como API, la cuenta como frontera, regiones y AZ, responsabilidad compartida, identidades, cómo se evalúan las políticas, de una cuenta a una organización, los primeros errores y el mapa del curso |
+
+## Módulo 02 · Fundamentos de AWS Organizations
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
 | `org` La organización: root, OUs y cuentas | ✅ | Cuenta de administración, Root, OUs, all features, las dos familias de políticas, herencia, la excepción de la cuenta de administración |
 
-## Módulo 02 · Políticas de autorización
+## Módulo 03 · Políticas de autorización
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
@@ -19,13 +25,14 @@ La fuente de verdad del estado de cada tema es [`sources/catalog.json`](../sourc
 | `rcp` RCP: el techo de los recursos | ✅ | RCPFullAWSAccess, solo Deny, perímetro de datos con `aws:PrincipalOrgID`, HTTPS obligatorio, servicios soportados, SCP vs RCP |
 | `perimetro` Perímetro de datos | ✅ | Tres fugas, identidades/recursos/redes de confianza, matriz SCP·RCP·VPC endpoint, `aws:PrincipalOrgID`, `aws:ResourceOrgID`, `aws:SourceVpc`/`aws:VpceOrgID`, excepciones con `aws:PrincipalIsAWSService` ([aws-samples/data-perimeter-policy-examples](https://github.com/aws-samples/data-perimeter-policy-examples)) |
 
-## Módulo 03 · SCP en la práctica
+## Módulo 04 · SCP en la práctica
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
+| `politicascodigo` Políticas como código | ✅ | El riesgo de editar SCP a mano, flujo Git → revisión → chequeos → despliegue, ValidatePolicy con `SERVICE_CONTROL_POLICY`, lo que CheckNoNewAccess no cubre, `AWS::Organizations::Policy`, despliegue gradual, mensajes de denegación por SCP, drift y las SCP de Control Tower |
 | `recetas` SCP en la práctica: recetas y riesgos | ✅ | Incidente de llave expuesta; recetas del repositorio oficial [aws-samples/service-control-policy-examples](https://github.com/aws-samples/service-control-policy-examples): regiones (con servicios globales y variante CRIS), tipos de instancia por OU, sin llaves de IAM de larga duración, modelos aprobados de Bedrock y llaves de API LONG_TERM, proteger la organización y la seguridad; cómo desplegar sin bloquearse |
 
-## Módulo 04 · Políticas declarativas
+## Módulo 05 · Políticas declarativas
 
 Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove` y `@@operators_allowed_for_child_policies`. Afectan también a la cuenta de administración y a los service-linked roles. Al despegarlas, el atributo vuelve a su estado anterior.
 
@@ -37,7 +44,7 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 | `operativas` S3, actualizaciones y chat | ✅ | `S3_POLICY` (Block Public Access y restauración al despegar), `UPGRADE_ROLLOUT_POLICY` (First/Second/Last en Aurora y RDS), `CHATBOT_POLICY` (apps, workspaces, canales, roles) |
 | `NETWORK_SECURITY_DIRECTOR_POLICY` | Retirado | La documentación dice que la política ya no está disponible, aunque sigue en la API; se explica en `operativas` |
 
-## Módulo 05 · Landing zone e identidad
+## Módulo 06 · Landing zone e identidad
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
@@ -45,7 +52,7 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 | `identidad` IAM Identity Center y acceso root centralizado | ✅ | Permission sets y asignaciones, credenciales temporales, borrar credenciales root de las cuentas miembro, tareas privilegiadas con `sts:AssumeRoot` |
 | `delegado` Administrador delegado | ✅ | Por qué vaciar la cuenta de administración, delegación de políticas (`put-resource-policy`) vs. administrador delegado de servicios, AttachPolicy aparte, permisos de solo lectura, las SCP sí aplican |
 
-## Módulo 06 · Diseño de la landing zone
+## Módulo 07 · Diseño de la landing zone
 
 Basado en la guía de AWS [Organizing Your AWS Environment Using Multiple Accounts](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html).
 
@@ -56,7 +63,7 @@ Basado en la guía de AWS [Organizing Your AWS Environment Using Multiple Accoun
 | `observabilidad` Observabilidad centralizada | ✅ | Monitoring vs. Log Archive, CloudWatch cross-account observability (sink, links, tipos de datos), centralización de CloudWatch Logs, protección de Log Archive, S3 Object Lock, Security Lake, costos y soberanía |
 | `red` Red centralizada | ✅ | Cuenta Network como hub, IPAM delegado (y por qué no con register-delegated-administrator), Transit Gateway compartido con tablas por ambiente, salida centralizada con NAT y su costo, inspección con Network Firewall por zonas, VPC compartidas, SCP contra la conectividad pública |
 
-## Módulo 07 · IAM: la puerta de entrada
+## Módulo 08 · IAM: la puerta de entrada
 
 Enfocado en lo que pasa de verdad: cómo entran los atacantes y qué control cierra cada puerta, con evidencia publicada por AWS (por ejemplo, la política `AWSCompromisedKeyQuarantineV3`) y las SCP del repositorio oficial de ejemplos.
 
@@ -66,14 +73,14 @@ Enfocado en lo que pasa de verdad: cómo entran los atacantes y qué control cie
 | `iamsesiones` Dónde y cuánto | ✅ | `aws:SourceIp` y sus trampas, SCP oficiales de red para usuarios IAM y para Identity Center, Console Private Access, duración de sesiones, SCP de `aws login` (5 días), revocar sesiones, qué rompe el filtrado por red |
 | `iamminimo` Mínimo privilegio en la práctica | ✅ | Permission boundaries, delegar la creación de roles con `iam:PermissionsBoundary`, PassRole con `iam:PassedToService`, ABAC, Access Analyzer (acceso sin usar, externo, validación) |
 
-## Módulo 08 · Costos y detección
+## Módulo 09 · Costos y detección
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
 | `costos` Gobierno de costos | ✅ | Facturación consolidada, compartir RI y Savings Plans (abierto, priorizado, restringido), etiquetas de asignación de costos (activación y backfill), Cost Categories, AWS Budgets con pronóstico, acciones de presupuesto (SCP, IAM, detener EC2/RDS), Cost Anomaly Detection, y por qué avisar no es detener |
 | `detectivos` Controles detectivos | ✅ | Trail de organización en Log Archive, AWS Config (recorder y reglas), reglas de organización con `PutOrganizationConfigRule`, conformance packs, agregador, remediación con SSM Automation; Audit Manager en mantenimiento desde el 30/04/2026 |
 
-## Módulo 09 · Casos reales
+## Módulo 10 · Casos reales
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
@@ -92,3 +99,7 @@ Modo **herencia declarativa** (`#sim/merge`): escribes las políticas del Root, 
 ## Diseñador de landing zone (`#sim/diseno`)
 
 Respondes el tamaño de la empresa, los equipos, si hay datos regulados, experimentación, centro de datos, CI/CD, adquisiciones y regiones. Propone las OUs (con el porqué de cada una), las cuentas y qué servicio se delega a cada una, las políticas base con enlace a la lección que las explica, y tres fases para empezar. Con un botón, las SCP y RCP base pasan al simulador. Reglas: `js/sim/designer.js`, basadas en la guía [Organizing Your AWS Environment Using Multiple Accounts](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html).
+
+## Revisor de SCP (`#sim/revisor`)
+
+Pegas una SCP y revisa la sintaxis (Version, Principal y NotPrincipal no soportados, Action/NotAction, operadores), el tamaño frente al máximo de 10.240 caracteres (sin espacios, como la consola, y con espacios, como la CLI) y los errores frecuentes al operar SCP: Deny de `*` sin condición, Deny sin excepción para un rol de emergencia, bloqueo de regiones con `Action: "*"` que rompe los servicios globales y filtro por `aws:SourceIp` sin `aws:ViaAWSService`. La SCP se puede probar en el simulador. Motor: `js/sim/reviewer.js`.

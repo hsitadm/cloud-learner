@@ -508,3 +508,8 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
 @media(max-width:860px){.simmode .main{display:contents}.simmode .main>.stage{order:1}.simmode .app>.panel{order:2}.simmode .main>.trk{order:3}.simmode .main>.check{order:4}}
 /* Diseñador de landing zone */
 .dzt td{vertical-align:top}.dzt td small{color:var(--muted)}.dzw{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.55}.dzw small{color:var(--muted)}
+/* Revisor de SCP */
+.rvl{margin:6px 0;padding-left:20px;font-size:13.5px;line-height:1.55}.rvl li{margin:4px 0}
+.rvl.err li::marker{content:'✗  ';color:var(--redink)}.rvl.err li{color:var(--redink)}
+.rvl.warn li::marker{content:'⚠  '}.rvl.ok li::marker{content:'✓  ';color:var(--green3)}.rvl.info li{color:var(--muted)}
+#step textarea[data-rv]{font:12px/1.45 "JetBrains Mono",monospace;border:1.5px solid var(--line2);border-radius:9px;background:var(--card);color:inherit;padding:8px;resize:vertical;tab-size:2}
