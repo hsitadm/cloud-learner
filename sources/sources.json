@@ -353,6 +353,150 @@
           "lessons": [
             "casos"
           ]
+        },
+        {
+          "id": "billing-consolidated",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "billing-ri-sp-sharing",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "billing-cost-allocation-tags",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "billing-activate-tags",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "billing-tag-backfill",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-allocation-backfill.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "billing-cost-categories",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "budgets-managing",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "budgets-actions",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "cost-anomaly-detection",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "cost-anomaly-getting-started",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html",
+          "lessons": [
+            "costos"
+          ]
+        },
+        {
+          "id": "cloudtrail-org-trail",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html",
+          "lessons": [
+            "detectivos"
+          ]
+        },
+        {
+          "id": "config-aggregator",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html",
+          "lessons": [
+            "detectivos"
+          ]
+        },
+        {
+          "id": "config-org-rules",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/config-rule-multi-account-deployment.html",
+          "lessons": [
+            "detectivos"
+          ]
+        },
+        {
+          "id": "config-org-conformance-packs",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-pack-organization-apis.html",
+          "lessons": [
+            "detectivos"
+          ]
+        },
+        {
+          "id": "config-conformance-packs",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html",
+          "lessons": [
+            "detectivos"
+          ]
+        },
+        {
+          "id": "config-remediation",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html",
+          "lessons": [
+            "detectivos"
+          ]
+        },
+        {
+          "id": "config-restricted-ssh",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/restricted-ssh.html",
+          "lessons": [
+            "detectivos"
+          ]
+        },
+        {
+          "id": "audit-manager-availability",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html",
+          "lessons": [
+            "detectivos"
+          ]
         }
       ]
     }

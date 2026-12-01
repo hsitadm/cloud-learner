@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gobierno de costos: quién gasta, avisar a tiempo y actuar — Cloud Learner</title>
+<meta name="description" content="Cómo usar la organización para pagar una sola factura, repartir los costos por equipo, avisar antes de pasarse y detectar gastos raros. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/costos/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/costos/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/costos/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Gobierno de costos: quién gasta, avisar a tiempo y actuar">
+<meta property="og:description" content="Cómo usar la organización para pagar una sola factura, repartir los costos por equipo, avisar antes de pasarse y detectar gastos raros.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/costos/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gobierno de costos: quién gasta, avisar a tiempo y actuar">
+<meta name="twitter:description" content="Cómo usar la organización para pagar una sola factura, repartir los costos por equipo, avisar antes de pasarse y detectar gastos raros.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Gobierno de costos: quién gasta, avisar a tiempo y actuar","description":"Cómo usar la organización para pagar una sola factura, repartir los costos por equipo, avisar antes de pasarse y detectar gastos raros.","url":"https://hsitadm.github.io/cloud-learner/leccion/costos/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Costos y detección · <a href="../../en/lesson/costos/" hreflang="en">English version</a></p>
+<h1>Gobierno de costos: quién gasta, avisar a tiempo y actuar</h1>
+<p class="lede">Cómo usar la organización para pagar una sola factura, repartir los costos por equipo, avisar antes de pasarse y detectar gastos raros.</p>
+<p class="chips"><span>13 min</span><span>Intermedio</span><span>10 pasos</span></p>
+<a class="cta" href="../../?lang=es#costos-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver qué da la facturación consolidada</li><li>Repartir costos con etiquetas y categorías</li><li>Crear presupuestos con alertas y acciones</li><li>Detectar gastos anómalos</li><li>Saber por qué no son un límite en tiempo real</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Una factura que nadie esperaba</h3>
+<p>Alguien dejó una instancia con GPU encendida en dev todo el mes. La factura llega alta, nadie sabe de qué equipo era y finanzas pregunta cuánto gastó cada uno.</p>
+<p>El gobierno de costos responde tres preguntas: quién gasta, cómo enterarse a tiempo y qué hacer automáticamente.</p>
+<p class="nt warn"><b>Atención:</b> Si te enteras a fin de mes, ya pagaste el mes entero.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Facturación consolidada</h3>
+<p>En una organización, la cuenta de administración paga los cargos de todas las cuentas miembro: una sola factura, sin costo extra.</p>
+<p>Además combina el uso de todas las cuentas: los descuentos por volumen, las Reserved Instances y los Savings Plans se comparten. Las facturas de las cuentas miembro son solo informativas.</p>
+<p class="nt key"><b>Idea clave:</b> Si una cuenta sale de la organización, ya no ve los datos de Cost Explorer de cuando estaba adentro. La cuenta de administración sí los conserva.</p></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>Compartir Reserved Instances y Savings Plans</h3>
+<p>La cuenta de administración decide cómo se comparten los descuentos. Los modos son tres. Para toda la organización (abierto): el descuento se aplica primero a la cuenta dueña y lo que sobra va a las demás. Priorizado: primero va a un grupo definido y después al resto. Restringido: solo al grupo, aunque sobre capacidad.</p>
+<p>Para que el descuento pase, la cuenta dueña y la que lo recibe tienen que tener el compartir activado.</p>
+
+<table><thead><tr><th>Modo</th><th>A quién llega lo que sobra</th></tr></thead><tbody><tr><td>Abierto</td><td>A todas las cuentas con compartir activado</td></tr><tr><td>Priorizado</td><td>Primero al grupo, después al resto</td></tr><tr><td>Restringido</td><td>Solo al grupo</td></tr></tbody></table></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Etiquetas de asignación de costos: quién gastó qué</h3>
+<p>Para ver los costos por equipo o proyecto, etiqueta los recursos (por ejemplo, team=pagos) y activa esa clave como etiqueta de asignación de costos. Solo la cuenta de administración tiene acceso a esa pantalla en una organización.</p>
+<p>Una clave nueva puede tardar hasta 24 horas en aparecer para activarse, y hasta 24 horas más en activarse. Con backfill puedes aplicarla hacia atrás, hasta 12 meses, siempre que los recursos ya tuvieran la etiqueta.</p>
+<p class="nt key"><b>Idea clave:</b> Las tag policies de la lección de declarativas aseguran que todos escriban la etiqueta igual: team=pagos, no Team=Pagos.</p></section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Cost Categories: los costos con la forma de tu empresa</h3>
+<p>Con Cost Categories creas reglas que agrupan los costos: por ejemplo, las cuentas 1 a 3 son Team1 y las 4 y 5 son Team2. Las reglas pueden usar cuentas, etiquetas, servicios y otras dimensiones.</p>
+<p>Puedes armar jerarquías: una categoría BusinessUnit que junta a Team1 y Team2. Las categorías aparecen en Cost Explorer, AWS Budgets, el informe de costo y uso (CUR) y Cost Anomaly Detection.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Solución</span>AWS Budgets: avisar antes de pasarse</h3>
+<p>Un presupuesto puede ser de costo, de uso, o de utilización y cobertura de Reserved Instances y Savings Plans. Por ejemplo: dev, 1.000 dólares al mes.</p>
+<p>Las alertas pueden ser por gasto real o por pronóstico, y llegan por email o por un tema de Amazon SNS. El pronóstico avisa antes de que pase.</p>
+<p class="nt key"><b>Idea clave:</b> Los datos de AWS Budgets se actualizan hasta tres veces al día.</p></section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Acciones de presupuesto: actuar solo</h3>
+<p>Al llegar a un umbral, el presupuesto puede ejecutar una acción, automática o después de tu aprobación: aplicar una política de IAM, aplicar una SCP, o detener instancias de EC2 o RDS.</p>
+<p>Desde la cuenta de administración puedes aplicar una SCP a otra cuenta, pero no detener instancias de EC2 o RDS de otra cuenta.</p>
+<p class="nt warn"><b>Atención:</b> Una SCP aplicada por un presupuesto afecta a toda la cuenta. Usa aprobación manual hasta confiar en el umbral.</p></section>
+<section class="st"><h3><span>Paso 8 · Solución</span>Cost Anomaly Detection: gastos raros</h3>
+<p>Cost Anomaly Detection usa aprendizaje automático para encontrar gastos fuera de lo normal, considerando la estacionalidad y el crecimiento. Corre unas tres veces al día y usa los datos de Cost Explorer, que tienen hasta 24 horas de atraso.</p>
+<p>Los monitores administrados por AWS incluyen solos las cuentas, etiquetas o categorías nuevas. Los monitores por cuenta, etiqueta o categoría se crean en la cuenta de administración. Las alertas pueden ser individuales (por SNS, que puede llegar a Slack) o resúmenes diarios o semanales por email.</p>
+<p class="nt key"><b>Idea clave:</b> Un servicio nuevo necesita 10 días de historia antes de detectar anomalías en él.</p></section>
+<section class="st"><h3><span>Paso 9 · Trade-off</span>Trade-off: avisar no es detener</h3>
+<p>AWS Budgets se actualiza hasta tres veces al día y Cost Anomaly Detection puede tardar hasta 24 horas. Una instancia muy cara puede correr horas antes de que algo reaccione.</p>
+<p>Por eso los costos se gobiernan en dos capas: prevenir con SCP (tipos de instancia, regiones, como en la lección de recetas) y detectar con presupuestos y anomalías.</p>
+<p class="nt warn"><b>Atención:</b> Ningún presupuesto es un tope en tiempo real.</p></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: el ciclo de costos</h3>
+<p>Una factura, costos repartidos, avisos antes de pasarse, acciones automáticas y detección de lo raro, con SCP para lo que nunca debe pasar.</p>
+
+<table><thead><tr><th>Pregunta</th><th>Herramienta</th></tr></thead><tbody><tr><td>¿Quién paga?</td><td>Facturación consolidada</td></tr><tr><td>¿Quién gastó qué?</td><td>Etiquetas de costos y Cost Categories</td></tr><tr><td>¿Nos vamos a pasar?</td><td>AWS Budgets con pronóstico</td></tr><tr><td>¿Qué hacemos si pasa?</td><td>Acciones de presupuesto</td></tr><tr><td>¿Hay algo raro?</td><td>Cost Anomaly Detection</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#costos-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/operativas/" rel="prev">Lección anterior: S3, actualizaciones y chat: políticas operativas</a><a href="../../leccion/detectivos/" rel="next">Siguiente lección: Controles detectivos: ver, auditar y corregir</a></nav>
+</main>
+</body>
+</html>

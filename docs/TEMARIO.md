@@ -45,7 +45,14 @@ Se combinan en una **política efectiva** con `@@assign`, `@@append`, `@@remove`
 | `identidad` IAM Identity Center y acceso root centralizado | ✅ | Permission sets y asignaciones, credenciales temporales, borrar credenciales root de las cuentas miembro, tareas privilegiadas con `sts:AssumeRoot` |
 | `delegado` Administrador delegado | ✅ | Por qué vaciar la cuenta de administración, delegación de políticas (`put-resource-policy`) vs. administrador delegado de servicios, AttachPolicy aparte, permisos de solo lectura, las SCP sí aplican |
 
-## Módulo 06 · Casos reales
+## Módulo 06 · Costos y detección
+
+| Lección | Estado | Qué enseña |
+|---|---|---|
+| `costos` Gobierno de costos | ✅ | Facturación consolidada, compartir RI y Savings Plans (abierto, priorizado, restringido), etiquetas de asignación de costos (activación y backfill), Cost Categories, AWS Budgets con pronóstico, acciones de presupuesto (SCP, IAM, detener EC2/RDS), Cost Anomaly Detection, y por qué avisar no es detener |
+| `detectivos` Controles detectivos | ✅ | Trail de organización en Log Archive, AWS Config (recorder y reglas), reglas de organización con `PutOrganizationConfigRule`, conformance packs, agregador, remediación con SSM Automation; Audit Manager en mantenimiento desde el 30/04/2026 |
+
+## Módulo 07 · Casos reales
 
 | Lección | Estado | Qué enseña |
 |---|---|---|

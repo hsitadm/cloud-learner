@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-30",
+  "checked": "2026-12-01",
   "sources": {
     "orgs-policy-types-api": {
       "items": [
@@ -125,8 +125,8 @@
       "chars": 1043
     },
     "scp-example-bedrock": {
-      "hash": "94fcf7457a6c7297",
-      "chars": 7144
+      "hash": "1b0a6b213aa1dee7",
+      "chars": 9190
     },
     "scp-example-iam": {
       "hash": "ee531de7253a9902",
@@ -251,6 +251,78 @@
     "api-describe-effective-policy": {
       "hash": "42c459b1d6d42bf0",
       "chars": 18994
+    },
+    "billing-consolidated": {
+      "hash": "01b0df466152792d",
+      "chars": 2978
+    },
+    "billing-ri-sp-sharing": {
+      "hash": "f376542404465620",
+      "chars": 10697
+    },
+    "billing-cost-allocation-tags": {
+      "hash": "8b3d4501495c6695",
+      "chars": 4961
+    },
+    "billing-activate-tags": {
+      "hash": "aa1b20090a6e0dcf",
+      "chars": 2748
+    },
+    "billing-tag-backfill": {
+      "hash": "bc8902afbaa470bf",
+      "chars": 2828
+    },
+    "billing-cost-categories": {
+      "hash": "10fcfe10caa4f7e3",
+      "chars": 10876
+    },
+    "budgets-managing": {
+      "hash": "454ea6dcf4965c3c",
+      "chars": 5795
+    },
+    "budgets-actions": {
+      "hash": "23c4807e2e423f0e",
+      "chars": 1931
+    },
+    "cost-anomaly-detection": {
+      "hash": "541c63fc9d62763b",
+      "chars": 3803
+    },
+    "cost-anomaly-getting-started": {
+      "hash": "460897e0ee4a02f1",
+      "chars": 22244
+    },
+    "cloudtrail-org-trail": {
+      "hash": "94ed6c9e8c990181",
+      "chars": 10158
+    },
+    "config-aggregator": {
+      "hash": "70be2941ef232e5a",
+      "chars": 5740
+    },
+    "config-org-rules": {
+      "hash": "e0b5a1be161cbf8b",
+      "chars": 7686
+    },
+    "config-org-conformance-packs": {
+      "hash": "3f927492ea1c8306",
+      "chars": 7805
+    },
+    "config-conformance-packs": {
+      "hash": "7fde420ddb8a190c",
+      "chars": 7608
+    },
+    "config-remediation": {
+      "hash": "77320961a2b4da37",
+      "chars": 3668
+    },
+    "config-restricted-ssh": {
+      "hash": "2740317852ae33ce",
+      "chars": 1363
+    },
+    "audit-manager-availability": {
+      "hash": "45c054ebc27725d6",
+      "chars": 18459
     }
   }
 }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost governance: who spends, early warning and action — Cloud Learner</title>
+<meta name="description" content="How to use the organization to pay one bill, split costs by team, get warned before overspending and detect unusual spend. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/costos/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/costos/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/costos/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Cost governance: who spends, early warning and action">
+<meta property="og:description" content="How to use the organization to pay one bill, split costs by team, get warned before overspending and detect unusual spend.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/costos/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cost governance: who spends, early warning and action">
+<meta name="twitter:description" content="How to use the organization to pay one bill, split costs by team, get warned before overspending and detect unusual spend.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cost governance: who spends, early warning and action","description":"How to use the organization to pay one bill, split costs by team, get warned before overspending and detect unusual spend.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/costos/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Cost and detection · <a href="../../../leccion/costos/" hreflang="es">Versión en español</a></p>
+<h1>Cost governance: who spends, early warning and action</h1>
+<p class="lede">How to use the organization to pay one bill, split costs by team, get warned before overspending and detect unusual spend.</p>
+<p class="chips"><span>13 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#costos-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See what consolidated billing gives you</li><li>Split costs with tags and categories</li><li>Create budgets with alerts and actions</li><li>Detect anomalous spend</li><li>Know why they are not a real-time limit</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>A bill nobody expected</h3>
+<p>Someone left a GPU instance running in dev all month. The bill comes in high, nobody knows which team it belonged to, and finance asks how much each team spent.</p>
+<p>Cost governance answers three questions: who spends, how to find out in time, and what to do automatically.</p>
+<p class="nt warn"><b>Watch out:</b> If you find out at month end, you already paid for the whole month.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Consolidated billing</h3>
+<p>In an organization, the management account pays the charges of all member accounts: one bill, at no extra cost.</p>
+<p>It also combines usage across all accounts: volume discounts, Reserved Instances and Savings Plans are shared. Member account bills are for information only.</p>
+<p class="nt key"><b>Key idea:</b> If an account leaves the organization, it can no longer see the Cost Explorer data from when it was inside. The management account keeps it.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>Sharing Reserved Instances and Savings Plans</h3>
+<p>The management account decides how discounts are shared. There are three modes. Organization-wide (open): the discount applies first to the owner account and the rest goes to the others. Prioritized: first to a defined group, then to everyone else. Restricted: only to the group, even if capacity is left over.</p>
+<p>For the discount to pass, both the owner account and the receiving account must have sharing activated.</p>
+
+<table><thead><tr><th>Mode</th><th>Who gets what is left</th></tr></thead><tbody><tr><td>Open</td><td>All accounts with sharing activated</td></tr><tr><td>Prioritized</td><td>First the group, then the rest</td></tr><tr><td>Restricted</td><td>Only the group</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Cost allocation tags: who spent what</h3>
+<p>To see costs by team or project, tag resources (for example, team=payments) and activate that key as a cost allocation tag. In an organization, only the management account has access to that page.</p>
+<p>A new key can take up to 24 hours to appear for activation, and up to 24 more hours to activate. With backfill you can apply it backwards, up to 12 months, as long as the resources already had the tag.</p>
+<p class="nt key"><b>Key idea:</b> The tag policies from the declarative lesson make sure everyone writes the tag the same way: team=payments, not Team=Payments.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Cost Categories: costs shaped like your company</h3>
+<p>With Cost Categories you create rules that group costs: for example, accounts 1 to 3 are Team1 and accounts 4 and 5 are Team2. Rules can use accounts, tags, services and other dimensions.</p>
+<p>You can build hierarchies: a BusinessUnit category that groups Team1 and Team2. Categories appear in Cost Explorer, AWS Budgets, the Cost and Usage Report (CUR) and Cost Anomaly Detection.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>AWS Budgets: get warned before overspending</h3>
+<p>A budget can track cost, usage, or Reserved Instance and Savings Plans utilization and coverage. For example: dev, 1,000 dollars per month.</p>
+<p>Alerts can be based on actual or forecasted spend, and go to email or an Amazon SNS topic. The forecast warns you before it happens.</p>
+<p class="nt key"><b>Key idea:</b> AWS Budgets data is updated up to three times a day.</p></section>
+<section class="st"><h3><span>Step 7 · Solution</span>Budget actions: act on its own</h3>
+<p>When a threshold is reached, the budget can run an action, automatically or after your approval: apply an IAM policy, apply an SCP, or stop EC2 or RDS instances.</p>
+<p>From the management account you can apply an SCP to another account, but you cannot stop EC2 or RDS instances in another account.</p>
+<p class="nt warn"><b>Watch out:</b> An SCP applied by a budget affects the whole account. Use manual approval until you trust the threshold.</p></section>
+<section class="st"><h3><span>Step 8 · Solution</span>Cost Anomaly Detection: unusual spend</h3>
+<p>Cost Anomaly Detection uses machine learning to find unusual spend, taking seasonality and growth into account. It runs about three times a day and uses Cost Explorer data, which can be up to 24 hours behind.</p>
+<p>AWS managed monitors automatically include new accounts, tag values or categories. Monitors by account, tag or category are created in the management account. Alerts can be individual (through SNS, which can reach Slack) or daily or weekly email summaries.</p>
+<p class="nt key"><b>Key idea:</b> A new service needs 10 days of history before anomalies can be detected for it.</p></section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: warning is not stopping</h3>
+<p>AWS Budgets updates up to three times a day and Cost Anomaly Detection can take up to 24 hours. A very expensive instance can run for hours before anything reacts.</p>
+<p>That is why costs are governed in two layers: prevent with SCPs (instance types, Regions, as in the recipes lesson) and detect with budgets and anomalies.</p>
+<p class="nt warn"><b>Watch out:</b> No budget is a real-time cap.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: the cost cycle</h3>
+<p>One bill, split costs, warnings before overspending, automatic actions and detection of the unusual, with SCPs for what must never happen.</p>
+
+<table><thead><tr><th>Question</th><th>Tool</th></tr></thead><tbody><tr><td>Who pays?</td><td>Consolidated billing</td></tr><tr><td>Who spent what?</td><td>Cost allocation tags and Cost Categories</td></tr><tr><td>Will we overspend?</td><td>AWS Budgets with forecasts</td></tr><tr><td>What do we do if it happens?</td><td>Budget actions</td></tr><tr><td>Is anything unusual?</td><td>Cost Anomaly Detection</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#costos-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/operativas/" rel="prev">Previous lesson: S3, upgrades and chat: operational policies</a><a href="../../../en/lesson/detectivos/" rel="next">Next lesson: Detective controls: see, audit and fix</a></nav>
+</main>
+</body>
+</html>

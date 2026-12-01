@@ -124,6 +124,28 @@
         "name": "Real cases (end-to-end)",
         "status": "covered",
         "lesson": "casos"
+      },
+      "COST_GOVERNANCE": {
+        "name": "Cost governance (consolidated billing, cost allocation tags, Cost Categories, Budgets, Cost Anomaly Detection)",
+        "status": "covered",
+        "lesson": "costos"
+      },
+      "DETECTIVE_CONTROLS": {
+        "name": "Detective controls (organization trail, organization Config rules, conformance packs, aggregator, remediation)",
+        "status": "covered",
+        "lesson": "detectivos"
+      },
+      "AUDIT_MANAGER": {
+        "name": "AWS Audit Manager",
+        "status": "retired",
+        "lesson": "detectivos",
+        "note": "En modo mantenimiento: desde el 30/04/2026 no se puede configurar en cuentas nuevas (revisado el 01/12/2026). AWS sugiere los conformance packs de Config. Se enseña como cambio, no como opción para empezar."
+      },
+      "SIGNIN_SESSION_DURATION": {
+        "name": "SCP: limit OAuth sign-in session duration (aws login) to 5 days",
+        "status": "planned",
+        "lesson": null,
+        "note": "Detectado por watch-sources el 01/12/2026: aws-samples/service-control-policy-examples agregó (28 y 30/11/2026) Deny-OAuth-sign-in-sessions-longer-than-5-days (signin:CreateOAuth2Token + signin:MaxSigninSessionDuration) y Deny-configuring-sign-in-session-duration-longer-than-5-days (iam:RequestSigninSessionDuration). La parte de Bedrock que usa la lección recetas no cambió. Candidato para la lección de gobierno de IAM dentro de las cuentas."
       }
     }
   }

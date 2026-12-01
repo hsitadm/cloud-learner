@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detective controls: see, audit and fix — Cloud Learner</title>
+<meta name="description" content="SCPs block what you anticipated. Detective controls show you the rest: who did what, which resource is not compliant and how to fix it, across the organization. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/detectivos/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/detectivos/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/detectivos/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Detective controls: see, audit and fix">
+<meta property="og:description" content="SCPs block what you anticipated. Detective controls show you the rest: who did what, which resource is not compliant and how to fix it, across the organization.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/detectivos/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Detective controls: see, audit and fix">
+<meta name="twitter:description" content="SCPs block what you anticipated. Detective controls show you the rest: who did what, which resource is not compliant and how to fix it, across the organization.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Detective controls: see, audit and fix","description":"SCPs block what you anticipated. Detective controls show you the rest: who did what, which resource is not compliant and how to fix it, across the organization.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/detectivos/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Cost and detection · <a href="../../../leccion/detectivos/" hreflang="es">Versión en español</a></p>
+<h1>Detective controls: see, audit and fix</h1>
+<p class="lede">SCPs block what you anticipated. Detective controls show you the rest: who did what, which resource is not compliant and how to fix it, across the organization.</p>
+<p class="chips"><span>13 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#detectivos-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See what preventive controls do not cover</li><li>Keep an organization-wide record with CloudTrail</li><li>Evaluate resources with Config rules in every account</li><li>See everything in one place and fix it</li><li>Know what happened to Audit Manager</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>What SCPs do not block</h3>
+<p>The Root SCPs block Regions and instance types. But someone leaves a bucket public and someone else opens SSH to 0.0.0.0/0. Both are allowed.</p>
+<p>And when something changes, nobody knows who did it. Detective controls do not block: they show, evaluate and alert.</p>
+<p class="nt warn"><b>Watch out:</b> What you do not see, you cannot fix or prove in an audit.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Four services, four questions</h3>
+<p>Each service answers a different question. We covered GuardDuty and Security Hub CSPM in the centralized security lesson; here we focus on CloudTrail and AWS Config.</p>
+
+<table><thead><tr><th>Service</th><th>Answers</th></tr></thead><tbody><tr><td>AWS CloudTrail</td><td>Who did what, when and from where?</td></tr><tr><td>AWS Config</td><td>How is each resource configured and how did it change? Does it comply with the rules?</td></tr><tr><td>Security Hub CSPM</td><td>What is the posture against standards such as CIS?</td></tr><tr><td>GuardDuty</td><td>Are there active threats?</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 3 · Solution</span>One trail for the whole organization</h3>
+<p>From the management account, or from a CloudTrail delegated administrator, you create an organization trail. It logs events for the management account and all member accounts. If you create it in the console, it is multi-Region.</p>
+<p>Each member account sees a copy of the trail, but cannot modify or delete it. Store the logs in a bucket in a Log Archive account, as Control Tower does.</p>
+<p class="nt key"><b>Key idea:</b> Together with the SCP that blocks stopping CloudTrail, nobody can turn logging off.</p>
+<pre><code>aws cloudtrail create-trail --name org-trail --s3-bucket-name log-archive-trail --is-organization-trail --is-multi-region-trail</code></pre></section>
+<section class="st"><h3><span>Step 4 · Concept</span>AWS Config: how each resource is configured</h3>
+<p>The Config recorder records resource configurations and their changes, in each account and Region where it is on. A Config rule evaluates whether each resource complies: COMPLIANT or NON_COMPLIANT.</p>
+<p>For example, the restricted-ssh managed rule marks a security group that allows SSH from 0.0.0.0/0 as NON_COMPLIANT. Control Tower detective controls are Config rules.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Solution</span>Config rules for every account</h3>
+<p>With PutOrganizationConfigRule, from the management account or a delegated administrator, you deploy a rule to every account. It can only be done through the API or CLI, not the console, and it is done Region by Region.</p>
+<p>Member accounts cannot modify those rules, and new accounts receive them when they join. But each account needs the Config recorder on: if it does not have one, deployment is retried for only 7 hours.</p>
+<p class="nt warn"><b>Watch out:</b> Without a recorder in the account and Region, the rule is not deployed.</p>
+<pre><code>aws configservice put-organization-config-rule --organization-config-rule-name restricted-ssh ...</code></pre></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Conformance packs: rules in a package</h3>
+<p>A conformance pack is a set of Config rules and remediation actions deployed as a single unit. There are AWS managed packs and custom packs, written in YAML.</p>
+<p>They can be deployed across the organization, just like rules. AWS provides sample templates for frameworks such as CIS, HIPAA, NIST and PCI DSS.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Solution</span>Aggregator: everything in one place</h3>
+<p>An aggregator collects configuration and compliance data from several accounts and Regions, or from the whole organization, into one account, for example audit. With the organization, you do not need to authorize account by account.</p>
+<p>It is read-only: it cannot deploy rules to the accounts. Using aggregators has no additional cost.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Solution</span>Remediation: fix what does not comply</h3>
+<p>AWS Config fixes non-compliant resources with AWS Systems Manager Automation documents. There are managed and custom documents, and remediation can be manual or automatic.</p>
+<p>For example, a bucket the rule marks as public goes back to private.</p>
+<p class="nt warn"><b>Watch out:</b> Automatic remediation changes resources without asking. Test it in manual mode first.</p></section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: Audit Manager went into maintenance</h3>
+<p>According to the documentation, from April 30, 2026 AWS Audit Manager cannot be set up in new accounts. Existing customers can keep using it, but without new features, frameworks or Regions.</p>
+<p>AWS suggests AWS Config conformance packs. But there are no templates for every framework (for example, SOC 2 and GDPR), and there is no equivalent audit report: evidence is exported from Config.</p>
+<p class="nt key"><b>Key idea:</b> The update engine marks it in the catalog: we do not teach it as the place to start.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: prevent and detect</h3>
+<p>Preventive controls limit what can be done; detective controls show what happened and what does not comply. Together they close the loop.</p>
+
+<table><thead><tr><th>Need</th><th>Control</th></tr></thead><tbody><tr><td>Who did what</td><td>Organization trail in Log Archive</td></tr><tr><td>What does not comply</td><td>Organization Config rules and conformance packs</td></tr><tr><td>See everything</td><td>Aggregator in the audit account</td></tr><tr><td>Fix it</td><td>Remediation with SSM Automation</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#detectivos-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/costos/" rel="prev">Previous lesson: Cost governance: who spends, early warning and action</a><a href="../../../en/lesson/casos/" rel="next">Next lesson: Real cases: from the first account to the incident</a></nav>
+</main>
+</body>
+</html>
