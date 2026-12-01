@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dónde y cuánto: red, consola y duración de las sesiones — Cloud Learner</title>
+<meta name="description" content="Una credencial robada sirve desde cualquier lugar y por horas. Cómo limitar desde qué redes se usa, cómo proteger la consola y cuánto dura cada sesión. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/iamsesiones/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/iamsesiones/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/iamsesiones/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Dónde y cuánto: red, consola y duración de las sesiones">
+<meta property="og:description" content="Una credencial robada sirve desde cualquier lugar y por horas. Cómo limitar desde qué redes se usa, cómo proteger la consola y cuánto dura cada sesión.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/iamsesiones/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dónde y cuánto: red, consola y duración de las sesiones">
+<meta name="twitter:description" content="Una credencial robada sirve desde cualquier lugar y por horas. Cómo limitar desde qué redes se usa, cómo proteger la consola y cuánto dura cada sesión.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Dónde y cuánto: red, consola y duración de las sesiones","description":"Una credencial robada sirve desde cualquier lugar y por horas. Cómo limitar desde qué redes se usa, cómo proteger la consola y cuánto dura cada sesión.","url":"https://hsitadm.github.io/cloud-learner/leccion/iamsesiones/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / IAM: la puerta de entrada · <a href="../../en/lesson/iamsesiones/" hreflang="en">English version</a></p>
+<h1>Dónde y cuánto: red, consola y duración de las sesiones</h1>
+<p class="lede">Una credencial robada sirve desde cualquier lugar y por horas. Cómo limitar desde qué redes se usa, cómo proteger la consola y cuánto dura cada sesión.</p>
+<p class="chips"><span>14 min</span><span>Avanzado</span><span>10 pasos</span></p>
+<a class="cta" href="../../?lang=es#iamsesiones-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Usar aws:SourceIp sin romper servicios</li><li>Filtrar por red las llaves y las sesiones de personas</li><li>Proteger la consola con Private Access</li><li>Acortar y revocar sesiones</li><li>Conocer las trampas del filtrado por red</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Una credencial robada sirve desde cualquier red</h3>
+<p>Por defecto, una llave o una sesión robada funciona desde cualquier lugar del mundo, y una sesión de consola puede durar hasta 12 horas.</p>
+<p>Dos preguntas reducen mucho el daño: ¿desde dónde se puede usar una credencial? ¿Y cuánto dura?</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>aws:SourceIp y sus trampas</h3>
+<p>La condición aws:SourceIp compara la IP de quien pide con un rango, y una política puede negar todo lo que llega desde fuera de tu red. Pero tiene trampas: solo sirve para IP públicas, no viene en la solicitud cuando se usa un VPC endpoint (ahí se usan aws:SourceVpc o aws:VpcSourceIp) y, en las llamadas que un servicio de AWS hace en tu nombre, el contexto de red se oculta.</p>
+<p>Por eso las políticas bien hechas agregan aws:ViaAWSService igual a false, para no romper los servicios que actúan por ti.</p>
+<p class="nt warn"><b>Atención:</b> Cuidado con las condiciones negativas en un Deny: niegan en todos los casos menos los que nombras.</p></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>SCP: llaves de usuarios IAM solo desde tus redes</h3>
+<p>El repositorio oficial de ejemplos tiene una SCP que niega usar llaves de usuarios IAM desde fuera de tu red corporativa o de tus VPC. Se aplica solo a principales de tipo usuario (arn:aws:iam::*:user/*), exceptúa las llamadas de servicios de AWS y deja fuera algunas acciones de servicios de datos, como rds-db:connect o neptune-db.</p>
+<p>El repositorio explica el porqué: las llaves de acceso valen hasta que alguien las revoca. Si todavía usas usuarios IAM, al menos limita desde dónde se usan.</p>
+</section>
+<section class="st"><h3><span>Paso 4 · Solución</span>SCP: las personas, solo desde la red de la empresa</h3>
+<p>Otra SCP del mismo repositorio aplica el mismo filtro a las sesiones de IAM Identity Center, cuyos roles tienen la ruta aws-reserved/sso.amazonaws.com. Así las personas trabajan solo desde la red de la empresa o la VPN, y el tráfico entre máquinas queda sin filtro.</p>
+<p>Una advertencia del repositorio: en la condición no pongas una ruta más profunda que sso.amazonaws.com, porque lo que sigue cambia según la región.</p>
+</section>
+<section class="st"><h3><span>Paso 5 · Solución</span>AWS Management Console Private Access</h3>
+<p>Con Console Private Access, la consola funciona a través de VPC endpoints: el tráfico del navegador pasa por AWS PrivateLink, sin internet. Solo se pueden usar cuentas conocidas: nadie entra con una cuenta personal ni con cuentas fuera de tu organización.</p>
+<p>Se arma con VPC endpoints para la consola, AWS Sign-In y las APIs de los servicios, más políticas de VPC endpoint e IAM. Sirve también desde tu centro de datos por Direct Connect o VPN. Solo pagas el uso de PrivateLink.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Concepto</span>Cuánto dura una sesión</h3>
+<p>En IAM Identity Center, cada permission set define cuánto dura la sesión: 1 hora por defecto, entre 1 y 12 horas. En un rol de IAM, MaxSessionDuration va de 1 a 12 horas, y por defecto es 1 hora.</p>
+<p>La recomendación de AWS: no la hagas más larga de lo que el trabajo necesita. Una sesión de 12 horas robada da 12 horas al atacante.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Solución</span>aws login y las nuevas SCP de sesión</h3>
+<p>aws login permite usar tus credenciales de consola en la CLI con un flujo OAuth. En noviembre de 2026 el repositorio oficial sumó dos SCP: una niega los tokens OAuth de sesiones de más de 5 días (signin:MaxSigninSessionDuration mayor a 432000 segundos) y otra niega configurar roles o perfiles de inicio de sesión con una duración mayor (iam:RequestSigninSessionDuration).</p>
+<p>Solo afectan los flujos OAuth de inicio de sesión: no cambian la duración de las sesiones de la consola ni de STS. Si no usas aws login, otra SCP del repositorio lo bloquea salvo para un rol privilegiado.</p>
+<p class="nt warn"><b>Atención:</b> Si la SCP bloquea la renovación, las credenciales ya emitidas siguen valiendo hasta que vencen.</p></section>
+<section class="st"><h3><span>Paso 8 · Solución</span>Revocar sesiones activas</h3>
+<p>Si una sesión se filtró, puedes revocar al instante todas las credenciales del rol emitidas antes de ese momento: IAM le agrega la política en línea AWSRevokeOlderSessions, que niega todo a esas sesiones. Quien vuelva a asumir el rol obtiene credenciales nuevas que sí funcionan.</p>
+<p>No sirve para service-linked roles, y los roles de Identity Center no se editan en IAM: la sesión se revoca en Identity Center.</p>
+<p class="nt warn"><b>Atención:</b> Afecta a todos los que usaban ese rol, no solo al atacante.</p></section>
+<section class="st"><h3><span>Paso 9 · Trade-off</span>Trade-off: el filtrado por red rompe cosas</h3>
+<p>Las solicitudes que pasan por VPC endpoints no traen aws:SourceIp; los servicios de AWS que actúan en tu nombre ocultan el contexto de red; las personas que trabajan desde casa necesitan VPN.</p>
+<p>Prueba primero en la OU Policy Staging y deja un acceso de emergencia (break-glass) que no dependa de la red.</p>
+<p class="nt warn"><b>Atención:</b> Un filtro de red mal probado puede dejar a toda la organización sin acceso.</p></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: dónde y cuánto</h3>
+<p>Limitar desde dónde y por cuánto tiempo sirve una credencial convierte una credencial robada en algo casi inútil.</p>
+
+<table><thead><tr><th>Control</th><th>Para qué</th></tr></thead><tbody><tr><td>SCP de red para usuarios IAM</td><td>Llaves robadas inútiles fuera de tu red</td></tr><tr><td>SCP de red para Identity Center</td><td>Sesiones de personas solo desde la empresa o la VPN</td></tr><tr><td>Console Private Access</td><td>La consola solo desde tu red y con cuentas conocidas</td></tr><tr><td>Sesiones cortas y SCP de aws login</td><td>Menos tiempo para usar algo robado</td></tr><tr><td>Revocar sesiones</td><td>Cortar una sesión filtrada al instante</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#iamsesiones-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/iamataques/" rel="prev">Lección anterior: Cómo entran de verdad: los ataques a IAM</a><a href="../../leccion/iamminimo/" rel="next">Siguiente lección: Mínimo privilegio en la práctica: boundaries, PassRole, ABAC y Access Analyzer</a></nav>
+</main>
+</body>
+</html>

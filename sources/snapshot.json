@@ -277,12 +277,12 @@
       "chars": 10876
     },
     "budgets-managing": {
-      "hash": "454ea6dcf4965c3c",
-      "chars": 5795
+      "hash": "42408a96f8dfb8e3",
+      "chars": 6199
     },
     "budgets-actions": {
-      "hash": "23c4807e2e423f0e",
-      "chars": 1931
+      "hash": "cdbdf01155363fdd",
+      "chars": 2248
     },
     "cost-anomaly-detection": {
       "hash": "541c63fc9d62763b",
@@ -403,6 +403,82 @@
     "scp-example-vpc-public": {
       "hash": "ee531de7253a9902",
       "chars": 3944
+    },
+    "iam-best-practices": {
+      "hash": "16ed91441dfca4d9",
+      "chars": 17487
+    },
+    "iam-access-keys": {
+      "hash": "65de72a65fe503a6",
+      "chars": 3282
+    },
+    "aws-compromised-key-quarantine": {
+      "hash": "e2cf1af065cd6e53",
+      "chars": 5349
+    },
+    "ec2-imds": {
+      "hash": "30e1813d378d767d",
+      "chars": 25344
+    },
+    "iam-passrole": {
+      "hash": "ee9aac0ace893970",
+      "chars": 9882
+    },
+    "iam-confused-deputy": {
+      "hash": "b6516684fc069499",
+      "chars": 14125
+    },
+    "guardduty-iam-findings": {
+      "hash": "d684755e35b87b32",
+      "chars": 41078
+    },
+    "iam-revoke-sessions": {
+      "hash": "5b902dfa507c7d57",
+      "chars": 6278
+    },
+    "iam-deny-ip": {
+      "hash": "45c08097807e5e96",
+      "chars": 2254
+    },
+    "iam-condition-keys": {
+      "hash": "14465e6a89fee145",
+      "chars": 132223
+    },
+    "console-private-access": {
+      "hash": "4e873689ba39ef25",
+      "chars": 3183
+    },
+    "iam-role-max-session": {
+      "hash": "ec34102c2ced4666",
+      "chars": 7385
+    },
+    "identity-center-session-duration": {
+      "hash": "4c481c1e4dbcc2ad",
+      "chars": 3225
+    },
+    "signin-service-auth": {
+      "hash": "e2db8a10d6f7d24e",
+      "chars": 9332
+    },
+    "scp-example-protect-platform": {
+      "hash": "29472b9c765121df",
+      "chars": 5212
+    },
+    "iam-permissions-boundaries": {
+      "hash": "fe3016357772fef6",
+      "chars": 19838
+    },
+    "iam-abac": {
+      "hash": "736af0a394bbf5cf",
+      "chars": 6147
+    },
+    "iam-access-analyzer": {
+      "hash": "f44b827d0012f034",
+      "chars": 12816
+    },
+    "iam-access-analyzer-validation": {
+      "hash": "bf596ef3900afe14",
+      "chars": 5814
     }
   }
 }

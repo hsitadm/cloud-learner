@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo entran de verdad: los ataques a IAM — Cloud Learner</title>
+<meta name="description" content="Las puertas por las que entran los atacantes, qué hacen adentro y qué control cierra cada una. Con la evidencia que publica AWS, no con suposiciones. Lección del curso visual e interactivo de gobierno de nube en AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/iamataques/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/iamataques/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/iamataques/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Cómo entran de verdad: los ataques a IAM">
+<meta property="og:description" content="Las puertas por las que entran los atacantes, qué hacen adentro y qué control cierra cada una. Con la evidencia que publica AWS, no con suposiciones.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/iamataques/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cómo entran de verdad: los ataques a IAM">
+<meta name="twitter:description" content="Las puertas por las que entran los atacantes, qué hacen adentro y qué control cierra cada una. Con la evidencia que publica AWS, no con suposiciones.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cómo entran de verdad: los ataques a IAM","description":"Las puertas por las que entran los atacantes, qué hacen adentro y qué control cierra cada una. Con la evidencia que publica AWS, no con suposiciones.","url":"https://hsitadm.github.io/cloud-learner/leccion/iamataques/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / IAM: la puerta de entrada · <a href="../../en/lesson/iamataques/" hreflang="en">English version</a></p>
+<h1>Cómo entran de verdad: los ataques a IAM</h1>
+<p class="lede">Las puertas por las que entran los atacantes, qué hacen adentro y qué control cierra cada una. Con la evidencia que publica AWS, no con suposiciones.</p>
+<p class="chips"><span>15 min</span><span>Avanzado</span><span>10 pasos</span></p>
+<a class="cta" href="../../?lang=es#iamataques-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Reconocer las puertas de entrada más comunes</li><li>Ver qué busca alguien con una llave robada</li><li>Cambiar llaves largas por credenciales temporales</li><li>Cerrar la escalada con PassRole</li><li>Detectar y responder</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>La identidad es la puerta de entrada</h3>
+<p>En la nube no hay un muro que cruzar: quien tiene credenciales válidas entra por la puerta principal. Las puertas más comunes son llaves de acceso filtradas, contraseñas de consola sin MFA, credenciales robadas de una instancia y roles que confían en cualquiera.</p>
+<p>Esta lección recorre cada puerta: cómo se abre, qué hace el atacante adentro y qué control la cierra.</p>
+<p class="nt key"><b>Idea clave:</b> Para AWS, un atacante con credenciales válidas es un usuario más. Por eso la defensa empieza en IAM.</p></section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Lo que AWS bloquea cuando una llave se expone</h3>
+<p>Cuando AWS detecta que las credenciales de un usuario IAM quedaron expuestas, puede adjuntarle la política administrada AWSCompromisedKeyQuarantineV3. Niega acciones elegidas para limitar el fraude y los cargos no autorizados, sin tocar los recursos existentes.</p>
+<p>Su lista muestra qué se busca con una llave robada: cómputo (RunInstances, Lambda, ECS, Bedrock, SageMaker), persistencia (CreateUser, CreateAccessKey, CreateLoginProfile, AttachUserPolicy) y destrucción o extorsión (DeleteBucket, PutBucketPolicy, ScheduleKeyDeletion de KMS). También bloquea LeaveOrganization.</p>
+<p class="nt warn"><b>Atención:</b> No quites esa política: sigue las instrucciones del caso de soporte que AWS abre.</p></section>
+<section class="st"><h3><span>Paso 3 · Contexto</span>Caso: una llave de usuario IAM en un repositorio</h3>
+<p>Un desarrollador sube por error su llave de acceso. Las llaves de acceso son credenciales de larga duración: sirven hasta que alguien las desactiva, y desde cualquier lugar.</p>
+<p>Con ella, el atacante crea un usuario y una llave nuevos para no perder el acceso, lanza instancias e invoca modelos de Bedrock a tu costo. La documentación de IAM lo dice sin vueltas: los usuarios IAM con llaves de acceso son un riesgo para la cuenta.</p>
+<p class="nt warn"><b>Atención:</b> El archivo de credenciales compartido de la CLI guarda las llaves en texto plano. Nunca lo pongas en el proyecto.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Cerrar la puerta: credenciales temporales</h3>
+<p>Las personas entran con IAM Identity Center y MFA, y reciben credenciales temporales. Las cargas en AWS usan roles. Las que corren fuera de AWS pueden usar IAM Roles Anywhere, o AssumeRoleWithWebIdentity con un proveedor OIDC, por ejemplo un sistema de CI/CD que lo soporte.</p>
+<p>Con una SCP como la de acciones críticas de usuarios IAM del repositorio oficial, nadie crea usuarios ni llaves nuevas salvo un rol privilegiado.</p>
+</section>
+<section class="st"><h3><span>Paso 5 · Contexto</span>Caso: robar las credenciales de una instancia</h3>
+<p>Una aplicación tiene una falla SSRF: el atacante la obliga a pedir direcciones internas, como el servicio de metadatos de la instancia, y obtiene las credenciales temporales de su rol.</p>
+<p>IMDSv2 usa sesiones con token, una defensa adicional que AWS recomienda contra SSRF, y la política declarativa de EC2 puede exigirlo en toda la organización. Si esas credenciales se usan desde otro lugar, GuardDuty genera InstanceCredentialExfiltration.OutsideAWS o InsideAWS.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Contexto</span>Escalada: pasar un rol más poderoso</h3>
+<p>Para configurar un servicio, a veces le pasas un rol con iam:PassRole. Si un usuario puede pasar cualquier rol, puede crear una Lambda con un rol de administrador y conseguir a través de ella permisos que no tiene.</p>
+<p>La documentación lo advierte: al dar PassRole, asegúrate de que no se puedan pasar roles con más permisos que los del usuario. Y no controles PassRole con etiquetas del rol: no da resultados confiables.</p>
+<p class="nt warn"><b>Atención:</b> Otras escaladas comunes: CreatePolicyVersion, AttachUserPolicy, PutUserPolicy y UpdateAssumeRolePolicy. Todas están en la política de cuarentena.</p></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>Roles para terceros y el &quot;confused deputy&quot;</h3>
+<p>Un proveedor monitorea tu cuenta asumiendo un rol. Si la política de confianza no exige un ExternalId, otro cliente de ese proveedor podría lograr que el proveedor use tu rol: es el problema del confused deputy.</p>
+<p>Lo mismo con los servicios de AWS: cuando un servicio accede a tus recursos, usa condiciones como aws:SourceArn o aws:SourceAccount. IAM Access Analyzer encuentra los roles y recursos compartidos fuera de tu organización.</p>
+</section>
+<section class="st"><h3><span>Paso 8 · Solución</span>Lo que hace el atacante adentro</h3>
+<p>Para quedarse, el atacante crea usuarios, llaves y contraseñas de consola, o cambia la política de confianza de un rol. Para esconderse, intenta detener CloudTrail o cambiar la política de contraseñas.</p>
+<p>Una SCP niega esas acciones a todos salvo un rol privilegiado; la protección de CloudTrail ya la vimos en recetas. Lo que no se puede bloquear, se detecta: GuardDuty tiene hallazgos como Persistence:IAMUser/AnomalousBehavior y Stealth:IAMUser/CloudTrailLoggingDisabled.</p>
+</section>
+<section class="st"><h3><span>Paso 9 · Solución</span>Detectar y responder</h3>
+<p>GuardDuty avisa con hallazgos como CredentialAccess:IAMUser/AnomalousBehavior, PrivilegeEscalation:IAMUser/AnomalousBehavior o Policy:IAMUser/RootCredentialUsage. La respuesta: desactivar la llave, revocar las sesiones del rol y revisar en CloudTrail todo lo que se hizo.</p>
+<p>Revocar las sesiones de un rol le agrega la política AWSRevokeOlderSessions, que niega todo a las credenciales emitidas antes de ese momento. Para los roles de Identity Center, la sesión se revoca en Identity Center.</p>
+<p class="nt warn"><b>Atención:</b> Busca lo que el atacante creó: usuarios, llaves, roles, funciones, instancias. Si no lo borras, vuelve a entrar.</p></section>
+<section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: cada puerta con su cerradura</h3>
+<p>La mayoría de los incidentes de IAM empiezan con una credencial válida en manos equivocadas. Menos credenciales largas, menos permisos y más detección.</p>
+
+<table><thead><tr><th>Puerta</th><th>Control</th></tr></thead><tbody><tr><td>Llave de acceso filtrada</td><td>Identity Center, roles, OIDC; SCP contra usuarios y llaves nuevas</td></tr><tr><td>Consola sin MFA</td><td>MFA obligatorio con Identity Center</td></tr><tr><td>Credenciales de instancia (SSRF)</td><td>IMDSv2 obligatorio; GuardDuty</td></tr><tr><td>Escalada de privilegios</td><td>PassRole acotado; SCP; permission boundaries</td></tr><tr><td>Confianza abierta</td><td>ExternalId, aws:SourceArn, Access Analyzer</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#iamataques-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/red/" rel="prev">Lección anterior: Red centralizada: una red para toda la organización</a><a href="../../leccion/iamsesiones/" rel="next">Siguiente lección: Dónde y cuánto: red, consola y duración de las sesiones</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Least privilege in practice: boundaries, PassRole, ABAC and Access Analyzer — Cloud Learner</title>
+<meta name="description" content="How to let teams create their own roles without opening an escalation path, and how to find and remove permissions nobody needs. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/iamminimo/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/iamminimo/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/iamminimo/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Least privilege in practice: boundaries, PassRole, ABAC and Access Analyzer">
+<meta property="og:description" content="How to let teams create their own roles without opening an escalation path, and how to find and remove permissions nobody needs.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/iamminimo/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Least privilege in practice: boundaries, PassRole, ABAC and Access Analyzer">
+<meta name="twitter:description" content="How to let teams create their own roles without opening an escalation path, and how to find and remove permissions nobody needs.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Least privilege in practice: boundaries, PassRole, ABAC and Access Analyzer","description":"How to let teams create their own roles without opening an escalation path, and how to find and remove permissions nobody needs.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/iamminimo/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / IAM: the front door · <a href="../../../leccion/iamminimo/" hreflang="es">Versión en español</a></p>
+<h1>Least privilege in practice: boundaries, PassRole, ABAC and Access Analyzer</h1>
+<p class="lede">How to let teams create their own roles without opening an escalation path, and how to find and remove permissions nobody needs.</p>
+<p class="chips"><span>13 min</span><span>Advanced</span><span>9 steps</span></p>
+<a class="cta" href="../../../?lang=en#iamminimo-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See why iam:* to create roles is an escalation</li><li>Understand permission boundaries</li><li>Delegate role creation safely</li><li>Scale permissions with ABAC</li><li>Find unneeded access</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Granting iam:* to create roles opens the door</h3>
+<p>A team needs to create roles for its Lambda functions. To avoid slowing it down, it gets iam:*. Now it can create a role with AdministratorAccess and use it: in practice, it has the whole account.</p>
+<p>The problem is not letting them create roles, but not giving them a ceiling.</p>
+<p class="nt warn"><b>Watch out:</b> Whoever can create roles without limits can grant themselves any permission.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Permission boundaries: a ceiling per identity</h3>
+<p>A permission boundary is a managed policy that sets the maximum permissions of a user or role. What is effective is what both the identity policy and the boundary allow, always within the account's SCPs.</p>
+<p>The boundary grants no permissions on its own: it only sets the ceiling.</p>
+<p class="nt key"><b>Key idea:</b> SCP = the account's ceiling. Boundary = an identity's ceiling. The identity policy grants the permissions.</p></section>
+<section class="st"><h3><span>Step 3 · Solution</span>Delegating role creation safely</h3>
+<p>You let dev create roles only if they attach your boundary, with the iam:PermissionsBoundary condition. That way every role they create is under the same ceiling.</p>
+<p>You also deny removing the boundary (for example, DeleteRolePermissionsBoundary) and modifying the policy that defines it. This is the delegation example from the IAM documentation.</p>
+</section>
+<section class="st"><h3><span>Step 4 · Solution</span>PassRole only for the right roles and services</h3>
+<p>Instead of iam:PassRole on any role, you limit it to a path, such as role/app/*, and to a service with the iam:PassedToService condition, for example lambda.amazonaws.com.</p>
+<p>That way a team can configure its Lambda functions, but cannot pass an admin role or use its roles with another service.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Solution</span>ABAC: permissions by tags</h3>
+<p>With ABAC, a single policy allows access when the principal's tag matches the resource's: a role with team=payments accesses resources with team=payments. New teams do not need new policies.</p>
+<p>For it to work, tags must be trustworthy: the tag policies we saw enforce the format, and you should prevent anyone from changing the tags on their own roles.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>Access Analyzer: access nobody uses</h3>
+<p>The IAM Access Analyzer unused access analyzer reviews every role and user in the organization and generates findings for unused roles, unused access keys and passwords, and services and actions that are never used.</p>
+<p>It can also generate a policy from the activity recorded in CloudTrail, as a starting point for least privilege.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Solution</span>Access Analyzer: external access and validation</h3>
+<p>The external access analyzer finds resources, such as buckets or roles, shared with someone outside your organization or account.</p>
+<p>Validation checks each policy against IAM grammar and best practices, and custom checks verify your own rules, for example in a pipeline before deploying.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Trade-off</span>Trade-off: what to know about boundaries</h3>
+<p>A boundary grants no permissions: if you only set the boundary, the identity can do nothing. And a resource policy with NotPrincipal in a Deny always denies anyone with a boundary; use ArnNotEquals with aws:PrincipalArn.</p>
+<p>They also add complexity: document which boundary each team uses and why.</p>
+<p class="nt warn"><b>Watch out:</b> Boundaries do not replace SCPs: they are one more layer.</p></section>
+<section class="st"><h3><span>Step 9 · Summary</span>Summary: grant just enough, remove what is extra</h3>
+<p>Least privilege is not a state: it is a process. You delegate with a ceiling, scope PassRole, scale with tags and remove what nobody uses.</p>
+
+<table><thead><tr><th>Tool</th><th>What for</th></tr></thead><tbody><tr><td>Permission boundaries</td><td>Delegate role creation without escalation</td></tr><tr><td>Scoped iam:PassRole</td><td>Nobody passes a more powerful role</td></tr><tr><td>ABAC</td><td>Permissions that scale with tags</td></tr><tr><td>Access Analyzer</td><td>Find external and unused access, and validate policies</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#iamminimo-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/iamsesiones/" rel="prev">Previous lesson: Where and how long: network, console and session duration</a><a href="../../../en/lesson/costos/" rel="next">Next lesson: Cost governance: who spends, early warning and action</a></nav>
+</main>
+</body>
+</html>

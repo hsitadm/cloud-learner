@@ -47,7 +47,9 @@
     pol('root', 'scp', 'regions', 'recetas', { regions });
     pol('root', 'scp', 'leaveOrg', 'recetas');
     pol('root', 'scp', 'protectSecurity', 'recetas');
-    pol('root', 'scp', 'noLongKeys', 'recetas');
+    pol('root', 'scp', 'noLongKeys', 'iamataques');
+    pol('root', 'scp', 'sessionLimits', 'iamsesiones');
+    if (a.regulated) pol('root', 'scp', 'peopleNetwork', 'iamsesiones');
     pol('root', 'rcp', 'outsideOrg', 'perimetro');
     pol('root', 'rcp', 'https', 'rcp');
     pol('root', 'decl', 'ec2', 'declarativas');

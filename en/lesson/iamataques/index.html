@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How they really get in: attacks on IAM — Cloud Learner</title>
+<meta name="description" content="The doors attackers use, what they do inside and which control closes each one. With the evidence AWS publishes, not with guesses. Lesson from the visual, interactive AWS cloud governance course.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/iamataques/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/iamataques/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/iamataques/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="How they really get in: attacks on IAM">
+<meta property="og:description" content="The doors attackers use, what they do inside and which control closes each one. With the evidence AWS publishes, not with guesses.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/iamataques/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How they really get in: attacks on IAM">
+<meta name="twitter:description" content="The doors attackers use, what they do inside and which control closes each one. With the evidence AWS publishes, not with guesses.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How they really get in: attacks on IAM","description":"The doors attackers use, what they do inside and which control closes each one. With the evidence AWS publishes, not with guesses.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/iamataques/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / IAM: the front door · <a href="../../../leccion/iamataques/" hreflang="es">Versión en español</a></p>
+<h1>How they really get in: attacks on IAM</h1>
+<p class="lede">The doors attackers use, what they do inside and which control closes each one. With the evidence AWS publishes, not with guesses.</p>
+<p class="chips"><span>15 min</span><span>Advanced</span><span>10 steps</span></p>
+<a class="cta" href="../../../?lang=en#iamataques-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Recognize the most common entry doors</li><li>See what someone wants with a stolen key</li><li>Replace long-term keys with temporary credentials</li><li>Close escalation through PassRole</li><li>Detect and respond</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Identity is the front door</h3>
+<p>In the cloud there is no wall to cross: whoever has valid credentials walks in through the front door. The most common doors are leaked access keys, console passwords without MFA, credentials stolen from an instance and roles that trust anyone.</p>
+<p>This lesson goes through each door: how it opens, what the attacker does inside and which control closes it.</p>
+<p class="nt key"><b>Key idea:</b> For AWS, an attacker with valid credentials is just another user. That is why defense starts in IAM.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>What AWS blocks when a key is exposed</h3>
+<p>When AWS detects that an IAM user's credentials have been exposed, it can attach the AWSCompromisedKeyQuarantineV3 managed policy. It denies actions chosen to limit fraud and unauthorized charges, without touching existing resources.</p>
+<p>Its list shows what people want with a stolen key: compute (RunInstances, Lambda, ECS, Bedrock, SageMaker), persistence (CreateUser, CreateAccessKey, CreateLoginProfile, AttachUserPolicy) and destruction or extortion (DeleteBucket, PutBucketPolicy, KMS ScheduleKeyDeletion). It also blocks LeaveOrganization.</p>
+<p class="nt warn"><b>Watch out:</b> Do not remove that policy: follow the instructions in the support case AWS opens.</p></section>
+<section class="st"><h3><span>Step 3 · Context</span>Case: an IAM user key in a repository</h3>
+<p>A developer accidentally pushes their access key. Access keys are long-term credentials: they work until someone deactivates them, and from anywhere.</p>
+<p>With it, the attacker creates a new user and key to keep access, launches instances and invokes Bedrock models at your expense. The IAM documentation says it plainly: IAM users with access keys are an account security risk.</p>
+<p class="nt warn"><b>Watch out:</b> The CLI shared credentials file stores keys in plaintext. Never put it in your project.</p></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Closing the door: temporary credentials</h3>
+<p>People sign in with IAM Identity Center and MFA, and get temporary credentials. Workloads in AWS use roles. Those running outside AWS can use IAM Roles Anywhere, or AssumeRoleWithWebIdentity with an OIDC provider, for example a CI/CD system that supports it.</p>
+<p>With an SCP such as the critical IAM user actions example from the official repository, nobody creates new users or keys except a privileged role.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Context</span>Case: stealing an instance's credentials</h3>
+<p>An application has an SSRF flaw: the attacker makes it request internal addresses, such as the instance metadata service, and gets the temporary credentials of its role.</p>
+<p>IMDSv2 uses session tokens, an extra defense AWS recommends against SSRF, and the EC2 declarative policy can require it across the organization. If those credentials are used from elsewhere, GuardDuty generates InstanceCredentialExfiltration.OutsideAWS or InsideAWS.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Context</span>Escalation: passing a more powerful role</h3>
+<p>To configure a service, you sometimes pass it a role with iam:PassRole. If a user can pass any role, they can create a Lambda function with an admin role and get, through it, permissions they do not have.</p>
+<p>The documentation warns about it: when granting PassRole, make sure roles with more permissions than the user's cannot be passed. And do not control PassRole with role tags: it does not give reliable results.</p>
+<p class="nt warn"><b>Watch out:</b> Other common escalations: CreatePolicyVersion, AttachUserPolicy, PutUserPolicy and UpdateAssumeRolePolicy. They are all in the quarantine policy.</p></section>
+<section class="st"><h3><span>Step 7 · Concept</span>Roles for third parties and the &quot;confused deputy&quot;</h3>
+<p>A vendor monitors your account by assuming a role. If the trust policy does not require an ExternalId, another customer of that vendor could get the vendor to use your role: that is the confused deputy problem.</p>
+<p>The same applies to AWS services: when a service accesses your resources, use conditions such as aws:SourceArn or aws:SourceAccount. IAM Access Analyzer finds roles and resources shared outside your organization.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Solution</span>What the attacker does inside</h3>
+<p>To stay, the attacker creates users, keys and console passwords, or changes a role's trust policy. To hide, they try to stop CloudTrail or change the password policy.</p>
+<p>An SCP denies those actions to everyone except a privileged role; we covered CloudTrail protection in the recipes lesson. What cannot be blocked is detected: GuardDuty has findings such as Persistence:IAMUser/AnomalousBehavior and Stealth:IAMUser/CloudTrailLoggingDisabled.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Solution</span>Detect and respond</h3>
+<p>GuardDuty alerts with findings such as CredentialAccess:IAMUser/AnomalousBehavior, PrivilegeEscalation:IAMUser/AnomalousBehavior or Policy:IAMUser/RootCredentialUsage. The response: deactivate the key, revoke the role's sessions and review in CloudTrail everything that was done.</p>
+<p>Revoking a role's sessions adds the AWSRevokeOlderSessions policy, which denies everything to credentials issued before that moment. For Identity Center roles, the session is revoked in Identity Center.</p>
+<p class="nt warn"><b>Watch out:</b> Look for what the attacker created: users, keys, roles, functions, instances. If you do not delete it, they get back in.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: a lock for every door</h3>
+<p>Most IAM incidents start with a valid credential in the wrong hands. Fewer long-term credentials, fewer permissions and more detection.</p>
+
+<table><thead><tr><th>Door</th><th>Control</th></tr></thead><tbody><tr><td>Leaked access key</td><td>Identity Center, roles, OIDC; SCP against new users and keys</td></tr><tr><td>Console without MFA</td><td>MFA required with Identity Center</td></tr><tr><td>Instance credentials (SSRF)</td><td>IMDSv2 required; GuardDuty</td></tr><tr><td>Privilege escalation</td><td>Scoped PassRole; SCP; permission boundaries</td></tr><tr><td>Open trust</td><td>ExternalId, aws:SourceArn, Access Analyzer</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#iamataques-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/red/" rel="prev">Previous lesson: Centralized network: one network for the whole organization</a><a href="../../../en/lesson/iamsesiones/" rel="next">Next lesson: Where and how long: network, console and session duration</a></nav>
+</main>
+</body>
+</html>

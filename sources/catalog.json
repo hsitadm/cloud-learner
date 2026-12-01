@@ -143,8 +143,8 @@
       },
       "SIGNIN_SESSION_DURATION": {
         "name": "SCP: limit OAuth sign-in session duration (aws login) to 5 days",
-        "status": "planned",
-        "lesson": null,
+        "status": "covered",
+        "lesson": "iamsesiones",
         "note": "Detectado por watch-sources el 01/12/2026: aws-samples/service-control-policy-examples agregó (28 y 30/11/2026) Deny-OAuth-sign-in-sessions-longer-than-5-days (signin:CreateOAuth2Token + signin:MaxSigninSessionDuration) y Deny-configuring-sign-in-session-duration-longer-than-5-days (iam:RequestSigninSessionDuration). La parte de Bedrock que usa la lección recetas no cambió. Candidato para la lección de gobierno de IAM dentro de las cuentas."
       },
       "LZ_OU_STRATEGY": {
@@ -166,6 +166,21 @@
         "name": "Centralized network (Network account, Transit Gateway, centralized egress, IPAM, RAM)",
         "status": "covered",
         "lesson": "red"
+      },
+      "IAM_ATTACKS": {
+        "name": "How attackers really get in through IAM (leaked keys, SSRF/IMDS, PassRole, trust, persistence, response)",
+        "status": "covered",
+        "lesson": "iamataques"
+      },
+      "IAM_NETWORK_SESSIONS": {
+        "name": "Network filtering (aws:SourceIp, official network SCPs), Console Private Access, session duration, aws login SCPs, revoking sessions",
+        "status": "covered",
+        "lesson": "iamsesiones"
+      },
+      "IAM_LEAST_PRIVILEGE": {
+        "name": "Permission boundaries, scoped PassRole, ABAC and IAM Access Analyzer",
+        "status": "covered",
+        "lesson": "iamminimo"
       }
     }
   }

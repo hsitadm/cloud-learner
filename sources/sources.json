@@ -86,6 +86,7 @@
           "type": "page",
           "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/Service-specific-controls/README.md",
           "lessons": [
+            "iamsesiones",
             "recetas"
           ]
         },
@@ -658,7 +659,164 @@
           "type": "page",
           "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/Privileged-access-controls/README.md",
           "lessons": [
+            "iamataques",
+            "iamsesiones",
             "red"
+          ]
+        },
+        {
+          "id": "iam-best-practices",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "lessons": [
+            "iamataques",
+            "iamminimo"
+          ]
+        },
+        {
+          "id": "iam-access-keys",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+          "lessons": [
+            "iamataques"
+          ]
+        },
+        {
+          "id": "aws-compromised-key-quarantine",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV3.html",
+          "lessons": [
+            "iamataques"
+          ]
+        },
+        {
+          "id": "ec2-imds",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
+          "lessons": [
+            "iamataques"
+          ]
+        },
+        {
+          "id": "iam-passrole",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+          "lessons": [
+            "iamataques",
+            "iamminimo"
+          ]
+        },
+        {
+          "id": "iam-confused-deputy",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html",
+          "lessons": [
+            "iamataques"
+          ]
+        },
+        {
+          "id": "guardduty-iam-findings",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html",
+          "lessons": [
+            "iamataques"
+          ]
+        },
+        {
+          "id": "iam-revoke-sessions",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html",
+          "lessons": [
+            "iamataques",
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "iam-deny-ip",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_aws_deny-ip.html",
+          "lessons": [
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "iam-condition-keys",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html",
+          "lessons": [
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "console-private-access",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-private-access.html",
+          "lessons": [
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "iam-role-max-session",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_update-role-settings.html",
+          "lessons": [
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "identity-center-session-duration",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/howtosessionduration.html",
+          "lessons": [
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "signin-service-auth",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssignin.html",
+          "lessons": [
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "scp-example-protect-platform",
+          "type": "page",
+          "url": "https://raw.githubusercontent.com/aws-samples/service-control-policy-examples/main/Protect-cloud-platform-resource/README.md",
+          "lessons": [
+            "iamsesiones"
+          ]
+        },
+        {
+          "id": "iam-permissions-boundaries",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+          "lessons": [
+            "iamminimo"
+          ]
+        },
+        {
+          "id": "iam-abac",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html",
+          "lessons": [
+            "iamminimo"
+          ]
+        },
+        {
+          "id": "iam-access-analyzer",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html",
+          "lessons": [
+            "iamminimo"
+          ]
+        },
+        {
+          "id": "iam-access-analyzer-validation",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html",
+          "lessons": [
+            "iamminimo"
           ]
         }
       ]

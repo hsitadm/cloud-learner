@@ -56,14 +56,24 @@ Basado en la guía de AWS [Organizing Your AWS Environment Using Multiple Accoun
 | `observabilidad` Observabilidad centralizada | ✅ | Monitoring vs. Log Archive, CloudWatch cross-account observability (sink, links, tipos de datos), centralización de CloudWatch Logs, protección de Log Archive, S3 Object Lock, Security Lake, costos y soberanía |
 | `red` Red centralizada | ✅ | Cuenta Network como hub, IPAM delegado (y por qué no con register-delegated-administrator), Transit Gateway compartido con tablas por ambiente, salida centralizada con NAT y su costo, inspección con Network Firewall por zonas, VPC compartidas, SCP contra la conectividad pública |
 
-## Módulo 07 · Costos y detección
+## Módulo 07 · IAM: la puerta de entrada
+
+Enfocado en lo que pasa de verdad: cómo entran los atacantes y qué control cierra cada puerta, con evidencia publicada por AWS (por ejemplo, la política `AWSCompromisedKeyQuarantineV3`) y las SCP del repositorio oficial de ejemplos.
+
+| Lección | Estado | Qué enseña |
+|---|---|---|
+| `iamataques` Cómo entran de verdad | ✅ | Las cuatro puertas (llaves filtradas, consola sin MFA, credenciales de instancia, confianza abierta), lo que AWS bloquea al detectar una llave expuesta, credenciales temporales (Identity Center, OIDC, Roles Anywhere), SSRF e IMDSv2, escalada con PassRole, confused deputy, persistencia, detección con GuardDuty y respuesta |
+| `iamsesiones` Dónde y cuánto | ✅ | `aws:SourceIp` y sus trampas, SCP oficiales de red para usuarios IAM y para Identity Center, Console Private Access, duración de sesiones, SCP de `aws login` (5 días), revocar sesiones, qué rompe el filtrado por red |
+| `iamminimo` Mínimo privilegio en la práctica | ✅ | Permission boundaries, delegar la creación de roles con `iam:PermissionsBoundary`, PassRole con `iam:PassedToService`, ABAC, Access Analyzer (acceso sin usar, externo, validación) |
+
+## Módulo 08 · Costos y detección
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
 | `costos` Gobierno de costos | ✅ | Facturación consolidada, compartir RI y Savings Plans (abierto, priorizado, restringido), etiquetas de asignación de costos (activación y backfill), Cost Categories, AWS Budgets con pronóstico, acciones de presupuesto (SCP, IAM, detener EC2/RDS), Cost Anomaly Detection, y por qué avisar no es detener |
 | `detectivos` Controles detectivos | ✅ | Trail de organización en Log Archive, AWS Config (recorder y reglas), reglas de organización con `PutOrganizationConfigRule`, conformance packs, agregador, remediación con SSM Automation; Audit Manager en mantenimiento desde el 30/04/2026 |
 
-## Módulo 08 · Casos reales
+## Módulo 09 · Casos reales
 
 | Lección | Estado | Qué enseña |
 |---|---|---|
