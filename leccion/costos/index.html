@@ -76,6 +76,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <section class="st"><h3><span>Paso 7 · Solución</span>Acciones de presupuesto: actuar solo</h3>
 <p>Al llegar a un umbral, el presupuesto puede ejecutar una acción, automática o después de tu aprobación: aplicar una política de IAM, aplicar una SCP, o detener instancias de EC2 o RDS.</p>
 <p>Desde la cuenta de administración puedes aplicar una SCP a otra cuenta, pero no detener instancias de EC2 o RDS de otra cuenta.</p>
+<p class="nt key"><b>Idea clave:</b> Nuevo: un presupuesto de IA puede bloquear Bedrock al llegar al 100%. AWS Budgets crea y administra una SCP con la etiqueta budgets:managed que niega bedrock:InvokeModel* y se levanta al empezar el nuevo período. Debe crearse desde la cuenta de administración, cubrir solo Bedrock con todos los modelos, y no aplica a la cuenta de administración.</p>
 <p class="nt warn"><b>Atención:</b> Una SCP aplicada por un presupuesto afecta a toda la cuenta. Usa aprobación manual hasta confiar en el umbral.</p></section>
 <section class="st"><h3><span>Paso 8 · Solución</span>Cost Anomaly Detection: gastos raros</h3>
 <p>Cost Anomaly Detection usa aprendizaje automático para encontrar gastos fuera de lo normal, considerando la estacionalidad y el crecimiento. Corre unas tres veces al día y usa los datos de Cost Explorer, que tienen hasta 24 horas de atraso.</p>

@@ -479,6 +479,10 @@
     "iam-access-analyzer-validation": {
       "hash": "bf596ef3900afe14",
       "chars": 5814
+    },
+    "budgets-block-bedrock": {
+      "hash": "acb56cf9f633da0b",
+      "chars": 6159
     }
   }
 }

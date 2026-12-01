@@ -76,6 +76,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <section class="st"><h3><span>Step 7 · Solution</span>Budget actions: act on its own</h3>
 <p>When a threshold is reached, the budget can run an action, automatically or after your approval: apply an IAM policy, apply an SCP, or stop EC2 or RDS instances.</p>
 <p>From the management account you can apply an SCP to another account, but you cannot stop EC2 or RDS instances in another account.</p>
+<p class="nt key"><b>Key idea:</b> New: an AI budget can block Bedrock when it reaches 100%. AWS Budgets creates and manages an SCP tagged budgets:managed that denies bedrock:InvokeModel* and lifts it when the new period starts. It must be created from the management account, cover only Bedrock with all models, and it does not apply to the management account.</p>
 <p class="nt warn"><b>Watch out:</b> An SCP applied by a budget affects the whole account. Use manual approval until you trust the threshold.</p></section>
 <section class="st"><h3><span>Step 8 · Solution</span>Cost Anomaly Detection: unusual spend</h3>
 <p>Cost Anomaly Detection uses machine learning to find unusual spend, taking seasonality and growth into account. It runs about three times a day and uses Cost Explorer data, which can be up to 24 hours behind.</p>

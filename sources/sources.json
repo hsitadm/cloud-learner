@@ -818,6 +818,15 @@
           "lessons": [
             "iamminimo"
           ]
+        },
+        {
+          "id": "budgets-block-bedrock",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-block-bedrock.html",
+          "lessons": [
+            "costos",
+            "recetas"
+          ]
         }
       ]
     }
