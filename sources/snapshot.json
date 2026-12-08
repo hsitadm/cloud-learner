@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2026-12-08",
   "sources": {
     "orgs-policy-types-api": {
       "items": [
@@ -58,6 +58,30 @@
     },
     "whats-new": {
       "items": [
+        {
+          "title": "AWS Quick introduces usage datasets for organization-wide observability",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/",
+          "date": "Mon, 07 Dec 2026 19:00:00 GMT",
+          "match": [
+            "iam identity center"
+          ]
+        },
+        {
+          "title": "Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+          "date": "Tue, 01 Dec 2026 16:11:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
+        {
+          "title": "AWS announces AI cost governance in AWS Billing and Cost Management",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/",
+          "date": "Tue, 01 Dec 2026 08:54:00 GMT",
+          "match": [
+            "iam identity center"
+          ]
+        },
         {
           "title": "New features for AWS Quick include Kiro integration and a shared license",
           "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/",
@@ -357,8 +381,8 @@
       "chars": 5800
     },
     "cw-logs-centralization": {
-      "hash": "7c289d4ab21aebd7",
-      "chars": 24841
+      "hash": "d4f86e217b3037a7",
+      "chars": 24753
     },
     "s3-object-lock": {
       "hash": "a13f3fdd2e036f99",
@@ -457,8 +481,8 @@
       "chars": 3225
     },
     "signin-service-auth": {
-      "hash": "e2db8a10d6f7d24e",
-      "chars": 9332
+      "hash": "35235cab7ef51d75",
+      "chars": 9100
     },
     "scp-example-protect-platform": {
       "hash": "29472b9c765121df",
