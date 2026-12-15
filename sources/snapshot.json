@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2026-12-15",
   "sources": {
     "orgs-policy-types-api": {
       "items": [
@@ -58,6 +58,46 @@
     },
     "whats-new": {
       "items": [
+        {
+          "title": "AWS CloudFormation now supports organization-wide private type sharing",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-registry-org-sharing/",
+          "date": "Wed, 09 Dec 2026 19:53:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
+        {
+          "title": "Amazon RDS for Oracle now supports October 2026 Release Update and Supplemental Patch Bundle",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/rds-oracle-oct-2026-ru-spb/",
+          "date": "Tue, 08 Dec 2026 23:30:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
+        {
+          "title": "AWS Organizations introduces one-time passcode verification for accepting account invitations",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-orgs-one-time-passcode-verification/",
+          "date": "Tue, 08 Dec 2026 08:00:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
+        {
+          "title": "AWS Quick introduces usage datasets for organization-wide observability",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-introduces-usage-datasets-organization-wide-observability/",
+          "date": "Mon, 07 Dec 2026 19:00:00 GMT",
+          "match": [
+            "iam identity center"
+          ]
+        },
+        {
+          "title": "Announcing AWS Assurance, an AI-powered compliance service for continuous monitoring and audit readiness",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/",
+          "date": "Tue, 01 Dec 2026 16:11:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
         {
           "title": "New features for AWS Quick include Kiro integration and a shared license",
           "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/",
@@ -169,8 +209,8 @@
       "chars": 2777
     },
     "ai-opt-out-syntax": {
-      "hash": "01748e13255848e6",
-      "chars": 9556
+      "hash": "292edbfd2134fdcc",
+      "chars": 9566
     },
     "ct-what-is": {
       "hash": "472f8596b8f64202",
@@ -221,7 +261,7 @@
       "chars": 7865
     },
     "orgs-securityhub-cspm": {
-      "hash": "1f716a2da916a448",
+      "hash": "c185d8dbf71465fd",
       "chars": 13346
     },
     "orgs-guardduty": {
@@ -249,32 +289,32 @@
       "chars": 3941
     },
     "api-describe-effective-policy": {
-      "hash": "42c459b1d6d42bf0",
-      "chars": 18994
+      "hash": "2d9c0602b73bac5d",
+      "chars": 20063
     },
     "billing-consolidated": {
       "hash": "01b0df466152792d",
       "chars": 2978
     },
     "billing-ri-sp-sharing": {
-      "hash": "f376542404465620",
-      "chars": 10697
+      "hash": "652479e24bc9ce06",
+      "chars": 11024
     },
     "billing-cost-allocation-tags": {
       "hash": "8b3d4501495c6695",
       "chars": 4961
     },
     "billing-activate-tags": {
-      "hash": "aa1b20090a6e0dcf",
-      "chars": 2748
+      "hash": "424a117a84055bcf",
+      "chars": 3986
     },
     "billing-tag-backfill": {
-      "hash": "bc8902afbaa470bf",
-      "chars": 2828
+      "hash": "2953443b1221cb7f",
+      "chars": 3246
     },
     "billing-cost-categories": {
-      "hash": "10fcfe10caa4f7e3",
-      "chars": 10876
+      "hash": "c84be7e127b2d96b",
+      "chars": 12612
     },
     "budgets-managing": {
       "hash": "42408a96f8dfb8e3",
@@ -357,8 +397,8 @@
       "chars": 5800
     },
     "cw-logs-centralization": {
-      "hash": "7c289d4ab21aebd7",
-      "chars": 24841
+      "hash": "d4f86e217b3037a7",
+      "chars": 24753
     },
     "s3-object-lock": {
       "hash": "a13f3fdd2e036f99",
@@ -441,8 +481,8 @@
       "chars": 2254
     },
     "iam-condition-keys": {
-      "hash": "14465e6a89fee145",
-      "chars": 132223
+      "hash": "f0f13778ff301828",
+      "chars": 132685
     },
     "console-private-access": {
       "hash": "4e873689ba39ef25",
@@ -457,8 +497,8 @@
       "chars": 3225
     },
     "signin-service-auth": {
-      "hash": "e2db8a10d6f7d24e",
-      "chars": 9332
+      "hash": "35235cab7ef51d75",
+      "chars": 9100
     },
     "scp-example-protect-platform": {
       "hash": "29472b9c765121df",
@@ -501,8 +541,8 @@
       "chars": 4032
     },
     "cfn-organizations-policy": {
-      "hash": "b24fa465b53bcc09",
-      "chars": 9450
+      "hash": "8c051290f1f866d0",
+      "chars": 9476
     },
     "iam-access-denied": {
       "hash": "3d539b8a4f6aab1a",
@@ -525,8 +565,8 @@
       "chars": 9737
     },
     "shared-responsibility": {
-      "hash": "a1aef3f7e1b5a69f",
-      "chars": 12722
+      "hash": "31b5882905445e07",
+      "chars": 12768
     }
   }
 }
