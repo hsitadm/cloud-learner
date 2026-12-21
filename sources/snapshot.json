@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2026-12-21",
   "sources": {
     "orgs-policy-types-api": {
       "items": [
@@ -53,11 +53,68 @@
       "chars": 9451
     },
     "rcp-page": {
-      "hash": "275b3019a7966ce7",
-      "chars": 12416
+      "hash": "abdf51552d4cdfb6",
+      "chars": 12144
     },
     "whats-new": {
       "items": [
+        {
+          "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
+          "date": "Fri, 18 Dec 2026 22:43:00 GMT",
+          "match": [
+            "aws organizations",
+            "aws control tower"
+          ]
+        },
+        {
+          "title": "AWS IAM Identity Center now supports disabling and enabling users through the Identity Store API",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/",
+          "date": "Fri, 18 Dec 2026 08:00:00 GMT",
+          "match": [
+            "iam identity center"
+          ]
+        },
+        {
+          "title": "Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/",
+          "date": "Thu, 17 Dec 2026 08:00:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
+        {
+          "title": "Amazon RDS for MariaDB supports MariaDB minor version 10.11.20, 11.4.14, 11.8.10, and 12.3.4",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-mariadb-community-versions/",
+          "date": "Wed, 16 Dec 2026 17:00:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
+        {
+          "title": "AWS IAM Identity Center now supports multiple external identity providers",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/",
+          "date": "Wed, 16 Dec 2026 08:00:00 GMT",
+          "match": [
+            "iam identity center"
+          ]
+        },
+        {
+          "title": "AWS Quick extends trusted identity propagation to IAM-federated users",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/",
+          "date": "Tue, 15 Dec 2026 18:52:00 GMT",
+          "match": [
+            "iam identity center"
+          ]
+        },
+        {
+          "title": "AWS Resilience Hub adds three new capabilities",
+          "link": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-resilience-hub-adds-three-new-capabilities/",
+          "date": "Mon, 14 Dec 2026 08:00:00 GMT",
+          "match": [
+            "aws organizations"
+          ]
+        },
         {
           "title": "New features for AWS Quick include Kiro integration and a shared license",
           "link": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-kiro-integration-shared-license/",
@@ -145,8 +202,8 @@
       "chars": 12428
     },
     "ec2-policy-syntax": {
-      "hash": "28ce3e65f0cd394e",
-      "chars": 26470
+      "hash": "3cd3fa091daa88e4",
+      "chars": 27089
     },
     "tag-policies": {
       "hash": "db58c0766ddfeadb",
@@ -169,8 +226,8 @@
       "chars": 2777
     },
     "ai-opt-out-syntax": {
-      "hash": "01748e13255848e6",
-      "chars": 9556
+      "hash": "292edbfd2134fdcc",
+      "chars": 9566
     },
     "ct-what-is": {
       "hash": "472f8596b8f64202",
@@ -221,7 +278,7 @@
       "chars": 7865
     },
     "orgs-securityhub-cspm": {
-      "hash": "1f716a2da916a448",
+      "hash": "c185d8dbf71465fd",
       "chars": 13346
     },
     "orgs-guardduty": {
@@ -249,40 +306,40 @@
       "chars": 3941
     },
     "api-describe-effective-policy": {
-      "hash": "42c459b1d6d42bf0",
-      "chars": 18994
+      "hash": "2d9c0602b73bac5d",
+      "chars": 20063
     },
     "billing-consolidated": {
       "hash": "01b0df466152792d",
       "chars": 2978
     },
     "billing-ri-sp-sharing": {
-      "hash": "f376542404465620",
-      "chars": 10697
+      "hash": "20d4b830d072e715",
+      "chars": 11613
     },
     "billing-cost-allocation-tags": {
       "hash": "8b3d4501495c6695",
       "chars": 4961
     },
     "billing-activate-tags": {
-      "hash": "aa1b20090a6e0dcf",
-      "chars": 2748
+      "hash": "424a117a84055bcf",
+      "chars": 3986
     },
     "billing-tag-backfill": {
-      "hash": "bc8902afbaa470bf",
-      "chars": 2828
+      "hash": "2953443b1221cb7f",
+      "chars": 3246
     },
     "billing-cost-categories": {
-      "hash": "10fcfe10caa4f7e3",
-      "chars": 10876
+      "hash": "c84be7e127b2d96b",
+      "chars": 12612
     },
     "budgets-managing": {
-      "hash": "42408a96f8dfb8e3",
-      "chars": 6199
+      "hash": "9db0df7c1f2bf89b",
+      "chars": 6314
     },
     "budgets-actions": {
-      "hash": "cdbdf01155363fdd",
-      "chars": 2248
+      "hash": "88a8dbc29f8be27d",
+      "chars": 2244
     },
     "cost-anomaly-detection": {
       "hash": "541c63fc9d62763b",
@@ -357,8 +414,8 @@
       "chars": 5800
     },
     "cw-logs-centralization": {
-      "hash": "7c289d4ab21aebd7",
-      "chars": 24841
+      "hash": "d4f86e217b3037a7",
+      "chars": 24753
     },
     "s3-object-lock": {
       "hash": "a13f3fdd2e036f99",
@@ -441,8 +498,8 @@
       "chars": 2254
     },
     "iam-condition-keys": {
-      "hash": "14465e6a89fee145",
-      "chars": 132223
+      "hash": "8d259a72fc8de015",
+      "chars": 145533
     },
     "console-private-access": {
       "hash": "4e873689ba39ef25",
@@ -457,8 +514,8 @@
       "chars": 3225
     },
     "signin-service-auth": {
-      "hash": "e2db8a10d6f7d24e",
-      "chars": 9332
+      "hash": "35235cab7ef51d75",
+      "chars": 9100
     },
     "scp-example-protect-platform": {
       "hash": "29472b9c765121df",
@@ -481,8 +538,8 @@
       "chars": 5814
     },
     "budgets-block-bedrock": {
-      "hash": "acb56cf9f633da0b",
-      "chars": 6159
+      "hash": "a7cf53466845fc6a",
+      "chars": 6482
     },
     "orgs-quotas": {
       "hash": "dacb8ca45c237a0f",
@@ -501,8 +558,8 @@
       "chars": 4032
     },
     "cfn-organizations-policy": {
-      "hash": "b24fa465b53bcc09",
-      "chars": 9450
+      "hash": "8c051290f1f866d0",
+      "chars": 9476
     },
     "iam-access-denied": {
       "hash": "3d539b8a4f6aab1a",
@@ -525,8 +582,8 @@
       "chars": 9737
     },
     "shared-responsibility": {
-      "hash": "a1aef3f7e1b5a69f",
-      "chars": 12722
+      "hash": "ee3863e8a90c8a14",
+      "chars": 12761
     }
   }
 }
