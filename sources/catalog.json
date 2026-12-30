@@ -247,7 +247,8 @@
       },
       "PIPELINE_CASE": {
         "name": "End-to-end case: from an insecure pipeline to a secure one",
-        "status": "planned"
+        "status": "covered",
+        "lesson": "pipecaso"
       }
     }
   }

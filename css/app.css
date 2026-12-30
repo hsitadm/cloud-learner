@@ -179,7 +179,7 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
 .lnk{fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;opacity:.9}
 .lnk.d{stroke-dasharray:4 6;opacity:.45}
 /* color por carril: el punto y su flecha toman el color de quien los envía */
-.ln-orange{--ln:#f08a35;--lk:light-dark(#b35a10,#f3a35f)}.ln-blue{--ln:#4f8fe0;--lk:light-dark(#2a63ad,#8bb8f2)}.ln-violet{--ln:#9b6fe0;--lk:light-dark(#6c3fb5,#c3a5f5)}.ln-yellow{--ln:#f2c22e;--lk:light-dark(#8a6a00,#f2cf5b)}
+.ln-orange{--ln:#f08a35;--lk:light-dark(#b35a10,#f3a35f)}.ln-blue{--ln:#4f8fe0;--lk:light-dark(#2a63ad,#8bb8f2)}.ln-violet{--ln:#9b6fe0;--lk:light-dark(#6c3fb5,#c3a5f5)}.ln-yellow{--ln:#f2c22e;--lk:light-dark(#8a6a00,#f2cf5b)}.ln-green{--ln:#3fae7a;--lk:light-dark(#1d7a50,#7fd6ab)}
 .lnk[class*="ln-"]{stroke:var(--lk);stroke-width:2.4}.pkt[class*="ln-"] .pk{fill:var(--ln)}.leg i[class*="ln-"]{background:var(--ln)}.leg i+i{margin-left:-3px}
 .lnk.hc{stroke:var(--green3);stroke-dasharray:3 5;opacity:.8}
 .lnk.bad{stroke:var(--redink)}.lnk.atk{stroke:var(--redink);stroke-width:3}

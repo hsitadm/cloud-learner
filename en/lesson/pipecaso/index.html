@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The full case: from open to locked — Cloud Learner</title>
+<meta name="description" content="One store, three applications and an open pipeline. You lock it layer by layer and repeat the attacks after each one to see where they stop. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipecaso/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipecaso/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipecaso/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="The full case: from open to locked">
+<meta property="og:description" content="One store, three applications and an open pipeline. You lock it layer by layer and repeat the attacks after each one to see where they stop.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipecaso/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The full case: from open to locked">
+<meta name="twitter:description" content="One store, three applications and an open pipeline. You lock it layer by layer and repeat the attacks after each one to see where they stop.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The full case: from open to locked","description":"One store, three applications and an open pipeline. You lock it layer by layer and repeat the attacks after each one to see where they stop.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipecaso/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipecaso/" hreflang="es">Versión en español</a></p>
+<h1>The full case: from open to locked</h1>
+<p class="lede">One store, three applications and an open pipeline. You lock it layer by layer and repeat the attacks after each one to see where they stop.</p>
+<p class="chips"><span>15 min</span><span>Advanced</span><span>13 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipecaso-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>See the full path of an attack</li><li>Decide where to start</li><li>Understand what each layer stops and what it does not</li><li>Replace a broad role without stopping deployments</li><li>Leave with a work plan</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Problem</span>The store, just as you find it</h3>
+<p>It is a fictional company with three applications: store, payments and reports. All three pipelines use the same connection, which leads to an administrator role.</p>
+<p>It works, and it has not failed in two years. That is why nobody has reviewed it.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Attack</span>Attack 1: from one stolen account to all three applications</h3>
+<p>The attacker steals one person's account, creates a branch and changes the pipeline file. The connection accepts any branch and the role can do anything.</p>
+<p>One stolen account, and three applications fell. There was no alert.</p>
+</section>
+<section class="st"><h3><span>Step 3 · Concept</span>Where do you start?</h3>
+<p>There are four jobs: see, lock, split and verify. Doing them all at once stops the teams, and doing none leaves the door open.</p>
+<p>Start with what protects the most and breaks the least. An alert does not stop any deployment. A badly made new role does.</p>
+<p class="nt key"><b>Key idea:</b> This order is a recommendation, not a rule. If you have a leaked key or an attack in progress, that comes first.</p></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Layer 1, see: the attack gets through, but you find out</h3>
+<p>You list the roles that trust Azure DevOps and set an alert for every use of the administrator role.</p>
+<p>The attack still reaches everything. The difference is that now an alert goes off and you can close the connection in minutes, not weeks.</p>
+<p class="nt warn"><b>Watch out:</b> This alert also goes off with normal deployments. Use it to learn who depends on the role, and remove it when the old role is gone.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Layer 2, lock: the locks on the connection</h3>
+<p>The connection now accepts only the three known pipelines, only from main, with another person's approval and with the required template.</p>
+<p>It is set up in Azure DevOps and does not touch AWS or the applications. It is a lot of protection for little work.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>Attack 1 stops at the door</h3>
+<p>The attacker repeats the same thing: stolen account, branch, changed file. The connection asks which branch it comes from and does not hand over the key.</p>
+<p>To reach main, they need another person to review and approve their change.</p>
+<p class="nt key"><b>Key idea:</b> The role is still administrator. What changed is who can get to it.</p></section>
+<section class="st"><h3><span>Step 7 · Attack</span>Attack 2: in through the right door</h3>
+<p>This time the attacker steals nothing. They publish a bad version of a library the store uses, and someone updates it without knowing.</p>
+<p>The change reaches main, gets reviewed and approved. The locks open, as they should, and the bad code runs with the administrator role.</p>
+<p class="nt warn"><b>Watch out:</b> Many teams stop here: they protect the entrance and leave the broad role &quot;for later&quot;.</p></section>
+<section class="st"><h3><span>Step 8 · Solution</span>Layer 3, split: change the role without breaking anything</h3>
+<p>Do not trim the old role all at once. Create a new role next to it, only for the store, with its own connection and its exact sub. Move that pipeline, check it and go on to the next.</p>
+<p>IAM keeps the last time each role was used. When the old one is no longer used, remove its permissions for a few days. If nobody complains, delete it.</p>
+<p class="nt warn"><b>Watch out:</b> A pipeline that runs every three months counts too. IAM remembers up to 400 days of use: look at the date and ask before deleting.</p></section>
+<section class="st"><h3><span>Step 9 · Solution</span>Attack 2 touches a single application</h3>
+<p>The bad library gets in again. It has the store role, and that role does not open payments or reports.</p>
+<p>It tries to create an IAM user and AWS denies it. A pipeline should never try that, so that denial is the new alert.</p>
+<p class="nt key"><b>Key idea:</b> The store is compromised, and that is serious. But it is an incident in one application, not in the whole company.</p></section>
+<section class="st"><h3><span>Step 10 · Solution</span>Layer 4, verify: the image has to be yours</h3>
+<p>There is one more path: leave the pipeline alone and swap the image in the repository. With immutable tags, deployment by digest and signing, the cluster only accepts what you built.</p>
+<p>The attacker's image does not carry your signature, and it does not get in.</p>
+<p class="nt warn"><b>Watch out:</b> The signature says who made it, not whether it is good. The library from attack 2 would travel inside a properly signed image: that is why you still need pinned versions and scanning.</p></section>
+<section class="st"><h3><span>Step 11 · Solution</span>The same store, locked</h3>
+<p>They are the same three applications and the same teams. Each pipeline has its own connection, role and door, and the cluster checks what it receives.</p>
+<p>Compare it with step 1: there are no strange or expensive pieces. What changed is who can use what.</p>
+</section>
+<section class="st"><h3><span>Step 12 · Trade-off</span>Trade-off: locked is not invincible</h3>
+<p>A bad dependency can still damage one application. Whoever administers the connections can remove the locks: keep them few, and make sure every change lands in the audit log.</p>
+<p>The risk people forget most is the next pipeline. If it is born the old way, you are back at step 1.</p>
+<p class="nt key"><b>Key idea:</b> Make the safe path the easiest one: a template that already creates the connection, the role and the locks.</p></section>
+<section class="st"><h3><span>Step 13 · Summary</span>Summary: your work plan</h3>
+<p>Start with a single, low-risk application. Learn from it and repeat.</p>
+
+<table><thead><tr><th>Layer</th><th>You are done when…</th></tr></thead><tbody><tr><td>1. See</td><td>You have the list of roles and an alert that someone reads</td></tr><tr><td>2. Lock</td><td>A random branch cannot use the connection: you tested it</td></tr><tr><td>3. Split</td><td>No role opens more than one application, and the old one is gone</td></tr><tr><td>4. Verify</td><td>The cluster rejects an image without your signature: you tested it</td></tr><tr><td>Always</td><td>New pipelines are born this way, and you go over the list every month</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipecaso-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipedetectar/" rel="prev">Previous lesson: Detect and respond</a></nav>
+</main>
+</body>
+</html>
