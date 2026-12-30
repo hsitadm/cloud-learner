@@ -121,7 +121,7 @@ Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ata
 | 7 | `pipeimagen` Una imagen confiable | ✅ | Dependencias, escaneo, digest y firmas |
 | 8 | `pipepermisos` Permisos en AWS y EKS | ✅ | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
 | 9 | `pipedetectar` Detectar y responder | ✅ | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
-| 10 | Caso completo | Planificada | Del pipeline inseguro al seguro, de principio a fin |
+| 10 | `pipecaso` El caso completo | ✅ | Del pipeline inseguro al seguro en un solo mapa: ver, cerrar, separar y verificar, con los ataques repetidos después de cada capa, y cómo retirar un rol amplio sin detener despliegues |
 
 **Cambio del 01/07/2027, resuelto:** ese día Microsoft retira el emisor `vstoken.dev.azure.com` para las conexiones hacia Azure. AWS [confirmó con Microsoft](https://github.com/aws/aws-toolkit-azure-devops/issues/614) que las conexiones hacia AWS no cambian. La lección 4 lo explica en su paso 11, y el motor semanal vigila las dos páginas (`ado-issuer-retirement`, `aws-toolkit-issuer`).
 

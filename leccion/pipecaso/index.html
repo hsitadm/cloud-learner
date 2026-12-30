@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El caso completo: de abierto a cerrado — Cloud Learner</title>
+<meta name="description" content="Una tienda, tres aplicaciones y un pipeline abierto. Lo cierras capa por capa y repites los ataques después de cada una para ver dónde se detienen. Lección del módulo visual e interactivo de pipelines seguros de Azure DevOps a AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/pipecaso/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipecaso/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipecaso/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="El caso completo: de abierto a cerrado">
+<meta property="og:description" content="Una tienda, tres aplicaciones y un pipeline abierto. Lo cierras capa por capa y repites los ataques después de cada una para ver dónde se detienen.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/pipecaso/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="El caso completo: de abierto a cerrado">
+<meta name="twitter:description" content="Una tienda, tres aplicaciones y un pipeline abierto. Lo cierras capa por capa y repites los ataques después de cada una para ver dónde se detienen.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"El caso completo: de abierto a cerrado","description":"Una tienda, tres aplicaciones y un pipeline abierto. Lo cierras capa por capa y repites los ataques después de cada una para ver dónde se detienen.","url":"https://hsitadm.github.io/cloud-learner/leccion/pipecaso/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Avanzado","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Empezar desde cero · <a href="../../en/lesson/pipecaso/" hreflang="en">English version</a></p>
+<h1>El caso completo: de abierto a cerrado</h1>
+<p class="lede">Una tienda, tres aplicaciones y un pipeline abierto. Lo cierras capa por capa y repites los ataques después de cada una para ver dónde se detienen.</p>
+<p class="chips"><span>15 min</span><span>Avanzado</span><span>13 pasos</span></p>
+<a class="cta" href="../../?lang=es#pipecaso-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Ver el camino completo de un ataque</li><li>Decidir por dónde empezar</li><li>Entender qué frena cada capa y qué no</li><li>Cambiar un rol amplio sin detener despliegues</li><li>Salir con un plan de trabajo</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Problema</span>La tienda, tal como la encuentras</h3>
+<p>Es una empresa ficticia con tres aplicaciones: tienda, pagos y reportes. Los tres pipelines usan la misma conexión, que lleva a un rol administrador.</p>
+<p>Funciona, y lleva dos años sin fallar. Por eso nadie lo ha revisado.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Ataque</span>Ataque 1: de una cuenta robada a las tres aplicaciones</h3>
+<p>El atacante roba la cuenta de una persona, crea una rama y cambia el archivo del pipeline. La conexión acepta cualquier rama y el rol puede con todo.</p>
+<p>Una sola cuenta robada, y cayeron tres aplicaciones. No hubo ninguna alerta.</p>
+</section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>¿Por dónde empiezas?</h3>
+<p>Hay cuatro trabajos: ver, cerrar, separar y verificar. Hacerlos todos a la vez detiene a los equipos, y no hacer ninguno deja la puerta abierta.</p>
+<p>Empieza por lo que protege más y rompe menos. Una alerta no detiene ningún despliegue. Un rol nuevo mal hecho, sí.</p>
+<p class="nt key"><b>Idea clave:</b> Este orden es una recomendación, no una norma. Si tienes una llave filtrada o un ataque en curso, eso va primero.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Capa 1, ver: el ataque pasa, pero te enteras</h3>
+<p>Haces la lista de roles que confían en Azure DevOps y pones una alerta cada vez que se usa el rol administrador.</p>
+<p>El ataque todavía llega a todo. La diferencia es que ahora suena un aviso y puedes cerrar la conexión en minutos, no en semanas.</p>
+<p class="nt warn"><b>Atención:</b> Esta alerta también suena con los despliegues normales. Úsala para saber quién depende del rol, y retírala cuando el rol viejo desaparezca.</p></section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Capa 2, cerrar: los candados de la conexión</h3>
+<p>La conexión ahora solo acepta los tres pipelines conocidos, solo desde main, con aprobación de otra persona y con la plantilla obligatoria.</p>
+<p>Se configura en Azure DevOps y no toca AWS ni las aplicaciones. Es mucha protección por poco trabajo.</p>
+</section>
+<section class="st"><h3><span>Paso 6 · Solución</span>El ataque 1 se queda en la puerta</h3>
+<p>El atacante repite lo mismo: cuenta robada, rama, archivo cambiado. La conexión pregunta de qué rama viene y no le da la llave.</p>
+<p>Para llegar a main necesita que otra persona revise y apruebe su cambio.</p>
+<p class="nt key"><b>Idea clave:</b> El rol sigue siendo administrador. Lo que cambió es quién puede llegar a él.</p></section>
+<section class="st"><h3><span>Paso 7 · Ataque</span>Ataque 2: entra por la puerta correcta</h3>
+<p>Ahora el atacante no roba nada. Publica una versión mala de una librería que usa la tienda, y alguien la actualiza sin saberlo.</p>
+<p>El cambio llega a main, se revisa y se aprueba. Los candados se abren, como deben, y el código malo corre con el rol administrador.</p>
+<p class="nt warn"><b>Atención:</b> Aquí se quedan muchos equipos: protegen la entrada y dejan el rol amplio &quot;para después&quot;.</p></section>
+<section class="st"><h3><span>Paso 8 · Solución</span>Capa 3, separar: cambiar el rol sin romper nada</h3>
+<p>No recortes el rol viejo de golpe. Crea al lado un rol nuevo, solo para la tienda, con su propia conexión y su sub exacto. Mueve ese pipeline, comprueba y sigue con el siguiente.</p>
+<p>IAM guarda cuándo se usó cada rol por última vez. Cuando el viejo deje de usarse, quítale los permisos unos días. Si nadie se queja, bórralo.</p>
+<p class="nt warn"><b>Atención:</b> Un pipeline que corre cada tres meses también cuenta. IAM recuerda hasta 400 días de uso: mira la fecha y pregunta antes de borrar.</p></section>
+<section class="st"><h3><span>Paso 9 · Solución</span>El ataque 2 toca una sola aplicación</h3>
+<p>La librería mala vuelve a entrar. Tiene el rol de la tienda, y ese rol no abre pagos ni reportes.</p>
+<p>Intenta crear un usuario de IAM y AWS se lo niega. Un pipeline no debería intentar eso nunca, así que ese rechazo es la nueva alerta.</p>
+<p class="nt key"><b>Idea clave:</b> La tienda está comprometida, y es grave. Pero es un incidente de una aplicación, no de la empresa.</p></section>
+<section class="st"><h3><span>Paso 10 · Solución</span>Capa 4, verificar: la imagen tiene que ser la tuya</h3>
+<p>Queda otro camino: no tocar el pipeline y cambiar la imagen en el repositorio. Con etiquetas inmutables, despliegue por digest y firma, el clúster solo acepta lo que construiste tú.</p>
+<p>La imagen del atacante no lleva tu firma, y no entra.</p>
+<p class="nt warn"><b>Atención:</b> La firma dice quién la hizo, no si es buena. La librería del ataque 2 iría dentro de una imagen bien firmada: por eso siguen haciendo falta versiones fijas y escaneo.</p></section>
+<section class="st"><h3><span>Paso 11 · Solución</span>La misma tienda, cerrada</h3>
+<p>Son las mismas tres aplicaciones y los mismos equipos. Cada pipeline tiene su conexión, su rol y su puerta, y el clúster comprueba lo que recibe.</p>
+<p>Compara con el paso 1: no hay piezas raras ni caras. Lo que cambió es quién puede usar qué.</p>
+</section>
+<section class="st"><h3><span>Paso 12 · Trade-off</span>Trade-off: cerrado no es invencible</h3>
+<p>Una dependencia mala todavía puede dañar una aplicación. Quien administra las conexiones puede quitar los candados: que sean pocas personas, y que cada cambio quede en la auditoría.</p>
+<p>El riesgo que más se olvida es el siguiente pipeline. Si nace con el método viejo, vuelves al paso 1.</p>
+<p class="nt key"><b>Idea clave:</b> Haz que el camino seguro sea el más fácil: una plantilla que ya cree la conexión, el rol y los candados.</p></section>
+<section class="st"><h3><span>Paso 13 · Resumen</span>Resumen: tu plan de trabajo</h3>
+<p>Empieza con una sola aplicación, de poco riesgo. Aprende con ella y repite.</p>
+
+<table><thead><tr><th>Capa</th><th>Lo terminas cuando…</th></tr></thead><tbody><tr><td>1. Ver</td><td>Tienes la lista de roles y una alerta que alguien lee</td></tr><tr><td>2. Cerrar</td><td>Una rama cualquiera no puede usar la conexión: lo probaste</td></tr><tr><td>3. Separar</td><td>Ningún rol abre más de una aplicación, y el viejo ya no existe</td></tr><tr><td>4. Verificar</td><td>El clúster rechaza una imagen sin tu firma: lo probaste</td></tr><tr><td>Siempre</td><td>Los pipelines nuevos nacen así, y repasas la lista cada mes</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#pipecaso-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/pipedetectar/" rel="prev">Lección anterior: Detectar y responder</a></nav>
+</main>
+</body>
+</html>

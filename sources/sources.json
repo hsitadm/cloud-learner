@@ -1338,6 +1338,14 @@
           "lessons": [
             "pipedetectar"
           ]
+        },
+        {
+          "id": "iam-delete-role",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage_delete.html",
+          "lessons": [
+            "pipecaso"
+          ]
         }
       ]
     }

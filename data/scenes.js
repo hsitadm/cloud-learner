@@ -513,6 +513,39 @@ pipedetectar:{min:15,lvl:'adv',mod:10,steps:[
 {k:'resumo',s:()=>({e:[blk('p',...at(-15,-14),'violet',tl('pdBefore'),{ic:'key',s:2.2,h:34,b:[tl('pdRoleChanges')]}),blk('d',...at(1,-14),'green',tl('pdDuring'),{ic:'web',s:2.2,h:34,b:[tl('pdAlert')]}),blk('c',...at(17,-14),'green',tl('pdContain'),{ic:'lock',s:2.2,h:34,b:[tl('pdDoorFirst'),'ok']}),blk('l',...at(33,-14),'blue',tl('pdAfter'),{ic:'shield',s:2.2,h:34,b:[tl('pdHunt'),'ok']})],f:[['p','d',1],['d','c',1],['c','l',1]]})}
 ]},
 
+pipecaso:{min:15,lvl:'adv',mod:10,steps:[
+/* Un solo mapa para toda la lección (mismos ids): v = avisos, k = candados, s = una conexión y un rol por aplicación, g = clúster que verifica; a = ataque: 'r' rama, 'd' dependencia. El ataque siempre entra por la tienda (carril 0). */
+...(()=>{const Y=[-28,-14,0],N=()=>[tl('ppShop'),tl('ppPay'),tl('ppRep')],
+ M=({v,k,s,g,a})=>{const st=a==='r'&&k,pass=a&&!st,hit=i=>pass&&(!s||!i),bg=(x,y)=>x?[tl(x),y]:null,
+  p=[0,1,2].map(i=>blk('p'+i,...at(-17,Y[i]),a&&!i?'red':s?LANE[i]:'yellow','pipeline '+(i+1),{ic:'loop',s:2.1,h:32,b:a&&!i?bg(a==='r'?'ppStolen':'pmBadDep','bad'):null})),
+  one=!s,ix=one?[1]:[0,1,2],
+  c=ix.map(i=>blk('c'+(one?0:i),...at(-3,Y[i]),pass&&(one||!i)?'red':one?(k?'green':'yellow'):LANE[i],tl('ppConn'),{ic:'link',s:one?2.1:1.9,h:one?32:28,b:one?bg(k?(st?'ppStopsHere':'pzLocks'):'ppOpenAll',k?'ok':'bad'):i?null:bg(st?'ppStopsHere':'pzLocks','ok')})),
+  q=ix.map(i=>blk('r'+(one?0:i),...at(12,Y[i]),pass&&(one||!i)?'red':one?'yellow':LANE[i],tl('ppRole'),{ic:'key',s:one?2.1:1.9,h:one?32:28,b:one?bg('ppAdmin','bad'):[tl('peOnly')+' '+N()[i],'ok']})),
+  o=[0,1,2].map(i=>blk('o'+i,...at(31,Y[i]),hit(i)?'red':LANE[i],N()[i],{ic:'srv',s:1.9,h:28,b:a?(hit(i)?bg('ppCompromised','bad'):bg('ppSafe','ok')):g?bg('pzVerifies','ok'):null})),
+  al=blk('al',...at(4,-41),v?'green':'grey',tl('pdAlert'),{ic:'web',s:1.9,h:28,b:v?bg(pass?'pdWarns':'pzOn','ok'):bg('pdNoRule','bad')});
+  const A=pass?'atk':'',f=[],l=[],w=i=>s?LANE[i]:'yellow';
+  if(one){[0,1,2].forEach(i=>!a?f.push(['p'+i,'c0',1,'',w(i)]):i?l.push(['p'+i,'c0','d']):f.push(st?['p0','c0',2,'bad']:['p0','c0',1,'atk']));
+   if(st)l.push(['c0','r0','d'],...[0,1,2].map(i=>['r0','o'+i,'d']));else f.push(['c0','r0',1,A,a?'':'yellow'],...[0,1,2].map(i=>['r0','o'+i,1,A,a?'':'yellow']))}
+  else [0,1,2].forEach(i=>{if(!a)f.push(['p'+i,'c'+i,1,'',w(i)],['c'+i,'r'+i,1,'',w(i)],['r'+i,'o'+i,1,'',w(i)]);
+   else if(i)l.push(['p'+i,'c'+i,'d'],['c'+i,'r'+i,'d'],['r'+i,'o'+i,'d']);
+   else if(st)f.push(['p0','c0',2,'bad']),l.push(['c0','r0','d'],['r0','o0','d']);else f.push(['p0','c0',1,'atk'],['c0','r0',1,'atk'],['r0','o0',1,'atk'])});
+  if(v&&!st)f.push(['r0','al',1,'','green']);else l.push(['r0','al','d']);
+  return{e:[...p,...c,...q,...o,al],f,l}};
+ return[
+{k:'problema',s:()=>M({})},
+{k:'ataque',s:()=>M({a:'r'})},
+{k:'conceito',s:()=>({e:[blk('s1',...at(-15,-14),'green','1',{ic:'web',s:2.2,h:34,b:[tl('pzSee')]}),blk('s2',...at(0,-14),'green','2',{ic:'lock',s:2.2,h:34,b:[tl('pzLock')]}),blk('s3',...at(16,-14),'green','3',{ic:'key',s:2.2,h:34,b:[tl('pzSplit')]}),blk('s4',...at(32,-14),'green','4',{ic:'box',s:2.2,h:34,b:[tl('pzVerify')]})],f:[['s1','s2',1],['s2','s3',1],['s3','s4',1]]})},
+{k:'solucao',s:()=>M({v:1,a:'r'})},
+{k:'solucao',s:()=>M({v:1,k:1})},
+{k:'solucao',s:()=>M({v:1,k:1,a:'r'})},
+{k:'ataque',s:()=>M({v:1,k:1,a:'d'})},
+{k:'solucao',s:()=>({e:[blk('p0',...at(-15,-25),LANE[0],'pipeline 1',{ic:'loop',s:2.1,h:32,b:[tl('pzMoved'),'ok']}),blk('p1',...at(-15,-3),'yellow','pipeline 2',{ic:'loop',s:2.1,h:32,b:[tl('pzWaiting')]}),blk('n0',...at(5,-25),LANE[0],tl('pzNewRole'),{ic:'key',s:2.1,h:32,b:[tl('peOnly')+' '+tl('ppShop'),'ok']}),blk('r0',...at(5,-3),'yellow',tl('pzOldRole'),{ic:'key',s:2.1,h:32,b:[tl('ppAdmin'),'bad']}),blk('lu',...at(26,-3),'blue',tl('pzLastUse'),{ic:'cal',s:2.1,h:32,b:['RoleLastUsed']}),blk('o0',...at(26,-25),LANE[0],tl('ppShop'),{ic:'srv',s:2.1,h:32})],f:[['p0','n0',1,'',LANE[0]],['n0','o0',1,'',LANE[0]],['p1','r0',1,'','yellow'],['r0','lu',1,'','yellow']]})},
+{k:'solucao',s:()=>M({v:1,k:1,s:1,a:'d'})},
+{k:'solucao',s:()=>({e:[blk('at',...at(-15,-25),'red',tl('attacker'),{ic:'key',s:2.1,h:32,b:[tl('pzSwap'),'bad']}),blk('ok',...at(-15,-3),LANE[0],'pipeline 1',{ic:'loop',s:2.1,h:32,b:[tl('pzSigned'),'ok']}),blk('rp',...at(3,-14),'yellow','ECR',{ic:'db',s:2.2,h:34,b:[tl('pzTwoImages')]}),blk('ck',...at(18,-14),'green',tl('pzCluster'),{ic:'shield',s:2.2,h:34,b:[tl('pzChecksSig'),'ok']}),blk('o0',...at(33,-14),LANE[0],tl('ppShop'),{ic:'srv',s:2.1,h:32,b:[tl('ppSafe'),'ok']})],f:[['at','rp',1,'atk'],['ok','rp',1,'',LANE[0]],['rp','ck',2,'bad'],['ck','o0',1,'',LANE[0]]]})},
+{k:'solucao',s:()=>M({v:1,k:1,s:1,g:1})}]})(),
+{k:'tradeoff',s:()=>({e:[blk('x',...at(13,-14),'yellow',tl('pzStill'),{ic:'shield',s:2.3,h:34}),blk('p1',...at(1,-25),LANE[0],tl('pzOneApp'),{ic:'srv',s:2.2,h:34,b:[tl('pmBadDep'),'bad']}),blk('p2',...at(1,-4),'blue',tl('pzAdmins'),{ic:'user',s:2.2,h:34,b:[tl('pzTrusted'),'bad']}),blk('p3',...at(25,-25),'grey',tl('pzNewPipe'),{ic:'loop',s:2.2,h:34,b:[tl('pzBornOpen'),'bad']}),blk('p4',...at(25,-4),'grey',tl('pzDrift'),{ic:'cal',s:2.2,h:34,b:[tl('pzReview')]})],f:[['p1','x',1],['p2','x',1],['p3','x',1],['p4','x',1]]})},
+{k:'resumo',s:()=>({e:[blk('s1',...at(-15,-14),'green',tl('pzSee'),{ic:'web',s:2.2,h:34,b:[tl('pzQ1'),'ok']}),blk('s2',...at(0,-14),'green',tl('pzLock'),{ic:'lock',s:2.2,h:34,b:[tl('pzQ2'),'ok']}),blk('s3',...at(16,-14),'green',tl('pzSplit'),{ic:'key',s:2.2,h:34,b:[tl('pzQ3'),'ok']}),blk('s4',...at(32,-14),'green',tl('pzVerify'),{ic:'box',s:2.2,h:34,b:[tl('pzQ4'),'ok']})],f:[['s1','s2',1],['s2','s3',1],['s3','s4',1]]})}
+]},
 /* ---------- Lección 23: políticas como código ---------- */
 politicascodigo:{min:13,lvl:'adv',mod:3,steps:[
 {k:'contexto',s:()=>({e:[blk('ad',...at(-11,-14),'orange','admin',{ic:'user',s:2,h:30,b:[tl('console')]}),blk('sc',...at(3,-14),'violet','SCP',{ic:'pol',s:2,h:30,b:[tl('typo'),'bad']}),blk('ou',...at(17,-14),'red','OU Workloads',{ic:'ou',s:2,h:30,b:[tl('locked'),'bad']}),blk('q',...at(31,-14),'yellow',tl('whoWhy'),{ic:'user',s:2,h:30,b:['?','bad']})],f:[['ad','sc',1],['sc','ou',1,'bad'],['ou','q',1,'bad']]})},
@@ -567,6 +600,6 @@ casos:{min:14,lvl:'adv',mod:9,steps:[
 {k:'resumo',s:()=>({e:[G.mg(['Organizations · billing','ok']),G.root([tl('baseline'),'ok']),G.ou(),G.acc(['✓','ok']),RX.t('a','up',tl('detect'),'blue','shield',['GuardDuty · Security Hub','ok']),RX.t('b','mid',tl('prevent'),'violet','lock',['SCP · RCP · declar.','ok']),RX.t('c','dn',tl('recover'),'green','db',['Backup · break-glass','ok'])],f:[['gr','go',1],['go','ga',1],['ga','a',1],['ga','b',1],['ga','c',1],['mg','gr',1]]})}
 ]}
 };};
-window.LESSON_ORDER=['nube','org','scp','rcp','recetas','politicascodigo','declarativas','backupia','controltower','identidad','delegado','perimetro','segcentral','operativas','ous','cuentas','observabilidad','red','iamataques','iamsesiones','iamminimo','costos','detectivos','casos','pipeedificio','pipeviaje','pipepiezas','pipetoken','pipeataques','pipecierre','pipeimagen','pipepermisos','pipedetectar'];
+window.LESSON_ORDER=['nube','org','scp','rcp','recetas','politicascodigo','declarativas','backupia','controltower','identidad','delegado','perimetro','segcentral','operativas','ous','cuentas','observabilidad','red','iamataques','iamsesiones','iamminimo','costos','detectivos','casos','pipeedificio','pipeviaje','pipepiezas','pipetoken','pipeataques','pipecierre','pipeimagen','pipepermisos','pipedetectar','pipecaso'];
 /* Módulos (pestañas del sitio). mods: índices de TXT.*.mods; name, tab y ref: claves de ui; ref usa la fecha de data/meta.js. */
 window.COURSES=[{id:'gobierno',name:'course',tab:'tabLearn',ref:'refVer',mods:[0,1,2,3,4,5,6,7,8,9]},{id:'pipelines',name:'coursePipe',tab:'tabPipe',ref:'refVerPipe',mods:[10]}];

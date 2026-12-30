@@ -45,7 +45,8 @@ test('en pipelines, todo paso de ataque usa el flujo "atk" y el siguiente ataque
     // Otros pasos de ataque (catálogo de puertas de entrada) también muestran un ataque que pasa.
     for (const s of st.filter(s => s.k === 'ataque')) assert.ok(s.s().f.some(f => f[3] === 'atk'), `${id}: ataque sin flujo atk`);
     // En el mismo ataque un tramo queda bloqueado, y ningún ataque sale de la pieza que bloquea.
-    const same = st[i + 2].s().f, stop = same.filter(f => f[3] === 'bad').map(f => f[1]);
+    // El caso completo pone primero la capa que solo avisa: su primer ataque se repite, ya bloqueado, en el paso 6.
+    const same = st[id === 'pipecaso' ? 5 : i + 2].s().f, stop = same.filter(f => f[3] === 'bad').map(f => f[1]);
     assert.ok(stop.length, `${id}: mismo ataque`);
     assert.ok(!same.some(f => stop.includes(f[0]) && f[3] === 'atk'), `${id}: el ataque sigue después del bloqueo`);
   }
@@ -66,4 +67,14 @@ test('el motor de fuentes lee solo el contenido principal de Microsoft Learn', (
   const page = n => `<html><nav>menú ${n}</nav><main id="main" role="main"><h1>Approvals</h1><p>texto</p></main><footer>${n}</footer></html>`;
   assert.equal(mainText(page(1)), 'Approvals texto');
   assert.equal(mainText(page(1)), mainText(page(2)));
+});
+
+test('caso completo: cada capa reduce lo que alcanza el ataque', () => {
+  const st = S.pipecaso.steps, hit = n => st[n - 1].s().e.filter(b => /^o\d$/.test(b.id) && b.c === 'red').length;
+  assert.deepEqual([2, 4, 6, 7, 9].map(hit), [3, 3, 0, 3, 1]);
+});
+
+test('todo color de carril tiene su estilo: sin él, la flecha no se ve', () => {
+  const css = readFileSync(new URL('../../css/app.css', import.meta.url), 'utf8');
+  for (const id of w.LESSON_ORDER) S[id].steps.forEach((s, n) => (s.s().f || []).forEach(f => { if (f[4]) assert.ok(css.includes(`.ln-${f[4]}{`), `${id}-${n + 1}: falta .ln-${f[4]}`); }));
 });
