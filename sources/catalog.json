@@ -224,7 +224,9 @@
       },
       "PIPELINE_ADO_CONTROLS": {
         "name": "Service connection permissions, approvals and checks, branch control, required templates",
-        "status": "planned"
+        "status": "covered",
+        "note": "Las páginas pipelines/security/resources y pipelines/process/approvals difieren sobre si el rol User administra los controles (30/12/2026). La lección toma la lectura prudente.",
+        "lesson": "pipecierre"
       },
       "PIPELINE_TRUSTED_IMAGE": {
         "name": "Dependencies, scanning, digest and signatures",

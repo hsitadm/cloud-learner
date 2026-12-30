@@ -7,7 +7,7 @@ import { loadSite, ROOT } from '../tools/load.mjs';
 import { mainText } from '../../scripts/watch-sources.mjs';
 
 const w = loadSite(['data/meta.js', 'data/scenes.js', 'i18n/labels.js', 'i18n/es.js', 'i18n/en.js']);
-const calls = [], H = new Proxy({}, { get: (_, k) => (...a) => { if (k === 'tl') calls.push(a[0]); return k === 'at' ? [0, 0] : k === 'tl' ? a[0] : { id: a[0] }; } });
+const calls = [], H = new Proxy({}, { get: (_, k) => (...a) => { if (k === 'tl') calls.push(a[0]); return k === 'at' ? [0, 0] : k === 'tl' ? a[0] : { id: a[0], c: a[3] }; } });
 const S = w.buildScenes(H);
 const course = id => w.COURSES.find(c => c.mods.includes(S[id].mod))?.id;
 
@@ -48,6 +48,15 @@ test('en pipelines, todo paso de ataque usa el flujo "atk" y el siguiente ataque
     const same = st[i + 2].s().f, stop = same.filter(f => f[3] === 'bad').map(f => f[1]);
     assert.ok(stop.length, `${id}: mismo ataque`);
     assert.ok(!same.some(f => stop.includes(f[0]) && f[3] === 'atk'), `${id}: el ataque sigue después del bloqueo`);
+  }
+});
+
+test('en pipelines, cada llave lleva el color de la puerta que abre y ninguna se repite', () => {
+  // [lección, paso, prefijo de la llave, prefijo de la puerta]
+  for (const [id, n, key, door] of [['pipeedificio', 6, 'k', 'o'], ['pipepiezas', 10, 'i', 'k'], ['pipepiezas', 10, 'c', 'k']]) {
+    const e = S[id].steps[n - 1].s().e, col = k => [0, 1, 2].map(i => e.find(b => b.id === k + i).c);
+    assert.equal(new Set(col(key)).size, 3, `${id}-${n}: llaves del mismo color`);
+    assert.deepEqual(col(key), col(door), `${id}-${n}: la llave no coincide con su puerta`);
   }
 });
 

@@ -945,7 +945,8 @@
           "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies?view=azure-devops",
           "lessons": [
             "pipeviaje",
-            "pipeataques"
+            "pipeataques",
+            "pipecierre"
           ]
         },
         {
@@ -955,7 +956,8 @@
           "lessons": [
             "pipeviaje",
             "pipepiezas",
-            "pipeataques"
+            "pipeataques",
+            "pipecierre"
           ]
         },
         {
@@ -981,7 +983,8 @@
           "url": "https://learn.microsoft.com/azure/devops/pipelines/library/service-endpoints",
           "lessons": [
             "pipepiezas",
-            "pipeataques"
+            "pipeataques",
+            "pipecierre"
           ]
         },
         {
@@ -1088,7 +1091,32 @@
           "type": "page",
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/security/resources?view=azure-devops",
           "lessons": [
-            "pipeataques"
+            "pipeataques",
+            "pipecierre"
+          ]
+        },
+        {
+          "id": "ado-template-security",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/security/templates?view=azure-devops",
+          "lessons": [
+            "pipecierre"
+          ]
+        },
+        {
+          "id": "ado-job-tokens",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/access-tokens?view=azure-devops",
+          "lessons": [
+            "pipecierre"
+          ]
+        },
+        {
+          "id": "ado-resource-roles",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/service-connection-permissions?view=azure-devops",
+          "lessons": [
+            "pipecierre"
           ]
         }
       ]
