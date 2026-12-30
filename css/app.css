@@ -541,3 +541,13 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
 .plg{flex-direction:column;gap:7px}.plg label{align-items:flex-start;font-family:inherit;font-size:13px;line-height:1.35}.plg label input{margin-top:3px;flex:none}.plg label small{display:block;color:var(--muted);font-size:11.5px}.plg label:has(:disabled){opacity:.5;cursor:not-allowed}
 @media(min-width:861px){.plt tr[aria-current] td:first-child{box-shadow:inset 4px 0 0 var(--k8s)}}
 @media(max-width:860px){#check .tbl .plt tr[aria-current]{border-color:var(--k8s)!important}}
+/* Retos «¿Qué está mal aquí?» (#sim/errores) */
+.casemode .dia:not(:fullscreen) .svw>svg{height:200px;aspect-ratio:auto}.casemode .mets{display:none}.casemode .ctl{margin-left:auto}.casemode .dia:not(:fullscreen) .ctl{display:none}
+.csf{font-family:"JetBrains Mono",monospace;text-transform:none!important;letter-spacing:0!important}
+.cscode{background:#0e1a2b;color:#e6eef7;border-radius:12px;padding:8px 0;overflow-x:auto;margin:8px 0 12px}
+.cscode .cl{all:unset;box-sizing:border-box;display:flex;gap:12px;width:max-content;min-width:100%;padding:3px 14px 3px 0;font:500 12.5px/1.6 "JetBrains Mono",monospace;white-space:pre}
+.cscode .cl i{font-style:normal;min-width:2.6em;text-align:right;color:#7f92a8;user-select:none;flex:none}.cscode .cl code{font:inherit}
+.cscode button.cl{cursor:pointer}.cscode button.cl:hover{background:#1c2f49}.cscode button.cl:focus-visible{outline:2px solid #7fd6ab;outline-offset:-2px}
+.cscode .miss{opacity:.55}.cscode .miss i::before{content:'✓ '}.cscode .hit{background:#5a2025}.cscode .hit i::before{content:'✗ ';color:#ffb3aa}.cscode .add{background:#143d2e}.cscode .add i::before{content:'+ ';color:#7fd6ab}
+.simbox.csno{border-color:var(--redink)}
+@media(max-width:860px){.casemode .dia:not(:fullscreen) .svw>svg{height:120px}.simmode.casemode .app>.panel{order:2}.casemode .panel>:has(#learn){display:none}.simmode.casemode .main>.check{order:3}.simmode.casemode .main>.trk{order:4}.cscode .cl{font-size:12px;padding-top:6px;padding-bottom:6px}}

@@ -94,7 +94,7 @@ ${mode && mode.k === 'ch' ? '' : `<div class="simbtn"><button type="button" clas
       const chip = (href, t, on, q) => `<a class="chip${q ? ' q' : ''}${on ? ' on' : ''}" href="#sim/${href}">${esc(t)}</a>`;
       $('#dots').innerHTML = `<div class="simpre"><b class="simpl">${esc(u('simChT'))}</b>${Object.keys(E.CHALLENGES).map(p => chip('pipeline-reto-' + p, u('plCh_' + p + '_t'), mode && mode.k === 'ch' && mode.id === p, 1)).join('')}</div>
 <div class="simpre"><b class="simpl">${esc(u('simPresets'))}</b>${Object.keys(E.PRESETS).map(p => chip('pipeline-' + p, u('plPre_' + p), mode && mode.k === 'pre' && mode.id === p)).join('')}</div>
-<div class="simpre"><a class="chip" href="#sim/pipeline">${esc(u('simFree'))}</a><a class="chip q" href="#sim">${esc(u('simT'))} →</a></div>`;
+<div class="simpre"><a class="chip" href="#sim/pipeline">${esc(u('simFree'))}</a><a class="chip q" href="#sim/errores">${esc(u('csT'))} →</a><a class="chip q" href="#sim">${esc(u('simT'))} →</a></div>`;
       document.title = `${u('plT')} · Cloud Learner`;
       update();
     } };
