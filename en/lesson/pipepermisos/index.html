@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Permissions in AWS and EKS — Cloud Learner</title>
+<meta name="description" content="If everything else fails and the attacker gets the key, this lesson decides how many doors it opens. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipepermisos/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipepermisos/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipepermisos/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Permissions in AWS and EKS">
+<meta property="og:description" content="If everything else fails and the attacker gets the key, this lesson decides how many doors it opens.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipepermisos/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Permissions in AWS and EKS">
+<meta name="twitter:description" content="If everything else fails and the attacker gets the key, this lesson decides how many doors it opens.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Permissions in AWS and EKS","description":"If everything else fails and the attacker gets the key, this lesson decides how many doors it opens.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipepermisos/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipepermisos/" hreflang="es">Versión en español</a></p>
+<h1>Permissions in AWS and EKS</h1>
+<p class="lede">If everything else fails and the attacker gets the key, this lesson decides how many doors it opens.</p>
+<p class="chips"><span>15 min</span><span>Advanced</span><span>13 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipepermisos-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Separate the role that builds from the one that deploys</li><li>Understand the two halves of EKS access</li><li>Know what the Edit policy allows beyond deploying</li><li>See how far a broad role and a minimal one reach</li><li>Recognize that a namespace is not a wall</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Assume they are already in</h3>
+<p>The previous lessons try to keep everyone out. Here we start from the opposite: a malicious dependency is running inside the pipeline and has its role.</p>
+<p>The question is no longer &quot;how do I prevent it?&quot; but &quot;how much can it break?&quot;. The answer is in the permissions of the role.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Solution</span>Two jobs, two keys</h3>
+<p>Building and deploying are different jobs. Building needs to push an image to ECR. Deploying needs to update the application in EKS.</p>
+<p>Give each stage its own role. The one that builds runs third-party code, so it is the one most worth limiting: it should not be able to touch production.</p>
+<p class="nt key"><b>Key idea:</b> One connection per role. That way each stage uses its own and goes through its own checks.</p></section>
+<section class="st"><h3><span>Step 3 · Solution</span>The role that builds: one repository</h3>
+<p>Its policy allows pushing images, with ecr:PutImage and the upload actions, and only on the ARN of the web repository.</p>
+<p>One action cannot be limited that way: ecr:GetAuthorizationToken, the ECR login, asks for Resource &quot;*&quot;. That is normal, and it cannot push anything on its own.</p>
+<p class="nt warn"><b>Watch out:</b> A &quot;*&quot; in Resource is not always a mistake, but it always deserves an explanation. Ask for it in the review.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>The role that deploys: two halves</h3>
+<p>Reaching EKS has two parts. In IAM, the role needs little: eks:DescribeCluster, to find out where the cluster is and connect.</p>
+<p>What it can do inside is decided in the cluster, with an access entry that ties the IAM role to Kubernetes permissions.</p>
+<p class="nt key"><b>Key idea:</b> Reviewing only the IAM policy is misleading: it looks minimal, and the role may be a cluster administrator.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>The access entry: a namespace, not the cluster</h3>
+<p>When you associate an access policy you choose the scope: the whole cluster, or the namespaces you write down. For the shop: type=namespace, namespaces=web.</p>
+<p>AmazonEKSClusterAdminPolicy with cluster scope is the master key. An application pipeline does not need it.</p>
+<p class="nt warn"><b>Watch out:</b> On older clusters, look at the aws-auth ConfigMap too. When moving to access entries its roles are not migrated for you: you may have permissions in both places.</p></section>
+<section class="st"><h3><span>Step 6 · Trade-off</span>Edit allows more than deploying</h3>
+<p>AmazonEKSEditPolicy looks like the natural choice for a pipeline. Besides deploying, it can read the secrets in the namespace and open a terminal inside its pods.</p>
+<p>If you only need to update the application, use a Kubernetes group: the access entry puts the role in that group, and a Role gives it only the verbs it needs.</p>
+<p class="nt key"><b>Key idea:</b> Limiting where is one step. Limiting what is the next.</p></section>
+<section class="st"><h3><span>Step 7 · Solution</span>One key per environment</h3>
+<p>Test and production do not share a role. They should not share an AWS account either: a separate account is a stronger division than a different name.</p>
+<p>The pipeline uses one connection for each environment. The production one has all four locks; the test one can be lighter.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Problem</span>Wrong: a role that &quot;never fails on permissions&quot;</h3>
+<p>The web pipeline uses an administrator role, in the account and in the cluster. It was set up that way so that no deployment would fail on permissions.</p>
+<p>Today it only deploys the shop. Everything else is there, available, and nobody uses it or sees it.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Attack</span>A bad dependency with a good role</h3>
+<p>A hijacked dependency comes in through main in an approved change. It runs in the pipeline and uses its role.</p>
+<p>It changes the shop, gets into payments, and creates an IAM user with its own key. Even if you shut the pipeline down tomorrow, that user is still there.</p>
+<p class="nt warn"><b>Watch out:</b> Creating their own access is often one of the first things an attacker does. That is why no deployment role should be able to create users or keys.</p></section>
+<section class="st"><h3><span>Step 10 · Solution</span>Right: just enough, with a ceiling just in case</h3>
+<p>The web role only touches the web namespace and, inside it, only what deploying needs.</p>
+<p>On top, a ceiling: an SCP that denies pipeline roles creating users, keys or roles. If someone widens the role by mistake tomorrow, the ceiling is still there.</p>
+<p class="nt good"><b>Good to know:</b> An SCP grants no permissions and does not affect the management account. One more reason not to deploy anything there.</p></section>
+<section class="st"><h3><span>Step 11 · Solution</span>The same attack, a different ending</h3>
+<p>The malicious dependency runs with the web role again. The shop is affected: whoever can deploy in a namespace can get to its secrets.</p>
+<p>But it does not get into payments or create users. The attempts are rejected, and each rejection is a clue.</p>
+<p class="nt key"><b>Key idea:</b> It is not a complete victory, and it is worth saying so: least privilege does not prevent the attack, it decides its size.</p></section>
+<section class="st"><h3><span>Step 12 · Trade-off</span>Trade-off: a namespace is not a wall</h3>
+<p>Pods from several namespaces can share the same node. A privileged pod can break out to the node and reach its neighbors from there.</p>
+<p>Apply Pod Security Standards: baseline across the cluster and restricted in application namespaces. Also, by default every pod can talk to every other: limit that with network policies.</p>
+<p class="nt warn"><b>Watch out:</b> If two applications cannot share risk, such as the shop and payments, separate them into another cluster or another account.</p></section>
+<section class="st"><h3><span>Step 13 · Summary</span>Summary: how to review a pipeline's role</h3>
+<p>Read it out loud: &quot;if this role is stolen, I lose…&quot;. If the sentence is long, the role is too broad.</p>
+
+<table><thead><tr><th>Check</th><th>It should be</th></tr></thead><tbody><tr><td>Job</td><td>Build or deploy, not both</td></tr><tr><td>ECR</td><td>Only its repository</td></tr><tr><td>Access entry</td><td>Its namespace, never the cluster</td></tr><tr><td>Inside the namespace</td><td>Does it need to read secrets and open terminals?</td></tr><tr><td>Environment</td><td>One role and one account per environment</td></tr><tr><td>Ceiling</td><td>SCP: no creating users, keys or roles</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipepermisos-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipeimagen/" rel="prev">Previous lesson: An image you can trust</a></nav>
+</main>
+</body>
+</html>
