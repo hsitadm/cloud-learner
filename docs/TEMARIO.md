@@ -129,4 +129,6 @@ Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ata
 
 Once controles que se encienden y apagan, y seis ataques: rama cambiada, dependencia maliciosa, apagar los candados, llave filtrada, conexión de otro proyecto e imagen cambiada. El mapa muestra dónde se detiene el ataque elegido; la tabla compara los seis. Tres escenarios y tres retos con un máximo de controles. Motor: `js/sim/pipeline.js`. Se abre con la pestaña Simulador desde el módulo de Pipelines, o desde el simulador de políticas.
 
-Después: retos de “¿qué está mal aquí?”.
+## ¿Qué está mal aquí? (`#sim/errores`)
+
+Nueve configuraciones cortas (trust policies, permisos de ECR, YAML de Azure Pipelines, un Deployment, comandos de EKS y EventBridge). Se toca la línea que está mal, se ve por qué, qué permitía y la versión corregida. Una está bien a propósito. Datos: `js/sim/cases.js`; la sintaxis sale de los ejemplos oficiales de AWS y Microsoft.

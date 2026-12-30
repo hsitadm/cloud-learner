@@ -19,6 +19,7 @@ Hay dos módulos, cada uno en su pestaña: **Gobierno Cloud AWS** (AWS Organizat
 
 - **Simulador de políticas** (pestaña Simulador): el mapa completo de la organización con las políticas de cada nivel; adjunta SCP y RCP, ajusta sus parámetros (regiones, tipos de instancia, modelos), prueba solicitudes y mira dónde se detienen y por qué, también en una matriz cuentas × regiones. Incluye escenarios con su situación y retos guiados con pruebas en vivo y pistas.
 - **Simulador de pipelines** (pestaña Simulador desde Pipelines seguros): enciende y apaga once controles entre Azure DevOps y AWS y mira hasta dónde llegan seis ataques. Incluye escenarios y tres retos.
+- **¿Qué está mal aquí?** (Simulador de pipelines → ¿Qué está mal aquí?): nueve configuraciones cortas en las que hay que encontrar la línea insegura.
 - **Revisor de SCP** (Simulador → Revisor de SCP): pegas el JSON y te dice si AWS lo aceptaría, cuánto pesa frente al máximo de 10.240 caracteres y qué riesgos tiene (Deny sin excepción para un rol de emergencia, bloqueo de regiones que rompe los servicios globales, filtro por IP sin `aws:ViaAWSService`); después lo pruebas en el simulador.
 - **Diseñador de landing zone** (Simulador → Diseñador): respondes unas preguntas sobre tu empresa y propone OUs, cuentas, administradores delegados, políticas base y por dónde empezar; las SCP base se pueden probar en el simulador.
 - Cada lección termina con **Ponte a prueba**: escenarios al estilo de las certificaciones de AWS, con la explicación de cada respuesta.

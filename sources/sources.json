@@ -1346,6 +1346,14 @@
           "lessons": [
             "pipecaso"
           ]
+        },
+        {
+          "id": "ado-manual-validation",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/manual-validation-v1?view=azure-pipelines",
+          "lessons": [
+            "pipecierre"
+          ]
         }
       ]
     }

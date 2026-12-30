@@ -34,6 +34,7 @@ El cuarto valor de cada flujo (`f`) es su tipo: vacío (solicitud), `heavy`, `hc
 
 - `js/sim/pipeline.js`: motor del simulador de pipelines (`#sim/pipeline`), sin DOM: `CLPL.run(ataque, controles)` devuelve los pasos, dónde se detiene y qué alcanza; `CLPL.check(reto, controles)` revisa un reto. Resume las reglas de las lecciones `pipetoken` a `pipedetectar`: si cambia una lección, cambia aquí también. Se prueba en `tests/unit/pipeline.test.mjs` (incluye que cada reto tenga solución); los textos son las claves `pl*`.
 - `js/sim/pipeline-ui.js`: su pantalla. La abre `SIMUI`; rutas `#sim/pipeline`, `#sim/pipeline-<escenario>` y `#sim/pipeline-reto-<id>`.
+- `js/sim/cases.js` y `js/sim/cases-ui.js`: los retos «¿Qué está mal aquí?» (`#sim/errores`, `#sim/errores-<caso>`). `CLCS.answer(caso, línea)` corrige una respuesta. Se prueba en `tests/unit/cases.test.mjs`; los textos son las claves `cs*`. Los casos resueltos quedan en `localStorage` (`cl-cases`).
 - `js/sim/reviewer.js`: el revisor de SCP (`#sim/revisor`), sin DOM: `CLRV.review(texto)` devuelve errores, advertencias, notas y tamaño (sin espacios, como la consola, y con espacios, como la CLI). Se prueba en `tests/unit/reviewer.test.mjs`; los textos son las claves `rv_*`.
 
 Si agregas una política o una condición nueva al simulador, agrega también su prueba en `tests/unit/sim.test.mjs`.

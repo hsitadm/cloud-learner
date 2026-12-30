@@ -141,3 +141,26 @@ test('simulador de pipelines en inglés', async ({ page }) => {
   await expect(page.locator('#check')).toContainText('wide damage');
   expect(errors).toEqual([]);
 });
+
+test('¿qué está mal aquí?: una respuesta equivocada explica, la correcta muestra el arreglo y queda guardada', async ({ page }) => {
+  const errors = await open(page, 'sim/errores-ecr');
+  await expect(page.locator('#title')).toHaveText('¿Qué está mal aquí?');
+  await expect(page.locator('.cscode .add')).toHaveCount(0);
+  await page.locator('[data-csl="3"]').click();
+  await expect(page.locator('#step .csno')).toContainText('Este asterisco es normal');
+  await page.locator('[data-csl="11"]').click();
+  await expect(page.locator('.cscode .add')).toHaveCount(1);
+  await expect(page.locator('#step .simbox.ok')).toContainText('Eso es');
+  await page.locator('[data-csv="err"]').click();
+  await expect(page.locator('#cap')).toContainText('se puede cambiar la imagen de pagos');
+  await go(page, 'sim/errores-limpia');
+  await page.locator('[data-csa="none"]').click();
+  await expect(page.locator('#step .simbox.ok')).toContainText('¡A la primera!');
+  await expect(page.locator('#dots')).toContainText('Resueltos: 2 de 9');
+  await go(page, 'sim/pipeline');
+  await expect(page.locator('body')).not.toHaveClass(/casemode/);
+  await expect(page.locator('#step input[data-plc]')).toHaveCount(11);
+  await go(page, 'pipetoken-1');
+  await expect(page.locator('body')).not.toHaveClass(/casemode/);
+  expect(errors).toEqual([]);
+});

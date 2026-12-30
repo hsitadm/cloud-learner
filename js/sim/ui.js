@@ -6,6 +6,7 @@
    Script clásico: usa las funciones globales de geometry.js, content.js, renderer.js y ui.js. */
 (function () {
   const D = window.CLSIM_DATA, S = window.CLSIM;
+  const other = () => PLUI.active || CSUI.active; // otra pantalla de #sim usa el mismo panel
   let st = null, first = true, mode = null, hints = 0; // mode: { k: 'preset' | 'ch', id }
   const u = k => U_(k) || k;
   const fill = (k, o) => Object.entries(o).reduce((t, [a, b]) => t.split('{' + a + '}').join(b), u(k));
@@ -324,9 +325,10 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
   const SIMUI = {
     active: false,
     open(id) {
-      SIMUI.active = true; document.body.classList.add('simmode'); first = true;
+      SIMUI.active = true; document.body.classList.add('simmode'); CSUI.close(); first = true;
       const pl = id === 'pipeline' || (id || '').startsWith('pipeline-'); PLUI.active = pl;
       if (pl) { PLUI.open(id.slice(9)); applyUI(); return; }
+      if (/^errores(-|$)/.test(id || '')) { CSUI.active = true; CSUI.open(id.slice(8)); applyUI(); return; }
       if (id === 'merge' || (id || '').startsWith('merge-')) { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#chips').innerHTML = `<span class="chip a">@@assign · @@append · @@remove</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`; openMerge((id || '').slice(6)); applyUI(); return; }
       if (id === 'revisor') { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#trkn').textContent = ''; openReviewer(); applyUI(); return; }
       if (id === 'diseno') { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#trkn').textContent = ''; openDesigner(); applyUI(); return; }
@@ -342,12 +344,12 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
       document.title = `${$('#title').textContent} · Cloud Learner`;
       update(); applyUI();
     },
-    close() { SIMUI.active = false; PLUI.active = false; document.body.classList.remove('simmode'); },
+    close() { SIMUI.active = false; PLUI.active = false; CSUI.close(); document.body.classList.remove('simmode'); },
     key() { return false; }
   };
   const setReq = r => { st.req = { ...D.base().req, ...r }; if (D.actions[st.req.action].bucket && !r.resourceAccount) st.req.resourceAccount = st.req.account; };
   $('#step').addEventListener('change', e => {
-    if (!SIMUI.active || PLUI.active) return;
+    if (!SIMUI.active || other()) return;
     const t = e.target, k = t.dataset.k;
     if (t.dataset.m || t.dataset.rv) return;
     if (k === 'mpreset') { if (t.value) location.hash = 'sim/merge-' + t.value; return; }
@@ -365,7 +367,7 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
     update();
   });
   function onClick(e) {
-    if (!SIMUI.active || PLUI.active) return;
+    if (!SIMUI.active || other()) return;
     const b0 = e.target.closest('button');
     if (b0 && (b0.dataset.a === 'rvbad' || b0.dataset.a === 'rvgood')) { rvText = JSON.stringify(RV().samples[b0.dataset.a === 'rvbad' ? 'bad' : 'good'], null, 2); rvForm(); rvRender(); return; }
     if (b0 && b0.dataset.a === 'rvsim') { const r = RV().review(rvText); if (!r.doc || r.errors.length) return; D.policies.MiSCP = { type: 'scp', doc: r.doc }; st = D.base(); st.attach.root.push('MiSCP'); st.sel = 'root'; mode = null; location.hash = 'sim'; return; }
@@ -383,7 +385,7 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
   $('#check').addEventListener('click', onClick);
   // Clic en un nodo del mapa: elegirlo para editar sus políticas.
   $('#dia').addEventListener('click', e => {
-    if (!SIMUI.active || PLUI.active || !st || !mode && !st) return;
+    if (!SIMUI.active || other() || !st || !mode && !st) return;
     const g = e.target.closest && e.target.closest('g.ent[data-id^="nd-"]'); if (!g) return;
     st.sel = g.dataset.id.slice(3); update();
     const pn = document.querySelector('#step select[data-k="sel"]'); if (pn) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
