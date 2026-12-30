@@ -977,14 +977,17 @@
           "id": "ado-issuer-retirement",
           "type": "page",
           "url": "https://learn.microsoft.com/azure/devops/pipelines/release/convert-service-connections",
-          "lessons": []
+          "lessons": [
+            "pipetoken"
+          ]
         },
         {
           "id": "aws-ado-oidc",
           "type": "page",
           "url": "https://aws.amazon.com/blogs/modernizing-with-aws/how-to-federate-into-aws-from-azure-devops-using-openid-connect",
           "lessons": [
-            "pipepiezas"
+            "pipepiezas",
+            "pipetoken"
           ]
         },
         {
@@ -1001,6 +1004,30 @@
           "url": "https://docs.aws.amazon.com/eks/latest/userguide/access-policies.html",
           "lessons": [
             "pipepiezas"
+          ]
+        },
+        {
+          "id": "sts-web-identity",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html",
+          "lessons": [
+            "pipetoken"
+          ]
+        },
+        {
+          "id": "iam-condition-operators",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html",
+          "lessons": [
+            "pipetoken"
+          ]
+        },
+        {
+          "id": "iam-oidc-shared-providers",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_secure-by-default.html",
+          "lessons": [
+            "pipetoken"
           ]
         }
       ]

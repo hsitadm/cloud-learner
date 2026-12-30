@@ -208,8 +208,9 @@
       },
       "PIPELINE_IDENTITY": {
         "name": "OIDC token, trust policy conditions and temporary credentials",
-        "status": "planned",
-        "note": "Microsoft retira el emisor vstoken.dev.azure.com el 01/07/2027 (ado-issuer-retirement). La documentación no aclara el efecto en las conexiones hacia AWS: confirmarlo antes de escribir la lección."
+        "status": "covered",
+        "note": "Enseña el emisor vigente (vstoken.dev.azure.com), con un paso que avisa de su retiro el 01/07/2027. Actualizar la lección antes de esa fecha: emisor, aud, sub y los pasos 3, 7 a 11. Falta confirmar con AWS y Microsoft el efecto en las conexiones hacia AWS.",
+        "lesson": "pipetoken"
       },
       "PIPELINE_ATTACKS": {
         "name": "Common attacks on pipelines (OWASP CI/CD Top 10, MITRE T1677)",
