@@ -20,6 +20,10 @@ Una lección es la suma de:
 
 El cuarto valor de cada flujo (`f`) es su tipo: vacío (solicitud), `heavy`, `hc` (verificación), `bad` (se bloquea: estalla con una X al llegar) y `atk` (ataque que pasa: rombo rojo sobre línea gruesa). `atk` y `bad` se distinguen por forma, no solo por color.
 
+### Versión de los archivos
+
+`scripts/stamp-assets.mjs` (`npm run stamp`) agrega `?v=<hash>` a los scripts y estilos de `index.html`, y `js/boot.js` usa esa misma versión en lo que carga después. Sin eso, tras publicar, un navegador podía combinar la página nueva con el código viejo de su caché. Una prueba falla si la versión no está al día.
+
 ## Simulador de políticas
 
 - `data/sim.js`: organización de ejemplo, biblioteca de políticas en JSON (basadas en los ejemplos oficiales), escenarios y retos. Las políticas con `param` y `make` (regiones, tipos de instancia, modelos) arman su JSON con el valor guardado en `st.params`; una política es un solo documento, así que el valor vale en todos los niveles donde está adjunta.

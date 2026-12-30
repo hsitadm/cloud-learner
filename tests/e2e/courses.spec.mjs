@@ -56,3 +56,14 @@ test('las tres pestañas caben en un celular', async ({ page }) => {
   const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1 || [...document.querySelectorAll('#tabs span')].some(s => s.scrollWidth > s.clientWidth + 1));
   expect(over).toBe(false);
 });
+
+test('todo lo que se carga lleva la misma versión, también el simulador', async ({ page }) => {
+  const urls = [];
+  page.on('request', r => { const u = new URL(r.url()); if (/^\/(css|data|i18n|js)\//.test(u.pathname)) urls.push(u); });
+  await open(page, 'sim');
+  await expect(page.locator('#title')).not.toBeEmpty();
+  await expect.poll(() => urls.some(u => u.pathname === '/js/sim/ui.js')).toBe(true);
+  const v = new Set(urls.map(u => u.searchParams.get('v')));
+  expect([...v]).toHaveLength(1);
+  expect([...v][0]).toMatch(/^\w{10}$/);
+});

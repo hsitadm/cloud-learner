@@ -3,13 +3,14 @@
    Scripts clássicos inseridos com async=false executam na ordem de inserção, também em file://.
    O outro idioma é baixado só quando o usuário troca (window.K8S_loadLang). */
 (function(){
+  var v=(/[?&]v=(\w+)/.exec((document.currentScript||{}).src||'')||[])[1];  // versión puesta por scripts/stamp-assets.mjs
   var l,q=/[?&]lang=(es|en)\b/.exec(location.search);
   if(q){l=q[1];try{localStorage.setItem('cl-lang',l)}catch(e){}}  // vindo de uma página estática de lição (ADR-005)
   else try{l=localStorage.getItem('cl-lang')}catch(e){}
   if(l!=='es'&&l!=='en')l='es';  // español por defecto
   window.K8S_LANG=l;
   try{if(localStorage.getItem('cl-side')==='0')document.body.classList.add('sidecol')}catch(e){}  // menu lateral recolhido
-  function add(src,cb){var s=document.createElement('script');s.src=src;s.async=false;if(cb){s.onload=cb;s.onerror=cb}document.head.appendChild(s)}
+  function add(src,cb){var s=document.createElement('script');s.src=v?src+'?v='+v:src;s.async=false;if(cb){s.onload=cb;s.onerror=cb}document.head.appendChild(s)}
   ['i18n/'+l+'.js','js/content.js','js/renderer.js','js/ui.js'].forEach(function(src){add(src)});
   /** Carrega scripts sob demanda, em ordem, e chama cb depois do último (ex.: o simulador). */
   var loaded={};

@@ -28,6 +28,6 @@ test('robots.txt apunta al sitemap del sitio', () => {
 });
 
 test('index.html carga solo el cargador de idioma, no los dos archivos de texto', () => {
-  assert.ok(html.includes('src="i18n/labels.js"') && html.includes('src="js/boot.js"'));
-  assert.ok(!/src="i18n\/(es|en)\.js"/.test(html));
+  assert.ok(/src="i18n\/labels\.js(\?v=\w+)?"/.test(html) && /src="js\/boot\.js(\?v=\w+)?"/.test(html));
+  assert.ok(!/src="i18n\/(es|en)\.js/.test(html));
 });
