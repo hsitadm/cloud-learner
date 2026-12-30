@@ -53,10 +53,10 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>The day someone deletes a table by mistake, the backup is the only thing that matters.</p>
 <p class="nt warn"><b>Watch out:</b> If backup depends on each team remembering, somewhere it will be missing.</p></section>
 <section class="st"><h3><span>Step 2 · Concept</span>A backup policy builds the whole plan</h3>
-<p>A backup policy combines in JSON the same things as an AWS Backup plan: rules (when to back up and which vault to store in), regions (where) and selections (which resources, by tag, and the IAM role AWS Backup uses).</p>
+<p>A backup policy combines in JSON the same things as an AWS Backup plan: rules (when to back up and which vault to store in), regions (where) and selections (which resources, and the IAM role AWS Backup uses). You choose resources in one of two ways, never both at once: by tag (tags) or by resource type (resources).</p>
 <p>Organizations merges the Root, OU and account policies into an effective backup policy that tells AWS Backup what to back up in that account.</p>
 
-<table><thead><tr><th>Element</th><th>Required</th><th>What for</th></tr></thead><tbody><tr><td>rules</td><td>Yes</td><td>Frequency, window and vault</td></tr><tr><td>regions</td><td>Yes</td><td>Protected Regions</td></tr><tr><td>selections</td><td>Yes</td><td>Resources (by tag) and IAM role</td></tr><tr><td>advanced_backup_settings</td><td>No</td><td>Special options, such as VSS on Windows</td></tr></tbody></table></section>
+<table><thead><tr><th>Element</th><th>Required</th><th>What for</th></tr></thead><tbody><tr><td>rules</td><td>Yes</td><td>Frequency, window and vault</td></tr><tr><td>regions</td><td>Yes</td><td>Protected Regions</td></tr><tr><td>selections</td><td>Yes</td><td>Resources (tags or resources) and IAM role</td></tr><tr><td>advanced_backup_settings</td><td>No</td><td>Special options, such as VSS on Windows</td></tr><tr><td>backup_plan_tags</td><td>No</td><td>Tags for the plan itself</td></tr><tr><td>scan_settings</td><td>No</td><td>Scan backups for malware with GuardDuty</td></tr></tbody></table></section>
 <section class="st"><h3><span>Step 3 · Solution</span>Solution: the baseline on the Root, tweaks per OU</h3>
 <p>On the Root you define that every DynamoDB table is backed up, with a default frequency. Each OU adjusts what it needs: for example, the development OU once a week and the production OU once a day.</p>
 <p>New accounts inherit the backup as soon as they join the OU.</p>

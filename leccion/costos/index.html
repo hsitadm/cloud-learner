@@ -63,7 +63,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <table><thead><tr><th>Modo</th><th>A quién llega lo que sobra</th></tr></thead><tbody><tr><td>Abierto</td><td>A todas las cuentas con compartir activado</td></tr><tr><td>Priorizado</td><td>Primero al grupo, después al resto</td></tr><tr><td>Restringido</td><td>Solo al grupo</td></tr></tbody></table></section>
 <section class="st"><h3><span>Paso 4 · Solución</span>Etiquetas de asignación de costos: quién gastó qué</h3>
 <p>Para ver los costos por equipo o proyecto, etiqueta los recursos (por ejemplo, team=pagos) y activa esa clave como etiqueta de asignación de costos. Solo la cuenta de administración tiene acceso a esa pantalla en una organización.</p>
-<p>Una clave nueva puede tardar hasta 24 horas en aparecer para activarse, y hasta 24 horas más en activarse. Con backfill puedes aplicarla hacia atrás, hasta 12 meses, siempre que los recursos ya tuvieran la etiqueta.</p>
+<p>Una clave nueva puede tardar hasta 24 horas en aparecer para activarse. Al activarla, el estado cambia de inmediato, pero los reportes pueden tardar hasta 24 horas en mostrarla. Con backfill puedes aplicarla hacia atrás, hasta 12 meses, siempre que los recursos ya tuvieran la etiqueta.</p>
 <p class="nt key"><b>Idea clave:</b> Las tag policies de la lección de declarativas aseguran que todos escriban la etiqueta igual: team=pagos, no Team=Pagos.</p></section>
 <section class="st"><h3><span>Paso 5 · Solución</span>Cost Categories: los costos con la forma de tu empresa</h3>
 <p>Con Cost Categories creas reglas que agrupan los costos: por ejemplo, las cuentas 1 a 3 son Team1 y las 4 y 5 son Team2. Las reglas pueden usar cuentas, etiquetas, servicios y otras dimensiones.</p>
@@ -72,18 +72,18 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <section class="st"><h3><span>Paso 6 · Solución</span>AWS Budgets: avisar antes de pasarse</h3>
 <p>Un presupuesto puede ser de costo, de uso, o de utilización y cobertura de Reserved Instances y Savings Plans. Por ejemplo: dev, 1.000 dólares al mes.</p>
 <p>Las alertas pueden ser por gasto real o por pronóstico, y llegan por email o por un tema de Amazon SNS. El pronóstico avisa antes de que pase.</p>
-<p class="nt key"><b>Idea clave:</b> Los datos de AWS Budgets se actualizan hasta tres veces al día.</p></section>
+<p class="nt key"><b>Idea clave:</b> Los datos de AWS Budgets se actualizan hasta tres veces al día. La excepción es el presupuesto de costos de IA (por ejemplo, Bedrock): se actualiza en minutos.</p></section>
 <section class="st"><h3><span>Paso 7 · Solución</span>Acciones de presupuesto: actuar solo</h3>
 <p>Al llegar a un umbral, el presupuesto puede ejecutar una acción, automática o después de tu aprobación: aplicar una política de IAM, aplicar una SCP, o detener instancias de EC2 o RDS.</p>
 <p>Desde la cuenta de administración puedes aplicar una SCP a otra cuenta, pero no detener instancias de EC2 o RDS de otra cuenta.</p>
-<p class="nt key"><b>Idea clave:</b> Nuevo: un presupuesto de IA puede bloquear Bedrock al llegar al 100%. AWS Budgets crea y administra una SCP con la etiqueta budgets:managed que niega bedrock:InvokeModel* y se levanta al empezar el nuevo período. Debe crearse desde la cuenta de administración, cubrir solo Bedrock con todos los modelos, y no aplica a la cuenta de administración.</p>
+<p class="nt key"><b>Idea clave:</b> Nuevo: un presupuesto de IA puede bloquear Bedrock al llegar al 100%. AWS Budgets crea y administra una SCP con la etiqueta budgets:managed que niega invocar modelos (bedrock:InvokeModel*, los trabajos por lotes nuevos y la inferencia de bedrock-mantle). Se levanta al empezar el nuevo período o si subes el presupuesto. Los trabajos por lotes que ya corrían siguen. Debe crearse desde la cuenta de administración, cubrir solo Bedrock con todos los modelos, y no aplica a la cuenta de administración.</p>
 <p class="nt warn"><b>Atención:</b> Una SCP aplicada por un presupuesto afecta a toda la cuenta. Usa aprobación manual hasta confiar en el umbral.</p></section>
 <section class="st"><h3><span>Paso 8 · Solución</span>Cost Anomaly Detection: gastos raros</h3>
 <p>Cost Anomaly Detection usa aprendizaje automático para encontrar gastos fuera de lo normal, considerando la estacionalidad y el crecimiento. Corre unas tres veces al día y usa los datos de Cost Explorer, que tienen hasta 24 horas de atraso.</p>
 <p>Los monitores administrados por AWS incluyen solos las cuentas, etiquetas o categorías nuevas. Los monitores por cuenta, etiqueta o categoría se crean en la cuenta de administración. Las alertas pueden ser individuales (por SNS, que puede llegar a Slack) o resúmenes diarios o semanales por email.</p>
 <p class="nt key"><b>Idea clave:</b> Un servicio nuevo necesita 10 días de historia antes de detectar anomalías en él.</p></section>
 <section class="st"><h3><span>Paso 9 · Trade-off</span>Trade-off: avisar no es detener</h3>
-<p>AWS Budgets se actualiza hasta tres veces al día y Cost Anomaly Detection puede tardar hasta 24 horas. Una instancia muy cara puede correr horas antes de que algo reaccione.</p>
+<p>AWS Budgets se actualiza hasta tres veces al día (en minutos, si es de costos de IA) y Cost Anomaly Detection puede tardar hasta 24 horas. Una instancia muy cara puede correr horas antes de que algo reaccione.</p>
 <p>Por eso los costos se gobiernan en dos capas: prevenir con SCP (tipos de instancia, regiones, como en la lección de recetas) y detectar con presupuestos y anomalías.</p>
 <p class="nt warn"><b>Atención:</b> Ningún presupuesto es un tope en tiempo real.</p></section>
 <section class="st"><h3><span>Paso 10 · Resumen</span>Resumen: el ciclo de costos</h3>

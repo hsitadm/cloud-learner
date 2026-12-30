@@ -62,12 +62,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Unlike SCPs and RCPs, declarative policies do affect the management account, and you can view the effective policy for each OU or account.</p>
 <p class="nt good"><b>Good to know:</b> The list grows often: this course’s update engine checks it against the API every week.</p></section>
 <section class="st"><h3><span>Step 4 · Solution</span>Solution: the EC2 baseline in one policy</h3>
-<p>An EC2 policy starts with the ec2_attributes key. For example: instance_metadata_defaults with http_tokens set to required (IMDSv2 only), image_block_public_access so AMIs are not shared publicly, and vpc_block_public_access in block_ingress.</p>
+<p>An EC2 policy starts with the ec2_attributes key. For example: instance_metadata_defaults with http_tokens set to required (new instances start with IMDSv2 only) and http_tokens_enforced set to enabled (nobody can launch an instance with IMDSv1 or turn it back on), image_block_public_access so AMIs are not shared publicly, and vpc_block_public_access in block_ingress.</p>
 <p>Administrators in each account can no longer change those attributes. With exception_message you set the error message, for example with a link to your internal wiki.</p>
 
 <pre><code>aws organizations attach-policy --policy-id p-ec2baseline --target-id r-ab12</code></pre></section>
 <section class="st"><h3><span>Step 5 · Trade-off</span>Risk: breaking what still uses the old configuration</h3>
-<p>If an old application still calls IMDSv1 and the policy requires http_tokens: required, that application fails. The same goes for any attribute: actions that do not comply with the policy fail.</p>
+<p>An old application that only knows IMDSv1 fails on an instance that requires IMDSv2. With http_tokens_enforced set to enabled there is no easy way back: launching an instance with IMDSv1, or turning it back on for an existing one, fails.</p>
 <p>Before attaching it, generate the account status report: it shows, per attribute and per Region, which accounts already comply and which do not.</p>
 <p class="nt warn"><b>Watch out:</b> Measure first, then apply: review the report and IMDSv1 usage before requiring IMDSv2 across the organization.</p>
 <pre><code>aws ec2 describe-instances --filters Name=metadata-options.http-tokens,Values=optional</code></pre></section>
