@@ -118,7 +118,7 @@ Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ata
 | 4 | `pipetoken` La identidad: OIDC, token y rol | ✅ | Llave permanente vs. token, `iss`, `aud` y `sub`, proveedor OIDC, duración de las credenciales, `StringEquals` vs. `StringLike`, comodines, el cambio de emisor de 2027 |
 | 5 | `pipeataques` Cómo atacan un pipeline | ✅ | Cuenta robada, pipeline envenenado, dependencia maliciosa, conexión abierta, llave filtrada |
 | 6 | `pipecierre` Cerrar la puerta en Azure DevOps | ✅ | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
-| 7 | Una imagen confiable | Planificada | Dependencias, escaneo, digest y firmas |
+| 7 | `pipeimagen` Una imagen confiable | ✅ | Dependencias, escaneo, digest y firmas |
 | 8 | Permisos en AWS y EKS | Planificada | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
 | 9 | Detectar y responder | Planificada | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
 | 10 | Caso completo | Planificada | Del pipeline inseguro al seguro, de principio a fin |

@@ -57,6 +57,8 @@ test('en pipelines, cada llave lleva el color de la puerta que abre y ninguna se
     const e = S[id].steps[n - 1].s().e, col = k => [0, 1, 2].map(i => e.find(b => b.id === k + i).c);
     assert.equal(new Set(col(key)).size, 3, `${id}-${n}: llaves del mismo color`);
     assert.deepEqual(col(key), col(door), `${id}-${n}: la llave no coincide con su puerta`);
+    // Los puntos que viajan también: lo que entra y sale de cada llave lleva su color.
+    for (const [i, c] of col(key).entries()) for (const f of S[id].steps[n - 1].s().f.filter(f => f[0] === key + i || f[1] === key + i)) assert.equal(f[4], c, `${id}-${n}: el punto ${f[0]}→${f[1]} no lleva el color de su carril`);
   }
 });
 

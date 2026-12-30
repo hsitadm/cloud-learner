@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una imagen confiable — Cloud Learner</title>
+<meta name="description" content="El mensajero ya es de confianza. Falta saber qué trae el paquete, y que nadie lo cambió por el camino. Lección del módulo visual e interactivo de pipelines seguros de Azure DevOps a AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/pipeimagen/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeimagen/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeimagen/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Una imagen confiable">
+<meta property="og:description" content="El mensajero ya es de confianza. Falta saber qué trae el paquete, y que nadie lo cambió por el camino.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/pipeimagen/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Una imagen confiable">
+<meta name="twitter:description" content="El mensajero ya es de confianza. Falta saber qué trae el paquete, y que nadie lo cambió por el camino.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Una imagen confiable","description":"El mensajero ya es de confianza. Falta saber qué trae el paquete, y que nadie lo cambió por el camino.","url":"https://hsitadm.github.io/cloud-learner/leccion/pipeimagen/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Empezar desde cero · <a href="../../en/lesson/pipeimagen/" hreflang="en">English version</a></p>
+<h1>Una imagen confiable</h1>
+<p class="lede">El mensajero ya es de confianza. Falta saber qué trae el paquete, y que nadie lo cambió por el camino.</p>
+<p class="chips"><span>14 min</span><span>Intermedio</span><span>13 pasos</span></p>
+<a class="cta" href="../../?lang=es#pipeimagen-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Saber qué lleva dentro una imagen</li><li>Distinguir etiqueta de digest</li><li>Fijar dependencias y escanear</li><li>Entender que firmar no es verificar</li><li>Saber qué no detecta un escaneo</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Qué hay dentro del paquete</h3>
+<p>La imagen es el paquete que entrega el mensajero. Lleva tu aplicación, sus dependencias y un sistema base.</p>
+<p>Solo una parte la escribió tu equipo. El resto lo hicieron otras personas, y también se ejecuta en producción.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>La etiqueta es un nombre; el digest, una huella</h3>
+<p>web:1.5 es una etiqueta: un nombre que señala una imagen. Si se permite, mañana puede señalar otra.</p>
+<p>El digest, como sha256:7f3a…, se calcula a partir del contenido. Si cambia un solo byte, cambia el digest.</p>
+<p class="nt key"><b>Idea clave:</b> La etiqueta dice cómo se llama el paquete. El digest dice qué hay dentro.</p></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Freno 1: decide qué versión entra</h3>
+<p>package-lock.json anota la versión exacta de cada paquete. En el pipeline usa npm ci: si el archivo no coincide con package.json, falla en vez de cambiar versiones por su cuenta.</p>
+<p>Descarga desde tu propio feed de Azure Artifacts con upstream sources. El feed guarda una copia de cada paquete que usas.</p>
+<p class="nt warn"><b>Atención:</b> Fijar versiones no es congelarlas. Actualízalas a propósito, con un pull request que alguien revise.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Freno 2: buscar fallas conocidas</h3>
+<p>Amazon ECR tiene dos escaneos. El básico mira solo el sistema operativo. El mejorado, con Amazon Inspector, mira también los paquetes de lenguajes como los de npm.</p>
+<p>Escanear es encontrar, no frenar. Tu pipeline tiene que leer el resultado y detenerse si hay algo crítico.</p>
+<p class="nt key"><b>Idea clave:</b> Decide el límite antes: por ejemplo, ninguna falla crítica que ya tenga arreglo.</p></section>
+<section class="st"><h3><span>Paso 5 · Concepto</span>Una imagen limpia no lo es para siempre</h3>
+<p>Cada semana se descubren fallas en software que ya estaba publicado. Con el escaneo continuo, Inspector vuelve a mirar cuando aparece una que afecta a tu imagen, y avisa.</p>
+<p>Pero la vigilancia tiene un plazo. En cuentas que activaron el escaneo desde el 15 de octubre de 2026 es de 7 días por defecto; en las anteriores, de 14 o 90.</p>
+<p class="nt warn"><b>Atención:</b> Revisa ese plazo en Inspector. Pasado el tiempo, los hallazgos se cierran: un tablero en verde puede ser una imagen que ya nadie mira.</p></section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Freno 3: que nadie pise una etiqueta</h3>
+<p>Activa las etiquetas inmutables en ECR. Si alguien sube otra imagen con la etiqueta web:1.5, ECR la rechaza.</p>
+<p>Y despliega por digest: web@sha256:7f3a… Así el clúster ejecuta exactamente lo que se probó.</p>
+<p class="nt warn"><b>Atención:</b> Se pueden dejar excepciones, como latest. No despliegues nunca a producción con una etiqueta exceptuada.</p></section>
+<section class="st"><h3><span>Paso 7 · Solución</span>Freno 4: firmar y comprobar la firma</h3>
+<p>ECR puede firmar cada imagen al subirla, con AWS Signer. La firma demuestra quién la subió y que no cambió desde entonces.</p>
+<p>Pero ECR no comprueba firmas. Eso lo hace un portero en el clúster: Kyverno, o Gatekeeper con Ratify. Revisa cada imagen antes de dejarla arrancar.</p>
+<p class="nt key"><b>Idea clave:</b> Una firma que nadie comprueba es un adorno. Son dos tareas: firmar y verificar.</p></section>
+<section class="st"><h3><span>Paso 8 · Problema</span>Mal: el clúster confía en el nombre</h3>
+<p>La tienda despliega web:1.5 por su etiqueta. El repositorio permite pisarla y el clúster no comprueba nada.</p>
+<p>Además queda una llave vieja, de un proceso que ya no se usa, con permiso para subir imágenes a ECR.</p>
+</section>
+<section class="st"><h3><span>Paso 9 · Ataque</span>Cambian el paquete, no la etiqueta</h3>
+<p>El atacante consigue la llave vieja y sube su propia imagen con el nombre web:1.5. ECR la acepta y reemplaza a la buena.</p>
+<p>Cuando el clúster arranca otra copia de la aplicación, descarga web:1.5. Es la del atacante. Nadie desplegó nada.</p>
+<p class="nt warn"><b>Atención:</b> No pasó por el repositorio de código, ni por el pipeline, ni por la aprobación. Los candados de la lección anterior no lo vieron.</p></section>
+<section class="st"><h3><span>Paso 10 · Solución</span>Bien: el clúster comprueba el contenido</h3>
+<p>Etiquetas inmutables, despliegue por digest y un portero que solo deja pasar imágenes con la firma del pipeline.</p>
+<p>Solo el rol del pipeline puede firmar con el perfil de producción. ECR firma con la identidad de quien sube la imagen: si cualquiera puede usar ese perfil, la firma no significa nada.</p>
+</section>
+<section class="st"><h3><span>Paso 11 · Solución</span>El mismo ataque, otro final</h3>
+<p>Supongamos que la llave vieja sigue ahí. El atacante intenta pisar web:1.5 y ECR la rechaza. Sube entonces web:1.6, una etiqueta nueva, y eso sí se lo permite.</p>
+<p>No le sirve. El clúster pide un digest concreto, y si alguien intentara arrancar web:1.6, el portero no encuentra la firma del pipeline.</p>
+<p class="nt key"><b>Idea clave:</b> Cada freno tapa el hueco del otro: la etiqueta inmutable no evita subir imágenes nuevas; la firma evita que se ejecuten.</p></section>
+<section class="st"><h3><span>Paso 12 · Trade-off</span>Trade-off: firmada no quiere decir buena</h3>
+<p>Una dependencia secuestrada ayer no está en ninguna lista de fallas. El escaneo no la ve, el pipeline la empaqueta y la firma. La firma es auténtica, y el contenido es malo.</p>
+<p>Ayuda no correr detrás de lo último: espera unos días antes de adoptar una versión recién publicada, salvo que arregle una falla de seguridad.</p>
+<p class="nt warn"><b>Atención:</b> La firma responde &quot;¿quién la hizo?&quot;. Nunca responde &quot;¿es segura?&quot;.</p></section>
+<section class="st"><h3><span>Paso 13 · Resumen</span>Resumen: cuatro frenos, cuatro preguntas</h3>
+<p>Si tienes que empezar por uno, empieza por las etiquetas inmutables: es un ajuste por repositorio.</p>
+
+<table><thead><tr><th>Freno</th><th>Pregunta que responde</th></tr></thead><tbody><tr><td>Versiones fijas</td><td>¿Sé qué estoy metiendo?</td></tr><tr><td>Escaneo continuo</td><td>¿Tiene fallas conocidas, también hoy?</td></tr><tr><td>Etiqueta inmutable y digest</td><td>¿Es la misma que probé?</td></tr><tr><td>Firma y verificación</td><td>¿La hizo mi pipeline?</td></tr><tr><td>Permiso para subir a ECR</td><td>¿Quién más puede publicar?</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#pipeimagen-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/pipecierre/" rel="prev">Lección anterior: Cerrar la puerta en Azure DevOps</a></nav>
+</main>
+</body>
+</html>

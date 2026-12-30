@@ -230,7 +230,9 @@
       },
       "PIPELINE_TRUSTED_IMAGE": {
         "name": "Dependencies, scanning, digest and signatures",
-        "status": "planned"
+        "status": "covered",
+        "note": "Plazo de reescaneo: la guía de Inspector da 7 días (activadas desde el 15/10/2026), 14 y 90; la página image-scanning-enhanced-duration de ECR aún dice Lifetime. Se sigue la de Inspector.",
+        "lesson": "pipeimagen"
       },
       "PIPELINE_AWS_EKS": {
         "name": "One role per application and environment, namespace access and guardrail SCP",

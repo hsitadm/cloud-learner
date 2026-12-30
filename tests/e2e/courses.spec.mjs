@@ -10,7 +10,7 @@ test('la pestaña Pipelines seguros abre su menú y vuelve a donde estabas en Go
   await expect(page.locator('#title')).toHaveText('El edificio y el mensajero');
   await expect(page.locator('#side .th')).toContainText('Pipelines seguros');
   await expect(page.locator('#side details')).toHaveCount(1);
-  await expect(page.locator('#side .les')).toHaveCount(6);
+  await expect(page.locator('#side .les')).toHaveCount(7);
   await expect(page.locator('#crumb')).toContainText('01. Empezar desde cero');
   await expect(page.locator('#tabs button[data-v="pipelines"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('#tabs button[data-v="gobierno"]')).toHaveAttribute('aria-current', 'false');
@@ -23,11 +23,11 @@ test('la pestaña Pipelines seguros abre su menú y vuelve a donde estabas en Go
 test('Anterior y Siguiente no saltan de un módulo a otro, y el progreso es por módulo', async ({ page }) => {
   await open(page, 'pipeedificio-1');
   await expect(page.locator('#prev')).toBeDisabled();
-  await go(page, 'pipecierre-13');
+  await go(page, 'pipeimagen-13');
   await expect(page.locator('#next')).toBeDisabled();
   await page.keyboard.press('ArrowRight');
-  await expect(page).toHaveURL(/#pipecierre-13$/);
-  await expect(page.locator('#side .progc .ph')).toContainText('1 / 6');
+  await expect(page).toHaveURL(/#pipeimagen-13$/);
+  await expect(page.locator('#side .progc .ph')).toContainText('1 / 7');
   await go(page, 'casos-6');
   await expect(page.locator('#side .progc .ph')).toContainText('/ 24');
   await expect(page.locator('#side .progc .ph')).not.toContainText('2 /');

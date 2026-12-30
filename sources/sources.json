@@ -1010,7 +1010,8 @@
           "type": "page",
           "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html",
           "lessons": [
-            "pipeviaje"
+            "pipeviaje",
+            "pipeimagen"
           ]
         },
         {
@@ -1117,6 +1118,62 @@
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/service-connection-permissions?view=azure-devops",
           "lessons": [
             "pipecierre"
+          ]
+        },
+        {
+          "id": "ecr-scanning",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html",
+          "lessons": [
+            "pipeimagen"
+          ]
+        },
+        {
+          "id": "ecr-managed-signing",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html",
+          "lessons": [
+            "pipeimagen"
+          ]
+        },
+        {
+          "id": "ecr-pull-image",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-pull-ecr-image.html",
+          "lessons": [
+            "pipeimagen"
+          ]
+        },
+        {
+          "id": "eks-image-verification",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/image-verification.html",
+          "lessons": [
+            "pipeimagen"
+          ]
+        },
+        {
+          "id": "inspector-ecr",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html",
+          "lessons": [
+            "pipeimagen"
+          ]
+        },
+        {
+          "id": "npm-ci",
+          "type": "page",
+          "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci",
+          "lessons": [
+            "pipeimagen"
+          ]
+        },
+        {
+          "id": "ado-upstream-sources",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/upstream-sources?view=azure-devops",
+          "lessons": [
+            "pipeimagen"
           ]
         }
       ]
