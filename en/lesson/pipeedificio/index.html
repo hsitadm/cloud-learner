@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The building and the courier — Cloud Learner</title>
+<meta name="description" content="The whole idea of this module in one story, before the technical terms: who gets in, with which key, and which doors it opens. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeedificio/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeedificio/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeedificio/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="The building and the courier">
+<meta property="og:description" content="The whole idea of this module in one story, before the technical terms: who gets in, with which key, and which doors it opens.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipeedificio/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The building and the courier">
+<meta name="twitter:description" content="The whole idea of this module in one story, before the technical terms: who gets in, with which key, and which doors it opens.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The building and the courier","description":"The whole idea of this module in one story, before the technical terms: who gets in, with which key, and which doors it opens.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipeedificio/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT7M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipeedificio/" hreflang="es">Versión en español</a></p>
+<h1>The building and the courier</h1>
+<p class="lede">The whole idea of this module in one story, before the technical terms: who gets in, with which key, and which doors it opens.</p>
+<p class="chips"><span>7 min</span><span>Beginner</span><span>8 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipeedificio-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Understand the problem without knowing the cloud</li><li>Tell two questions apart: who gets in and what they can open</li><li>See why a master key is dangerous</li><li>Match the story to the real pieces</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>A building and a courier firm</h3>
+<p>Picture an office building. It is AWS: your applications run there. A courier firm, Azure DevOps, brings them every new version.</p>
+<p>Each delivery is made by a courier. That courier is the pipeline: it gets written instructions and follows them to the letter.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>A pass, a front desk and a borrowed key</h3>
+<p>The courier has no key to the building. They arrive with a day pass signed by their firm. The front desk checks it and lends them a key.</p>
+<p>The key stops working after a while. If someone copies it, it is useless tomorrow.</p>
+<p class="nt key"><b>Key idea:</b> Nobody keeps a permanent key. That is the first good practice.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>The two questions that decide everything</h3>
+<p>First: who can get in? The front desk has a list. Second: which doors does the borrowed key open?</p>
+<p>They are different things. A strict list with a master key is dangerous. So is a limited key with an open list.</p>
+</section>
+<section class="st"><h3><span>Step 4 · Problem</span>Wrong: one pass for everyone and a master key</h3>
+<p>To save work, every courier uses the same pass. And any of them is lent the key that opens every office.</p>
+<p>It is convenient, and deliveries are never late. That is why nobody asks to change it.</p>
+<p class="nt warn"><b>Watch out:</b> This is what happens when many pipelines share one connection and an administrator role.</p></section>
+<section class="st"><h3><span>Step 5 · Attack</span>Just one courier is tricked</h3>
+<p>Someone changes the instructions of the shop courier: &quot;while you are there, go into every office&quot;. The courier follows them.</p>
+<p>The front desk sees a genuine pass and lends the master key. A single trick opens the shop, payments and reports.</p>
+<p class="nt warn"><b>Watch out:</b> Nobody forced a door. To the building it was just another delivery.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Right: a pass and a key for each one</h3>
+<p>Each courier has their own pass, in their own name. The front desk lends them a key that opens a single office: the one they deliver to.</p>
+<p>Deliveries are just as fast. What changed is how much can go wrong.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Solution</span>The same trick, a different ending</h3>
+<p>The shop courier is tricked again. They get into the shop, but their key opens neither payments nor reports.</p>
+<p>There is damage, but in one place only. And because the pass carries a name, you know where to start looking.</p>
+<p class="nt key"><b>Key idea:</b> This part limits the damage. To keep them out of the shop too, the courier's instructions must be reviewed: you will see that in the next lessons.</p></section>
+<section class="st"><h3><span>Step 8 · Summary</span>Summary: the story with its real names</h3>
+<p>Whenever a technical term loses you, come back to this table.</p>
+
+<table><thead><tr><th>In the story</th><th>In real life</th></tr></thead><tbody><tr><td>The instructions</td><td>The code and the pipeline file</td></tr><tr><td>The courier</td><td>The pipeline</td></tr><tr><td>Their ID at the firm</td><td>The service connection</td></tr><tr><td>The day pass</td><td>The OIDC token</td></tr><tr><td>The front desk</td><td>AWS STS</td></tr><tr><td>The list of who gets in</td><td>The trust policy</td></tr><tr><td>The key and its doors</td><td>The IAM role and its permissions</td></tr><tr><td>A floor and an office</td><td>An EKS cluster and a namespace</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipeedificio-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipeviaje/" rel="next">Next lesson: The journey of a change</a></nav>
+</main>
+</body>
+</html>

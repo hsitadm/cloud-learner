@@ -944,7 +944,8 @@
           "type": "page",
           "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies?view=azure-devops",
           "lessons": [
-            "pipeviaje"
+            "pipeviaje",
+            "pipeataques"
           ]
         },
         {
@@ -953,7 +954,8 @@
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops",
           "lessons": [
             "pipeviaje",
-            "pipepiezas"
+            "pipepiezas",
+            "pipeataques"
           ]
         },
         {
@@ -978,7 +980,8 @@
           "type": "page",
           "url": "https://learn.microsoft.com/azure/devops/pipelines/library/service-endpoints",
           "lessons": [
-            "pipepiezas"
+            "pipepiezas",
+            "pipeataques"
           ]
         },
         {
@@ -995,7 +998,8 @@
           "url": "https://aws.amazon.com/blogs/modernizing-with-aws/how-to-federate-into-aws-from-azure-devops-using-openid-connect",
           "lessons": [
             "pipepiezas",
-            "pipetoken"
+            "pipetoken",
+            "pipeataques"
           ]
         },
         {
@@ -1019,7 +1023,8 @@
           "type": "page",
           "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html",
           "lessons": [
-            "pipetoken"
+            "pipetoken",
+            "pipeataques"
           ]
         },
         {
@@ -1036,6 +1041,54 @@
           "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_secure-by-default.html",
           "lessons": [
             "pipetoken"
+          ]
+        },
+        {
+          "id": "owasp-cicd-ppe",
+          "type": "page",
+          "url": "https://owasp.github.io/www-project-top-10-ci-cd-security-risks/CICD-SEC-04-Poisoned-Pipeline-Execution",
+          "lessons": [
+            "pipeataques"
+          ]
+        },
+        {
+          "id": "mitre-t1677",
+          "type": "page",
+          "url": "https://attack.mitre.org/techniques/T1677/",
+          "lessons": [
+            "pipeataques"
+          ]
+        },
+        {
+          "id": "cisa-shai-hulud",
+          "type": "page",
+          "url": "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+          "lessons": [
+            "pipeataques"
+          ]
+        },
+        {
+          "id": "ado-repos-triggers",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/azure-repos-git?view=azure-devops",
+          "lessons": [
+            "pipeataques"
+          ]
+        },
+        {
+          "id": "ado-secret-variables",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/set-secret-variables?view=azure-devops",
+          "lessons": [
+            "pipeataques"
+          ]
+        },
+        {
+          "id": "ado-protected-resources",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/security/resources?view=azure-devops",
+          "lessons": [
+            "pipeataques"
           ]
         }
       ]

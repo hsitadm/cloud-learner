@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How pipelines get attacked — Cloud Learner</title>
+<meta name="description" content="The five most common ways in, what an intruder is after, and why protecting main is not enough. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeataques/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeataques/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeataques/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="How pipelines get attacked">
+<meta property="og:description" content="The five most common ways in, what an intruder is after, and why protecting main is not enough.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipeataques/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How pipelines get attacked">
+<meta name="twitter:description" content="The five most common ways in, what an intruder is after, and why protecting main is not enough.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How pipelines get attacked","description":"The five most common ways in, what an intruder is after, and why protecting main is not enough.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipeataques/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipeataques/" hreflang="es">Versión en español</a></p>
+<h1>How pipelines get attacked</h1>
+<p class="lede">The five most common ways in, what an intruder is after, and why protecting main is not enough.</p>
+<p class="chips"><span>14 min</span><span>Intermediate</span><span>13 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipeataques-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Recognize five ways in</li><li>Understand why an unreviewed branch is dangerous</li><li>See what a malicious dependency does</li><li>Follow the same attack with and without branch control</li><li>Know what that check does not stop</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Five doors to the same place</h3>
+<p>Three come in through the pipeline: a stolen account, a poisoned file and a malicious dependency. The fourth is a connection open to everyone: it makes the others worse.</p>
+<p>The fifth, a leaked key, does not even go through the pipeline. Let us take them one by one.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>What an intruder is after</h3>
+<p>While it runs, a pipeline has within reach credentials to get into AWS, secrets, and the image about to be published.</p>
+<p>Nothing needs to be broken. It is enough to get the pipeline to run one of the attacker's commands: it will run it with its own permissions.</p>
+<p class="nt key"><b>Key idea:</b> OWASP and MITRE call this Poisoned Pipeline Execution.</p></section>
+<section class="st"><h3><span>Step 3 · Attack</span>Door 1: a person's account</h3>
+<p>Ana's account is stolen. They try to push a change to main and cannot: it is protected and requires a review.</p>
+<p>So they create a new branch. Ana does that every day, so nobody finds it odd. And the pipeline starts.</p>
+<p class="nt warn"><b>Watch out:</b> In Azure Repos, if the YAML defines no trigger, the pipeline runs on every push to any branch, unless that behavior has been turned off.</p></section>
+<section class="st"><h3><span>Step 4 · Attack</span>Door 2: the pipeline file</h3>
+<p>On that branch they change azure-pipelines.yml and add a step: use the AWS connection and send the credentials out.</p>
+<p>Azure Pipelines uses the file from the branch that was pushed, not the one on main. The step runs without anyone having reviewed it.</p>
+<p class="nt key"><b>Key idea:</b> The pipeline file is code that runs. It deserves the same review as the application, or more.</p></section>
+<section class="st"><h3><span>Step 5 · Attack</span>The quiet variant: leave the YAML alone</h3>
+<p>The team watches azure-pipelines.yml. The attacker does not touch it: they change test.sh, a script the pipeline runs every time.</p>
+<p>The result is the same. A Makefile, a test or a linter configuration work too.</p>
+<p class="nt warn"><b>Watch out:</b> When reviewing, look at scripts and tests as well. &quot;I only changed a test&quot; can be the door.</p></section>
+<section class="st"><h3><span>Step 6 · Attack</span>Door 3: other people's code</h3>
+<p>Your code is reviewed. But when it builds, the pipeline downloads packages from the internet, and one was hijacked. Its code runs inside your pipeline.</p>
+<p>This really happened. In September 2025, CISA warned about Shai-Hulud: a worm that affected more than 500 npm packages. It looked for credentials, including AWS ones, and used them to infect other packages.</p>
+<p class="nt good"><b>Good to know:</b> CISA recommended pinning known versions, changing credentials and requiring phishing-resistant MFA.</p></section>
+<section class="st"><h3><span>Step 7 · Attack</span>Door 5: a key left in plain sight</h3>
+<p>An AWS key shows up in a log, a repository or a screenshot. Whoever finds it gets in from their own computer. Your pipeline never knows.</p>
+<p>Azure Pipelines tries to hide secrets in logs, but does not guarantee it. If only a piece is printed, that piece is visible.</p>
+<p class="nt key"><b>Key idea:</b> The best defense is having no key: with OIDC there is nothing long-lived to leak.</p></section>
+<section class="st"><h3><span>Step 8 · Problem</span>Wrong: main protected, connection open</h3>
+<p>The shop team did part of the work: main requires a review. But the aws-web-prod connection accepts runs from any branch.</p>
+<p>Day to day nobody notices: deployments come from main and everything works.</p>
+<p class="nt warn"><b>Watch out:</b> Door 4 makes this worse: with &quot;Grant access permission to all pipelines&quot;, the connection serves every pipeline in the project, future ones too. Microsoft does not recommend it.</p></section>
+<section class="st"><h3><span>Step 9 · Attack</span>A branch reaches production</h3>
+<p>Using Ana's account, they push a branch with the poisoned file. The pipeline runs, uses aws-web-prod, and AWS hands over the role.</p>
+<p>AWS made no mistake: the token says aws-web-prod, and that is what it expects. It does not say which branch it comes from.</p>
+<p class="nt warn"><b>Watch out:</b> main is still intact and protected. The attack never went through it.</p></section>
+<section class="st"><h3><span>Step 10 · Solution</span>Right: the connection asks which branch you come from</h3>
+<p>A Branch control check is added to aws-web-prod that only allows refs/heads/main. And only the pipeline that needs the connection is authorized.</p>
+<p>That check does not live in the YAML, but on the connection. Whoever changes the file cannot remove it.</p>
+</section>
+<section class="st"><h3><span>Step 11 · Solution</span>The same attack, a different ending</h3>
+<p>The poisoned branch starts the pipeline again. But on reaching the stage that uses the connection, the check sees it is not main and the stage fails.</p>
+<p>No token, no role, no production.</p>
+<p class="nt key"><b>Key idea:</b> The pipeline did start. Anything that step had within reach without the connection, such as one of the pipeline's own secrets, is still at risk.</p></section>
+<section class="st"><h3><span>Step 12 · Trade-off</span>Trade-off: what that check does not stop</h3>
+<p>A hijacked dependency comes in through main, inside an approved change. Branch control lets it through, because the branch is the right one.</p>
+<p>That is why you need layers. If everything else fails, a role with minimal permissions decides whether you lose one application or the whole account.</p>
+<p class="nt warn"><b>Watch out:</b> No single check covers all five doors. Be wary of anyone selling you just one.</p></section>
+<section class="st"><h3><span>Step 13 · Summary</span>Summary: each door and its brake</h3>
+<p>The next lessons set up these brakes step by step.</p>
+
+<table><thead><tr><th>Door</th><th>First brake</th></tr></thead><tbody><tr><td>Stolen account</td><td>Phishing-resistant MFA</td></tr><tr><td>Poisoned file or script</td><td>Review, and branch control on the connection</td></tr><tr><td>Malicious dependency</td><td>Pinned versions and scanning</td></tr><tr><td>Open connection</td><td>Authorize each pipeline separately</td></tr><tr><td>Leaked key</td><td>OIDC instead of keys</td></tr><tr><td>If something still gets through</td><td>A role with minimal permissions</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipeataques-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipetoken/" rel="prev">Previous lesson: Identity: OIDC, token and role</a></nav>
+</main>
+</body>
+</html>
