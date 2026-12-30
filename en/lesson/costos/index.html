@@ -63,7 +63,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <table><thead><tr><th>Mode</th><th>Who gets what is left</th></tr></thead><tbody><tr><td>Open</td><td>All accounts with sharing activated</td></tr><tr><td>Prioritized</td><td>First the group, then the rest</td></tr><tr><td>Restricted</td><td>Only the group</td></tr></tbody></table></section>
 <section class="st"><h3><span>Step 4 · Solution</span>Cost allocation tags: who spent what</h3>
 <p>To see costs by team or project, tag resources (for example, team=payments) and activate that key as a cost allocation tag. In an organization, only the management account has access to that page.</p>
-<p>A new key can take up to 24 hours to appear for activation, and up to 24 more hours to activate. With backfill you can apply it backwards, up to 12 months, as long as the resources already had the tag.</p>
+<p>A new key can take up to 24 hours to appear for activation. When you activate it, its status changes right away, but reports can take up to 24 hours to show it. With backfill you can apply it backwards, up to 12 months, as long as the resources already had the tag.</p>
 <p class="nt key"><b>Key idea:</b> The tag policies from the declarative lesson make sure everyone writes the tag the same way: team=payments, not Team=Payments.</p></section>
 <section class="st"><h3><span>Step 5 · Solution</span>Cost Categories: costs shaped like your company</h3>
 <p>With Cost Categories you create rules that group costs: for example, accounts 1 to 3 are Team1 and accounts 4 and 5 are Team2. Rules can use accounts, tags, services and other dimensions.</p>
@@ -72,18 +72,18 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <section class="st"><h3><span>Step 6 · Solution</span>AWS Budgets: get warned before overspending</h3>
 <p>A budget can track cost, usage, or Reserved Instance and Savings Plans utilization and coverage. For example: dev, 1,000 dollars per month.</p>
 <p>Alerts can be based on actual or forecasted spend, and go to email or an Amazon SNS topic. The forecast warns you before it happens.</p>
-<p class="nt key"><b>Key idea:</b> AWS Budgets data is updated up to three times a day.</p></section>
+<p class="nt key"><b>Key idea:</b> AWS Budgets data is updated up to three times a day. The exception is the AI cost budget (for example, Bedrock): it updates within minutes.</p></section>
 <section class="st"><h3><span>Step 7 · Solution</span>Budget actions: act on its own</h3>
 <p>When a threshold is reached, the budget can run an action, automatically or after your approval: apply an IAM policy, apply an SCP, or stop EC2 or RDS instances.</p>
 <p>From the management account you can apply an SCP to another account, but you cannot stop EC2 or RDS instances in another account.</p>
-<p class="nt key"><b>Key idea:</b> New: an AI budget can block Bedrock when it reaches 100%. AWS Budgets creates and manages an SCP tagged budgets:managed that denies bedrock:InvokeModel* and lifts it when the new period starts. It must be created from the management account, cover only Bedrock with all models, and it does not apply to the management account.</p>
+<p class="nt key"><b>Key idea:</b> New: an AI budget can block Bedrock when it reaches 100%. AWS Budgets creates and manages an SCP tagged budgets:managed that denies invoking models (bedrock:InvokeModel*, new batch jobs and bedrock-mantle inference). It is lifted when the new period starts or if you raise the budget. Batch jobs already running keep going. It must be created from the management account, cover only Bedrock with all models, and it does not apply to the management account.</p>
 <p class="nt warn"><b>Watch out:</b> An SCP applied by a budget affects the whole account. Use manual approval until you trust the threshold.</p></section>
 <section class="st"><h3><span>Step 8 · Solution</span>Cost Anomaly Detection: unusual spend</h3>
 <p>Cost Anomaly Detection uses machine learning to find unusual spend, taking seasonality and growth into account. It runs about three times a day and uses Cost Explorer data, which can be up to 24 hours behind.</p>
 <p>AWS managed monitors automatically include new accounts, tag values or categories. Monitors by account, tag or category are created in the management account. Alerts can be individual (through SNS, which can reach Slack) or daily or weekly email summaries.</p>
 <p class="nt key"><b>Key idea:</b> A new service needs 10 days of history before anomalies can be detected for it.</p></section>
 <section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: warning is not stopping</h3>
-<p>AWS Budgets updates up to three times a day and Cost Anomaly Detection can take up to 24 hours. A very expensive instance can run for hours before anything reacts.</p>
+<p>AWS Budgets updates up to three times a day (within minutes for AI cost) and Cost Anomaly Detection can take up to 24 hours. A very expensive instance can run for hours before anything reacts.</p>
 <p>That is why costs are governed in two layers: prevent with SCPs (instance types, Regions, as in the recipes lesson) and detect with budgets and anomalies.</p>
 <p class="nt warn"><b>Watch out:</b> No budget is a real-time cap.</p></section>
 <section class="st"><h3><span>Step 10 · Summary</span>Summary: the cost cycle</h3>

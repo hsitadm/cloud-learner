@@ -53,7 +53,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Esta lección recorre cada puerta: cómo se abre, qué hace el atacante adentro y qué control la cierra.</p>
 <p class="nt key"><b>Idea clave:</b> Para AWS, un atacante con credenciales válidas es un usuario más. Por eso la defensa empieza en IAM.</p></section>
 <section class="st"><h3><span>Paso 2 · Concepto</span>Lo que AWS bloquea cuando una llave se expone</h3>
-<p>Cuando AWS detecta que las credenciales de un usuario IAM quedaron expuestas, puede adjuntarle la política administrada AWSCompromisedKeyQuarantineV3. Niega acciones elegidas para limitar el fraude y los cargos no autorizados, sin tocar los recursos existentes.</p>
+<p>Cuando AWS detecta que las credenciales de un usuario IAM quedaron expuestas, puede adjuntarle una política administrada de cuarentena, como AWSCompromisedKeyQuarantineV3. Niega acciones elegidas para limitar el fraude y los cargos no autorizados. Desde noviembre de 2026 existe también la V4, más amplia: por ejemplo, niega además sts:AssumeRole.</p>
 <p>Su lista muestra qué se busca con una llave robada: cómputo (RunInstances, Lambda, ECS, Bedrock, SageMaker), persistencia (CreateUser, CreateAccessKey, CreateLoginProfile, AttachUserPolicy) y destrucción o extorsión (DeleteBucket, PutBucketPolicy, ScheduleKeyDeletion de KMS). También bloquea LeaveOrganization.</p>
 <p class="nt warn"><b>Atención:</b> No quites esa política: sigue las instrucciones del caso de soporte que AWS abre.</p></section>
 <section class="st"><h3><span>Paso 3 · Contexto</span>Caso: una llave de usuario IAM en un repositorio</h3>

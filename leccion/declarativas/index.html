@@ -62,12 +62,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>A diferencia de las SCP y las RCP, las políticas declarativas sí afectan a la cuenta de administración, y permiten ver la política efectiva de cada OU o cuenta.</p>
 <p class="nt good"><b>Bueno saber:</b> La lista crece seguido: el motor de actualización de este curso la revisa cada semana contra la API.</p></section>
 <section class="st"><h3><span>Paso 4 · Solución</span>Solución: la base de EC2 en una sola política</h3>
-<p>Una política de EC2 empieza con la clave ec2_attributes. Por ejemplo: instance_metadata_defaults con http_tokens en required (solo IMDSv2), image_block_public_access para que las AMIs no se compartan públicamente y vpc_block_public_access en block_ingress.</p>
+<p>Una política de EC2 empieza con la clave ec2_attributes. Por ejemplo: instance_metadata_defaults con http_tokens en required (las instancias nuevas nacen con solo IMDSv2) y http_tokens_enforced en enabled (nadie puede lanzar una instancia con IMDSv1 ni volver a activarlo), image_block_public_access para que las AMIs no se compartan públicamente y vpc_block_public_access en block_ingress.</p>
 <p>Los administradores de cada cuenta ya no pueden cambiar esos atributos. Con exception_message defines el mensaje de error, por ejemplo con el enlace a tu wiki interna.</p>
 
 <pre><code>aws organizations attach-policy --policy-id p-ec2baseline --target-id r-ab12</code></pre></section>
 <section class="st"><h3><span>Paso 5 · Trade-off</span>Riesgo: romper lo que todavía usa la configuración vieja</h3>
-<p>Si una aplicación vieja todavía llama a IMDSv1 y la política exige http_tokens: required, esa aplicación falla. Lo mismo pasa con cualquier atributo: las acciones que no cumplen la política fallan.</p>
+<p>Una aplicación vieja que solo sabe usar IMDSv1 falla en una instancia que exige IMDSv2. Con http_tokens_enforced en enabled ya no hay marcha atrás fácil: lanzar una instancia con IMDSv1, o reactivarlo en una existente, falla.</p>
 <p>Antes de adjuntarla, genera el informe de estado de las cuentas (account status report): muestra, por atributo y por región, qué cuentas ya cumplen y cuáles no.</p>
 <p class="nt warn"><b>Atención:</b> Primero mide, después aplica: revisa el informe y el uso de IMDSv1 antes de exigir IMDSv2 en toda la organización.</p>
 <pre><code>aws ec2 describe-instances --filters Name=metadata-options.http-tokens,Values=optional</code></pre></section>

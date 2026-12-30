@@ -53,7 +53,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>This lesson goes through each door: how it opens, what the attacker does inside and which control closes it.</p>
 <p class="nt key"><b>Key idea:</b> For AWS, an attacker with valid credentials is just another user. That is why defense starts in IAM.</p></section>
 <section class="st"><h3><span>Step 2 · Concept</span>What AWS blocks when a key is exposed</h3>
-<p>When AWS detects that an IAM user's credentials have been exposed, it can attach the AWSCompromisedKeyQuarantineV3 managed policy. It denies actions chosen to limit fraud and unauthorized charges, without touching existing resources.</p>
+<p>When AWS detects that an IAM user's credentials have been exposed, it can attach a managed quarantine policy, such as AWSCompromisedKeyQuarantineV3. It denies actions chosen to limit fraud and unauthorized charges. Since November 2026 there is also V4, which is broader: for example, it also denies sts:AssumeRole.</p>
 <p>Its list shows what people want with a stolen key: compute (RunInstances, Lambda, ECS, Bedrock, SageMaker), persistence (CreateUser, CreateAccessKey, CreateLoginProfile, AttachUserPolicy) and destruction or extortion (DeleteBucket, PutBucketPolicy, KMS ScheduleKeyDeletion). It also blocks LeaveOrganization.</p>
 <p class="nt warn"><b>Watch out:</b> Do not remove that policy: follow the instructions in the support case AWS opens.</p></section>
 <section class="st"><h3><span>Step 3 · Context</span>Case: an IAM user key in a repository</h3>

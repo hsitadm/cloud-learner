@@ -690,6 +690,14 @@
           ]
         },
         {
+          "id": "aws-compromised-key-quarantine-v4",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSCompromisedKeyQuarantineV4.html",
+          "lessons": [
+            "iamataques"
+          ]
+        },
+        {
           "id": "ec2-imds",
           "type": "page",
           "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html",
