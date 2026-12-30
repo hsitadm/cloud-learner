@@ -78,3 +78,10 @@ test('todo color de carril tiene su estilo: sin él, la flecha no se ve', () => 
   const css = readFileSync(new URL('../../css/app.css', import.meta.url), 'utf8');
   for (const id of w.LESSON_ORDER) S[id].steps.forEach((s, n) => (s.s().f || []).forEach(f => { if (f[4]) assert.ok(css.includes(`.ln-${f[4]}{`), `${id}-${n + 1}: falta .ln-${f[4]}`); }));
 });
+
+test('ninguna sección junta demasiadas lecciones: el menú se lee igual en todos los módulos', () => {
+  for (const c of w.COURSES) for (const m of c.mods) {
+    const n = w.LESSON_ORDER.filter(id => S[id].mod === m).length;
+    assert.ok(n <= 4, `${c.id}: la sección "${w.TXT.es.mods[m]}" tiene ${n} lecciones; divídela`);
+  }
+});

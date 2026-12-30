@@ -9,9 +9,9 @@ test('la pestaña Pipelines seguros abre su menú y vuelve a donde estabas en Go
   await page.locator('#tabs button[data-v="pipelines"]').click();
   await expect(page.locator('#title')).toHaveText('El edificio y el mensajero');
   await expect(page.locator('#side .th')).toContainText('Pipelines seguros');
-  await expect(page.locator('#side details')).toHaveCount(1);
+  await expect(page.locator('#side details')).toHaveCount(6);
   await expect(page.locator('#side .les')).toHaveCount(10);
-  await expect(page.locator('#crumb')).toContainText('01. Empezar desde cero');
+  await expect(page.locator('#crumb')).toContainText('01. Antes de empezar');
   await expect(page.locator('#tabs button[data-v="pipelines"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('#tabs button[data-v="gobierno"]')).toHaveAttribute('aria-current', 'false');
   await expect(page.locator('#side .refv').first()).toContainText('Microsoft y AWS');
