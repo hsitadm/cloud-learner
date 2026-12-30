@@ -10,7 +10,15 @@ Una lección es la suma de:
 - **Textos** (`i18n/es.js`, `i18n/en.js`): título, objetivos, pasos (`n`, `h`, `p`, `key`/`good`/`warn`, `tbl`, `chg`, métricas `m`) y leyendas (`cap`).
 - **Etiquetas** (`i18n/labels.js`): textos cortos de los diagramas en los dos idiomas.
 
-`LESSON_ORDER` define el orden; `mod` en la escena define el módulo (sección del menú, `mods` en los textos).
+`LESSON_ORDER` define el orden; `mod` en la escena define la sección del menú (`mods` en los textos).
+
+### Módulos
+
+`window.COURSES` (en `data/scenes.js`) agrupa las secciones en módulos. Cada módulo es una pestaña con su menú, su numeración, su progreso y su fecha de verificación (`data/meta.js`); Anterior y Siguiente no salen del módulo. Las lecciones de un módulo van seguidas en `LESSON_ORDER`. Para agregar uno: su entrada en `COURSES`, su botón en `#tabs` (`index.html`), sus claves en `ui` (`name`, `tab`, `ref`), su fecha en `data/meta.js` y su descripción en `COURSE` (`scripts/gen-lesson-pages.mjs`). Lo verifica `tests/unit/courses.test.mjs`.
+
+### Flujos de los diagramas
+
+El cuarto valor de cada flujo (`f`) es su tipo: vacío (solicitud), `heavy`, `hc` (verificación), `bad` (se bloquea: estalla con una X al llegar) y `atk` (ataque que pasa: rombo rojo sobre línea gruesa). `atk` y `bad` se distinguen por forma, no solo por color.
 
 ## Simulador de políticas
 

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The pieces: Azure DevOps and AWS — Cloud Learner</title>
+<meta name="description" content="What each component is on both sides, how they connect, and why the way you connect them changes everything. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipepiezas/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipepiezas/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipepiezas/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="The pieces: Azure DevOps and AWS">
+<meta property="og:description" content="What each component is on both sides, how they connect, and why the way you connect them changes everything.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipepiezas/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The pieces: Azure DevOps and AWS">
+<meta name="twitter:description" content="What each component is on both sides, how they connect, and why the way you connect them changes everything.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The pieces: Azure DevOps and AWS","description":"What each component is on both sides, how they connect, and why the way you connect them changes everything.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipepiezas/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipepiezas/" hreflang="es">Versión en español</a></p>
+<h1>The pieces: Azure DevOps and AWS</h1>
+<p class="lede">What each component is on both sides, how they connect, and why the way you connect them changes everything.</p>
+<p class="chips"><span>13 min</span><span>Beginner</span><span>12 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipepiezas-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Place each piece of Azure DevOps</li><li>Understand what a service connection is</li><li>Tell a trust policy from a permissions policy</li><li>See the risk of sharing a connection and a role</li><li>Recognize the lane design</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Two worlds that talk to each other</h3>
+<p>In this module the code lives in Azure DevOps, which builds and deploys. The applications run in AWS.</p>
+<p>For one to get into the other, you need an identity. With OIDC, Azure DevOps presents a signed token and AWS exchanges it for temporary credentials. No key is stored.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>Inside Azure DevOps</h3>
+<p>An organization contains projects. Each project has repositories (the code), pipelines (the automatic steps) and service connections (the identities used to get into other systems).</p>
+<p>If you come from AWS: think of the organization as AWS Organizations and the project as an account. They are not the same, but it helps you find your way.</p>
+</section>
+<section class="st"><h3><span>Step 3 · Concept</span>The pipeline is a file</h3>
+<p>The steps are written in a YAML file, usually called azure-pipelines.yml, that lives in the repository next to the code.</p>
+<p>The pipeline runs whatever that file says. Whoever can change it decides what runs, and with which permissions.</p>
+<p class="nt warn"><b>Watch out:</b> Reviewing a change means reviewing the YAML and the scripts the pipeline runs, not just the application code.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>The agent: where it runs</h3>
+<p>The agent is the machine that does the work. With Microsoft-hosted agents, each job gets a fresh virtual machine that is discarded when it ends.</p>
+<p>A self-hosted agent gives you more control, but it keeps caches and configuration between runs. If one pipeline leaves a mess, the next one inherits it.</p>
+<p class="nt good"><b>Good to know:</b> If you use self-hosted agents, keep the production ones in their own pool.</p></section>
+<section class="st"><h3><span>Step 5 · Concept</span>The service connection: the key piece</h3>
+<p>It is the identity the pipeline uses to get into AWS. It has its own name, for example aws-web-prod, and Azure DevOps decides which pipelines can use it.</p>
+<p>The token AWS receives says which connection is asking. It does not say which repository or which branch.</p>
+<p class="nt key"><b>Key idea:</b> AWS cannot tell whether the change came from main. That rule goes in Azure DevOps.</p></section>
+<section class="st"><h3><span>Step 6 · Concept</span>In AWS: one role and two questions</h3>
+<p>An IAM role is a temporary identity with no password. The trust policy answers who can assume it: here, one specific connection.</p>
+<p>The permissions policy answers what it can do once inside. Both matter: a well-locked door is no use if everything inside is open.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Concept</span>The destination: ECR and EKS</h3>
+<p>Amazon ECR stores the images. Amazon EKS runs them on a Kubernetes cluster, which is split into namespaces: one for web, another for payments.</p>
+<p>You can give a role access to the whole cluster or to a single namespace. That choice decides how far a problem spreads.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Problem</span>Wrong: everyone through the same door</h3>
+<p>Three repositories share one connection and one role. It works first time and nobody has to ask for permissions. That is why it is so common.</p>
+<p>The role administers all three clusters. Whatever one pipeline can do, they all can.</p>
+<p class="nt warn"><b>Watch out:</b> This design uses OIDC and stores no keys. It is still insecure.</p></section>
+<section class="st"><h3><span>Step 9 · Attack</span>One stolen account and everything falls</h3>
+<p>Someone steals an account from the web team and changes its pipeline. The connection lets it through, because it is open to everyone.</p>
+<p>AWS hands over legitimate credentials and the attacker reaches payments and reports, which had nothing to do with it.</p>
+<p class="nt warn"><b>Watch out:</b> To AWS this looks like a normal deployment: the token is genuine and the role is the usual one.</p></section>
+<section class="st"><h3><span>Step 10 · Solution</span>Right: one lane per application</h3>
+<p>Each application has its own connection, role and namespace. Before the connection can be used there is a check: only the main branch, and with approval from someone else.</p>
+<p>The web role can only deploy web.</p>
+</section>
+<section class="st"><h3><span>Step 11 · Solution</span>The same attack, a different ending</h3>
+<p>The stolen account is the same. The attacker changes the pipeline on a branch, but the connection only accepts main and asks for approval. It stops there.</p>
+<p>And if it ever got through, it would only reach web. Payments and reports are in other lanes.</p>
+<p class="nt key"><b>Key idea:</b> Checks make it hard to get in. Lanes limit the damage if someone does. You need both.</p></section>
+<section class="st"><h3><span>Step 12 · Summary</span>Summary: four pieces, four questions</h3>
+<p>With these four questions you can review any pipeline.</p>
+
+<table><thead><tr><th>Piece</th><th>Question</th></tr></thead><tbody><tr><td>Pipeline</td><td>Who can change what it runs?</td></tr><tr><td>Service connection</td><td>Which pipelines can use it, and from which branch?</td></tr><tr><td>IAM role</td><td>Which connection can assume it, and what can it do?</td></tr><tr><td>Namespace</td><td>Does the role reach only its own application?</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipepiezas-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipeviaje/" rel="prev">Previous lesson: The journey of a change</a></nav>
+</main>
+</body>
+</html>

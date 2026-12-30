@@ -43,7 +43,7 @@ test('reto 1 guiado: pruebas en vivo, pistas, parámetro de regiones, mapa y mat
   await page.locator('button[data-mx="333333333333|ap-east-1"]').click();
   await expect(page.locator('#mets')).toContainText('DenyOtherRegions');
   expect(await page.evaluate(() => window.__audit())).toEqual([]);
-  await page.locator('#tabs button[data-v="learn"]').click();
+  await page.locator('#tabs button[data-v="gobierno"]').click();
   await expect(page.locator('#title')).not.toHaveText('Reto 1 · Regiones');
   expect(errors).toEqual([]);
 });

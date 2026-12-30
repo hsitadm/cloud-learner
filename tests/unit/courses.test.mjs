@@ -1,0 +1,53 @@
+// Módulos del sitio (window.COURSES): cada sección pertenece a un solo módulo y sus lecciones van seguidas.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { loadSite, ROOT } from '../tools/load.mjs';
+import { mainText } from '../../scripts/watch-sources.mjs';
+
+const w = loadSite(['data/meta.js', 'data/scenes.js', 'i18n/labels.js', 'i18n/es.js', 'i18n/en.js']);
+const calls = [], H = new Proxy({}, { get: (_, k) => (...a) => { if (k === 'tl') calls.push(a[0]); return k === 'at' ? [0, 0] : k === 'tl' ? a[0] : { id: a[0] }; } });
+const S = w.buildScenes(H);
+const course = id => w.COURSES.find(c => c.mods.includes(S[id].mod))?.id;
+
+test('cada sección está en un solo módulo, con lecciones, textos, pestaña y fecha de verificación', () => {
+  const mods = Array.from(w.COURSES).flatMap(c => Array.from(c.mods));
+  assert.deepEqual([...mods].sort((a, b) => a - b), Array.from(w.TXT.es.mods, (_, i) => i));
+  const html = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
+  for (const c of w.COURSES) {
+    for (const m of c.mods) assert.ok(w.LESSON_ORDER.some(id => S[id].mod === m), `${c.id}: sección ${m} sin lecciones`);
+    for (const lang of ['es', 'en']) for (const k of [c.name, c.tab, c.ref]) assert.ok(w.TXT[lang].ui[k], `${lang}.ui.${k}`);
+    assert.ok(html.includes(`data-v="${c.id}"`), `pestaña ${c.id}`);
+    assert.match(w.K8S_REF[c.id].checked, /^\d{4}-\d\d-\d\d$/);
+  }
+});
+
+test('las lecciones de un módulo van seguidas en LESSON_ORDER', () => {
+  const seq = Array.from(w.LESSON_ORDER, id => course(id)).filter((c, i, a) => c !== a[i - 1]);
+  assert.deepEqual(seq, [...new Set(seq)]);
+});
+
+test('las escenas no fijan el idioma al cargar: tl() solo se llama al dibujar cada paso', () => {
+  assert.deepEqual(calls, []);
+});
+
+test('las etiquetas de las escenas de pipelines existen', () => {
+  for (const id of w.LESSON_ORDER.filter(x => course(x) === 'pipelines')) S[id].steps.forEach(s => s.s());
+  for (const k of new Set(calls)) assert.ok(k in w.TXT.es.lbl, `falta la etiqueta ${k}`);
+});
+
+test('en pipelines, todo paso de ataque usa el flujo "atk" y el siguiente ataque queda bloqueado', () => {
+  for (const id of ['pipeviaje', 'pipepiezas']) {
+    const i = S[id].steps.findIndex(s => s.k === 'ataque'), atk = S[id].steps[i].s().f;
+    assert.ok(atk.length && atk.every(f => f[3] === 'atk'), `${id}: ataque`);
+    const same = S[id].steps[i + 2].s().f;
+    assert.ok(same.some(f => f[3] === 'bad') && !same.some(f => f[3] === 'atk'), `${id}: mismo ataque`);
+  }
+});
+
+test('el motor de fuentes lee solo el contenido principal de Microsoft Learn', () => {
+  const page = n => `<html><nav>menú ${n}</nav><main id="main" role="main"><h1>Approvals</h1><p>texto</p></main><footer>${n}</footer></html>`;
+  assert.equal(mainText(page(1)), 'Approvals texto');
+  assert.equal(mainText(page(1)), mainText(page(2)));
+});

@@ -8,20 +8,22 @@ Aprende la nube **viéndola**. Cada concepto es un diagrama isométrico animado 
 
 Si nunca usaste AWS, empieza por **Antes de empezar: la nube en 10 ideas**.
 
-El primer módulo es **Gobierno Cloud AWS** (AWS Organizations y sus políticas). Después vendrán otros (serverless, Kiro, Bedrock…).
+Hay dos módulos, cada uno en su pestaña: **Gobierno Cloud AWS** (AWS Organizations y sus políticas) y **Pipelines seguros** (de Azure DevOps a AWS). Después vendrán otros (serverless, Kiro, Bedrock…).
 
 ## Qué hay hoy
 
 | Módulo | Lecciones | Estado |
 |---|---|---|
 | Gobierno Cloud AWS | Antes de empezar: la nube en 10 ideas · La organización: root, OUs y cuentas · SCP: el techo de permisos · RCP: el techo de los recursos · SCP en la práctica: recetas y riesgos · Políticas como código · Políticas declarativas · Backup y exclusión de IA · AWS Control Tower · IAM Identity Center y acceso root · Administrador delegado · Perímetro de datos · GuardDuty, Security Hub e Inspector · S3, actualizaciones y chat · Estrategia multicuenta y OUs · Qué va en cada cuenta · Observabilidad centralizada · Red centralizada · Cómo entran de verdad (IAM) · Dónde y cuánto: red y sesiones · Mínimo privilegio en la práctica · Gobierno de costos · Controles detectivos · Casos reales | En construcción ([temario](docs/TEMARIO.md)) |
+| Pipelines seguros | El viaje de un cambio · Las piezas: Azure DevOps y AWS | En construcción: 2 de 9 ([temario](docs/TEMARIO.md#temario-pipelines-seguros)) |
 
 - **Simulador de políticas** (pestaña Simulador): el mapa completo de la organización con las políticas de cada nivel; adjunta SCP y RCP, ajusta sus parámetros (regiones, tipos de instancia, modelos), prueba solicitudes y mira dónde se detienen y por qué, también en una matriz cuentas × regiones. Incluye escenarios con su situación y retos guiados con pruebas en vivo y pistas.
 - **Revisor de SCP** (Simulador → Revisor de SCP): pegas el JSON y te dice si AWS lo aceptaría, cuánto pesa frente al máximo de 10.240 caracteres y qué riesgos tiene (Deny sin excepción para un rol de emergencia, bloqueo de regiones que rompe los servicios globales, filtro por IP sin `aws:ViaAWSService`); después lo pruebas en el simulador.
 - **Diseñador de landing zone** (Simulador → Diseñador): respondes unas preguntas sobre tu empresa y propone OUs, cuentas, administradores delegados, políticas base y por dónde empezar; las SCP base se pueden probar en el simulador.
 - Cada lección termina con **Ponte a prueba**: escenarios al estilo de las certificaciones de AWS, con la explicación de cada respuesta.
 - Español por defecto, inglés con el botón **ES/EN**.
-- Contenido verificado contra la documentación oficial de AWS; cada fuente está en [`sources/sources.json`](sources/sources.json).
+- En Pipelines seguros, cada lección muestra el mismo pipeline **mal, atacado y bien**, y repite el ataque al final para ver dónde se detiene.
+- Contenido verificado contra la documentación oficial de AWS y de Microsoft; cada fuente está en [`sources/sources.json`](sources/sources.json).
 
 ## Motor de actualización
 
@@ -67,6 +69,6 @@ Creado por **Manchola** — [LinkedIn](https://www.linkedin.com/in/hector-sandov
 
 ## English
 
-Learn the cloud **by seeing it**: animated, step-by-step isometric diagrams. **Not just theory**: the content comes from experience managing multiple AWS organizations, focused on protecting you from what really happens in the field, with every technical fact verified against the official documentation. First module: **AWS Cloud Governance** (AWS Organizations and its policies). Spanish is the default language; switch with **ES/EN**. A weekly workflow checks official sources and opens a PR proposing what to add, review or retire. Run `make test` to test and `make watch` to check the sources.
+Learn the cloud **by seeing it**: animated, step-by-step isometric diagrams. **Not just theory**: the content comes from experience managing multiple AWS organizations, focused on protecting you from what really happens in the field, with every technical fact verified against the official documentation. Modules: **AWS Cloud Governance** (AWS Organizations and its policies) and **Secure pipelines** (from Azure DevOps to AWS, in progress). Spanish is the default language; switch with **ES/EN**. A weekly workflow checks official sources and opens a PR proposing what to add, review or retire. Run `make test` to test and `make watch` to check the sources.
 
 Created by Manchola ([LinkedIn](https://www.linkedin.com/in/hector-sandoval-78197178)). Content: [CC BY 4.0](LICENSE-CONTENT.md), credited as “Cloud Learner, by Manchola — https://www.linkedin.com/in/hector-sandoval-78197178”. Code: [MIT](LICENSE).

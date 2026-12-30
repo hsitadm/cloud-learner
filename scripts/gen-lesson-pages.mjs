@@ -10,27 +10,33 @@ import { loadSite, ROOT } from '../tests/tools/load.mjs';
 
 export const BASE = 'https://hsitadm.github.io/cloud-learner/';
 const DATE = '2026-11-30';
+// Por módulo (window.COURSES): fecha de verificación y descripción de sus páginas.
+const COURSE = {
+  gobierno: { date: DATE, es: 'Lección del curso visual e interactivo de gobierno de nube en AWS.', en: 'Lesson from the visual, interactive AWS cloud governance course.' },
+  pipelines: { date: '2026-12-30', es: 'Lección del módulo visual e interactivo de pipelines seguros de Azure DevOps a AWS.', en: 'Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.' },
+};
 const PATH = { es: id => `leccion/${id}/`, en: id => `en/lesson/${id}/` };
 const UP = { es: '../../', en: '../../../' };
 const STR = {
-  es: { htmlLang: 'es', og: 'es_ES', ogAlt: 'en_US', open: 'Abrir la lección interactiva', course: 'Cloud Learner', home: 'Curso', goals: 'Vas a aprender', steps: 'Paso a paso', step: 'Paso', min: 'min', prev: 'Lección anterior', next: 'Siguiente lección', other: 'English version', exam: 'En el examen', note: 'Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.', key: 'Idea clave', good: 'Bueno saber', warn: 'Atención', desc: 'Lección del curso visual e interactivo de gobierno de nube en AWS.' },
-  en: { htmlLang: 'en', og: 'en_US', ogAlt: 'es_ES', open: 'Open the interactive lesson', course: 'Cloud Learner', home: 'Course', goals: 'You will learn', steps: 'Step by step', step: 'Step', min: 'min', prev: 'Previous lesson', next: 'Next lesson', other: 'Versión en español', exam: 'On the exam', note: 'This is the text version. The interactive lesson has the animated diagram for each step.', key: 'Key idea', good: 'Good to know', warn: 'Watch out', desc: 'Lesson from the visual, interactive AWS cloud governance course.' },
+  es: { htmlLang: 'es', og: 'es_ES', ogAlt: 'en_US', open: 'Abrir la lección interactiva', course: 'Cloud Learner', home: 'Curso', goals: 'Vas a aprender', steps: 'Paso a paso', step: 'Paso', min: 'min', prev: 'Lección anterior', next: 'Siguiente lección', other: 'English version', exam: 'En el examen', note: 'Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.', key: 'Idea clave', good: 'Bueno saber', warn: 'Atención' },
+  en: { htmlLang: 'en', og: 'en_US', ogAlt: 'es_ES', open: 'Open the interactive lesson', course: 'Cloud Learner', home: 'Course', goals: 'You will learn', steps: 'Step by step', step: 'Step', min: 'min', prev: 'Previous lesson', next: 'Next lesson', other: 'Versión en español', exam: 'On the exam', note: 'This is the text version. The interactive lesson has the animated diagram for each step.', key: 'Key idea', good: 'Good to know', warn: 'Watch out' },
 };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function data() {
   const w = loadSite(['data/scenes.js', 'i18n/labels.js', 'i18n/es.js', 'i18n/en.js']);
   const S = w.buildScenes(new Proxy({}, { get: () => () => [0, 0] }));
-  return { order: w.LESSON_ORDER, S, TXT: w.TXT };
+  const courseOf = id => w.COURSES.find(c => c.mods.includes(S[id].mod)).id;
+  return { order: w.LESSON_ORDER, S, TXT: w.TXT, courseOf };
 }
 
-function page(lang, id, i, { order, S, TXT }) {
+function page(lang, id, i, { order, S, TXT, courseOf }) {
   const T = TXT[lang], L = T.les[id], sc = S[id], s = STR[lang], other = lang === 'es' ? 'en' : 'es';
   const url = BASE + PATH[lang](id), altUrl = BASE + PATH[other](id);
   const title = `${L.t} — ${s.course}`;
-  const desc = `${L.lede} ${s.desc}`.trim();
+  const desc = `${L.lede} ${COURSE[courseOf(id)][lang]}`.trim();
   const app = `${UP[lang]}?lang=${lang}#${id}-1`;
-  const nav = (k, label) => k >= 0 && k < order.length ? `<a href="${UP[lang]}${PATH[lang](order[k])}" rel="${k < i ? 'prev' : 'next'}">${label}: ${esc(T.les[order[k]].t)}</a>` : '';
+  const nav = (k, label) => k >= 0 && k < order.length && courseOf(order[k]) === courseOf(id) ? `<a href="${UP[lang]}${PATH[lang](order[k])}" rel="${k < i ? 'prev' : 'next'}">${label}: ${esc(T.les[order[k]].t)}</a>` : '';
   const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: L.t, description: L.lede, url, inLanguage: s.htmlLang, isAccessibleForFree: true, timeRequired: `PT${sc.min}M`, educationalLevel: T.lv[sc.lvl], learningResourceType: 'Lesson', isPartOf: { '@type': 'Course', name: 'Cloud Learner', url: BASE }, author: { '@type': 'Person', name: 'Manchola', url: 'https://www.linkedin.com/in/hector-sandoval-78197178' }, license: 'https://creativecommons.org/licenses/by/4.0/' };
   const steps = L.steps.map((st, k) => `<section class="st"><h3><span>${s.step} ${k + 1} · ${esc(T.kinds[sc.steps[k].k] || '')}</span>${esc(st.h)}</h3>
 ${(st.p || []).map(p => `<p>${esc(p)}</p>`).join('\n')}
@@ -107,7 +113,7 @@ export function build() {
   </url>
 ${d.order.flatMap(id => ['es', 'en'].map(l => `  <url>
     <loc>${BASE + PATH[l](id)}</loc>
-    <lastmod>${DATE}</lastmod>
+    <lastmod>${COURSE[d.courseOf(id)].date}</lastmod>
 ${alt(id)}
   </url>`)).join('\n')}
 </urlset>
