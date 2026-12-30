@@ -984,7 +984,8 @@
           "lessons": [
             "pipepiezas",
             "pipeataques",
-            "pipecierre"
+            "pipecierre",
+            "pipedetectar"
           ]
         },
         {
@@ -1029,7 +1030,8 @@
           "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html",
           "lessons": [
             "pipetoken",
-            "pipeataques"
+            "pipeataques",
+            "pipedetectar"
           ]
         },
         {
@@ -1239,6 +1241,70 @@
           "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
           "lessons": [
             "pipepermisos"
+          ]
+        },
+        {
+          "id": "ado-auditing",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/audit/azure-devops-auditing?view=azure-devops",
+          "lessons": [
+            "pipedetectar"
+          ]
+        },
+        {
+          "id": "ado-audit-events",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/audit/auditing-events?view=azure-devops",
+          "lessons": [
+            "pipedetectar"
+          ]
+        },
+        {
+          "id": "ado-audit-streaming",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/audit/auditing-streaming?view=azure-devops",
+          "lessons": [
+            "pipedetectar"
+          ]
+        },
+        {
+          "id": "iam-cloudtrail",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html",
+          "lessons": [
+            "pipedetectar"
+          ]
+        },
+        {
+          "id": "eventbridge-cloudtrail",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-ct-api-tutorial.html",
+          "lessons": [
+            "pipedetectar"
+          ]
+        },
+        {
+          "id": "eventbridge-iam-region",
+          "type": "page",
+          "url": "https://repost.aws/knowledge-center/iam-eventbridge-sns-rule",
+          "lessons": [
+            "pipedetectar"
+          ]
+        },
+        {
+          "id": "iam-revoke-sessions-pipelines",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html",
+          "lessons": [
+            "pipedetectar"
+          ]
+        },
+        {
+          "id": "guardduty-eks-protection",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/guardduty/latest/ug/kubernetes-protection.html",
+          "lessons": [
+            "pipedetectar"
           ]
         }
       ]

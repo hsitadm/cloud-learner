@@ -120,7 +120,7 @@ Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ata
 | 6 | `pipecierre` Cerrar la puerta en Azure DevOps | ✅ | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
 | 7 | `pipeimagen` Una imagen confiable | ✅ | Dependencias, escaneo, digest y firmas |
 | 8 | `pipepermisos` Permisos en AWS y EKS | ✅ | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
-| 9 | Detectar y responder | Planificada | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
+| 9 | `pipedetectar` Detectar y responder | ✅ | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
 | 10 | Caso completo | Planificada | Del pipeline inseguro al seguro, de principio a fin |
 
 **Por actualizar antes del 01/07/2027:** ese día Microsoft [retira el emisor `vstoken.dev.azure.com`](https://learn.microsoft.com/azure/devops/pipelines/release/convert-service-connections). La lección 4 enseña el emisor vigente y avisa del cambio en su paso 11. La documentación no aclara cómo afecta a las conexiones hacia AWS; el motor semanal vigila esa página (`ado-issuer-retirement`).

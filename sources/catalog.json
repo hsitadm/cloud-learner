@@ -241,7 +241,9 @@
       },
       "PIPELINE_DETECTION": {
         "name": "Early alerts for insecure roles and incident response",
-        "status": "planned"
+        "status": "covered",
+        "note": "Sin confirmar: si IAM Access Analyzer genera hallazgos por roles con proveedor OIDC (su página no lo dice). La lección no lo afirma y propone una regla propia.",
+        "lesson": "pipedetectar"
       },
       "PIPELINE_CASE": {
         "name": "End-to-end case: from an insecure pipeline to a secure one",
