@@ -401,7 +401,7 @@ pipetoken:{min:13,lvl:'int',mod:10,steps:[
   {k:'ataque',s:()=>({e:T(1,0),f:[['c2','tp',1,'atk'],['tp','rl',1,'atk'],['rl','prd',1,'atk']],l:[['c1','tp','d']]})},
   {k:'solucao',s:()=>({e:T(0,1),f:[['c1','tp',1],['tp','rl',1],['rl','prd',1]],l:[]})},
   {k:'solucao',s:()=>({e:T(1,1),f:[['c1','tp',1],['c2','tp',2,'bad'],['tp','rl',1],['rl','prd',1]],l:[]})}]})(),
-{k:'contexto',s:()=>({e:[blk('t1',...at(-9,-25),'yellow',tl('ppToday'),{ic:'globe',s:2.1,h:32,b:['vstoken.dev.azure.com']}),blk('t2',...at(-9,-3),'blue','Microsoft Entra',{ic:'globe',s:2.1,h:32,b:[tl('ppFromDate')]}),blk('tp',...at(13,-14),'violet','trust policy',{ic:'pol',s:2.1,h:32,b:[tl('ppToReview'),'bad']}),blk('rl',...at(29,-14),'violet',tl('ppRole'),{ic:'key',s:2,h:30})],f:[['t1','tp',1],['tp','rl',1]],l:[['t2','tp','d']]})},
+{k:'contexto',s:()=>({e:[blk('t1',...at(-9,-25),'yellow',tl('ppTowardsAws'),{ic:'globe',s:2.1,h:32,b:['vstoken.dev.azure.com']}),blk('t2',...at(-9,-3),'blue','Microsoft Entra',{ic:'globe',s:2.1,h:32,b:[tl('ppOnlyAzure')]}),blk('tp',...at(13,-14),'violet','trust policy',{ic:'pol',s:2.1,h:32,b:[tl('ppNoChange'),'ok']}),blk('rl',...at(29,-14),'violet',tl('ppRole'),{ic:'key',s:2,h:30})],f:[['t1','tp',1],['tp','rl',1]],l:[]})},
 {k:'resumo',s:()=>({e:[blk('tk',...at(-15,-14),'yellow','token',{ic:'key',s:1.9,h:30,b:['iss · aud · sub']}),blk('tp',...at(-1,-14),'green','trust policy',{ic:'pol',s:2,h:30,b:[tl('ppExact'),'ok']}),blk('rl',...at(14,-14),'violet',tl('ppRole'),{ic:'key',s:2,h:30,b:[tl('ppMinimum'),'ok']}),blk('cr',...at(30,-14),'green',tl('ppCreds'),{ic:'cal',s:2.1,h:32,b:['1 h','ok']})],f:[['tk','tp',1],['tp','rl',1],['rl','cr',1]]})}
 ]},
 

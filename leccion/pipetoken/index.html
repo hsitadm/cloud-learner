@@ -88,14 +88,14 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>El atacante vuelve a crear una conexión en el proyecto demo. El token sigue siendo auténtico, pero su sub dice demo y no tienda.</p>
 <p>AWS lo rechaza. La tienda sigue desplegando con normalidad.</p>
 <p class="nt key"><b>Idea clave:</b> Un token auténtico no basta. Tiene que ser el que esperas.</p></section>
-<section class="st"><h3><span>Paso 11 · Contexto</span>Aviso: el emisor cambia en 2027</h3>
-<p>Lo que viste es lo vigente al 30 de diciembre de 2026. Microsoft retirará el emisor vstoken.dev.azure.com el 1 de julio de 2027 y lo reemplaza por el de Microsoft Entra.</p>
-<p>Su guía incluye las conexiones creadas por extensiones, pero no explica qué pasa con las que van a AWS. Actualizaremos esta lección cuando se aclare.</p>
-<p class="nt warn"><b>Atención:</b> No cambies tus roles a ciegas. Anota hoy cuáles confían en ese emisor y, si toca migrar, copia los valores de un token real.</p></section>
+<section class="st"><h3><span>Paso 11 · Contexto</span>El cambio de 2027 es para Azure, no para AWS</h3>
+<p>Vas a leer que Microsoft retira el emisor vstoken.dev.azure.com el 1 de julio de 2027. El retiro es para las conexiones hacia Azure que usan identidades de Microsoft Entra.</p>
+<p>El equipo de AWS Toolkit lo confirmó con Microsoft y respondió en agosto de 2026: las conexiones hacia AWS no cambian y no hay que hacer nada.</p>
+<p class="nt warn"><b>Atención:</b> Una página de Microsoft todavía incluye las conexiones creadas por extensiones, como la de AWS. No migres por eso, pero ten anotado qué roles usan este emisor y sigue los avisos.</p></section>
 <section class="st"><h3><span>Paso 12 · Resumen</span>Resumen: cómo revisar una trust policy</h3>
 <p>La idea no cambia aunque cambie el emisor: confía en quien firma y exige el nombre completo.</p>
 
-<table><thead><tr><th>Revisa</th><th>Debe ser</th></tr></thead><tbody><tr><td>Proveedor (iss)</td><td>El de tu organización de Azure DevOps</td></tr><tr><td>aud</td><td>El valor exacto, con StringEquals</td></tr><tr><td>sub</td><td>Una sola conexión, sin asteriscos</td></tr><tr><td>Duración</td><td>Lo que tarda el despliegue</td></tr><tr><td>Calendario</td><td>Roles con el emisor actual, antes del 01/07/2027</td></tr></tbody></table></section>
+<table><thead><tr><th>Revisa</th><th>Debe ser</th></tr></thead><tbody><tr><td>Proveedor (iss)</td><td>El de tu organización de Azure DevOps</td></tr><tr><td>aud</td><td>El valor exacto, con StringEquals</td></tr><tr><td>sub</td><td>Una sola conexión, sin asteriscos</td></tr><tr><td>Duración</td><td>Lo que tarda el despliegue</td></tr><tr><td>Inventario</td><td>Qué roles confían en este emisor</td></tr></tbody></table></section>
 <a class="cta" href="../../?lang=es#pipetoken-1">▶ Abrir la lección interactiva</a>
 <nav class="pn"><a href="../../leccion/pipepiezas/" rel="prev">Lección anterior: Las piezas: Azure DevOps y AWS</a><a href="../../leccion/pipeataques/" rel="next">Siguiente lección: Cómo atacan un pipeline</a></nav>
 </main>

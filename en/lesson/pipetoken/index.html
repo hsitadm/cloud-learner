@@ -88,14 +88,14 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>The attacker creates a connection in the demo project again. The token is still genuine, but its sub says demo, not tienda.</p>
 <p>AWS rejects it. The shop keeps deploying as normal.</p>
 <p class="nt key"><b>Key idea:</b> A genuine token is not enough. It has to be the one you expect.</p></section>
-<section class="st"><h3><span>Step 11 · Context</span>Heads-up: the issuer changes in 2027</h3>
-<p>What you have seen is current as of December 30, 2026. Microsoft will retire the vstoken.dev.azure.com issuer on July 1, 2027, and is replacing it with the Microsoft Entra one.</p>
-<p>Its guide includes connections created by extensions, but does not explain what happens to the ones that go to AWS. We will update this lesson when that is clear.</p>
-<p class="nt warn"><b>Watch out:</b> Do not change your roles blindly. Write down today which ones trust that issuer and, if you need to migrate, copy the values from a real token.</p></section>
+<section class="st"><h3><span>Step 11 · Context</span>The 2027 change is for Azure, not for AWS</h3>
+<p>You will read that Microsoft retires the vstoken.dev.azure.com issuer on July 1, 2027. The retirement is for connections to Azure that use Microsoft Entra identities.</p>
+<p>The AWS Toolkit team confirmed it with Microsoft and answered in August 2026: connections to AWS do not change and there is nothing to do.</p>
+<p class="nt warn"><b>Watch out:</b> One Microsoft page still includes connections created by extensions, such as the AWS one. Do not migrate because of that, but keep a list of the roles that use this issuer and follow the announcements.</p></section>
 <section class="st"><h3><span>Step 12 · Summary</span>Summary: how to review a trust policy</h3>
 <p>The idea stays the same even if the issuer changes: trust whoever signs, and require the full name.</p>
 
-<table><thead><tr><th>Check</th><th>It should be</th></tr></thead><tbody><tr><td>Provider (iss)</td><td>The one for your Azure DevOps organization</td></tr><tr><td>aud</td><td>The exact value, with StringEquals</td></tr><tr><td>sub</td><td>A single connection, no asterisks</td></tr><tr><td>Duration</td><td>As long as the deployment takes</td></tr><tr><td>Calendar</td><td>Roles using the current issuer, before July 1, 2027</td></tr></tbody></table></section>
+<table><thead><tr><th>Check</th><th>It should be</th></tr></thead><tbody><tr><td>Provider (iss)</td><td>The one for your Azure DevOps organization</td></tr><tr><td>aud</td><td>The exact value, with StringEquals</td></tr><tr><td>sub</td><td>A single connection, no asterisks</td></tr><tr><td>Duration</td><td>As long as the deployment takes</td></tr><tr><td>Inventory</td><td>Which roles trust this issuer</td></tr></tbody></table></section>
 <a class="cta" href="../../../?lang=en#pipetoken-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/pipepiezas/" rel="prev">Previous lesson: The pieces: Azure DevOps and AWS</a><a href="../../../en/lesson/pipeataques/" rel="next">Next lesson: How pipelines get attacked</a></nav>
 </main>

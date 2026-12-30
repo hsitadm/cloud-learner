@@ -214,7 +214,7 @@
       "PIPELINE_IDENTITY": {
         "name": "OIDC token, trust policy conditions and temporary credentials",
         "status": "covered",
-        "note": "Enseña el emisor vigente (vstoken.dev.azure.com), con un paso que avisa de su retiro el 01/07/2027. Actualizar la lección antes de esa fecha: emisor, aud, sub y los pasos 3, 7 a 11. Falta confirmar con AWS y Microsoft el efecto en las conexiones hacia AWS.",
+        "note": "Resuelto el 30/12/2026: AWS (aws-toolkit-azure-devops, issue 614, 14/08/2026) confirmó con Microsoft que el retiro del emisor el 01/07/2027 no afecta a las conexiones hacia AWS. La guía de Microsoft (convert-service-connections) aún incluye las creadas por extensiones; se vigilan las dos.",
         "lesson": "pipetoken"
       },
       "PIPELINE_ATTACKS": {
@@ -225,13 +225,13 @@
       "PIPELINE_ADO_CONTROLS": {
         "name": "Service connection permissions, approvals and checks, branch control, required templates",
         "status": "covered",
-        "note": "Las páginas pipelines/security/resources y pipelines/process/approvals difieren sobre si el rol User administra los controles (30/12/2026). La lección toma la lectura prudente.",
+        "note": "Revisado el 30/12/2026: security/resources (recursos protegidos en general) y process/environments (entornos) dicen que el rol User gestiona los controles; process/approvals habla de administradores. Ninguna página lo aclara para service connections. Falta probarlo en una organización; la lección toma la lectura prudente.",
         "lesson": "pipecierre"
       },
       "PIPELINE_TRUSTED_IMAGE": {
         "name": "Dependencies, scanning, digest and signatures",
         "status": "covered",
-        "note": "Plazo de reescaneo: la guía de Inspector da 7 días (activadas desde el 15/10/2026), 14 y 90; la página image-scanning-enhanced-duration de ECR aún dice Lifetime. Se sigue la de Inspector.",
+        "note": "Resuelto el 30/12/2026: la guía de Inspector (scanning-ecr, leída en vivo) fija 7 días (activadas desde el 15/10/2026), 14 y 90, y al vencer la imagen queda inactive y sus hallazgos se cierran. La página image-scanning-enhanced-duration de ECR está desactualizada.",
         "lesson": "pipeimagen"
       },
       "PIPELINE_AWS_EKS": {
@@ -242,7 +242,7 @@
       "PIPELINE_DETECTION": {
         "name": "Early alerts for insecure roles and incident response",
         "status": "covered",
-        "note": "Sin confirmar: si IAM Access Analyzer genera hallazgos por roles con proveedor OIDC (su página no lo dice). La lección no lo afirma y propone una regla propia.",
+        "note": "Resuelto el 30/12/2026: Access Analyzer sí genera hallazgos por roles con proveedor federado (la API define usuario federado como principal externo y el ejemplo de get-finding-v2 muestra AssumeRoleWithWebIdentity). No distingue un sub acotado de uno abierto.",
         "lesson": "pipedetectar"
       },
       "PIPELINE_CASE": {

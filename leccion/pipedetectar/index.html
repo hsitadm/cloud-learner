@@ -67,6 +67,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <section class="st"><h3><span>Paso 5 · Solución</span>Alerta temprana 1: un rol que nace inseguro</h3>
 <p>Crear un rol, cambiar su trust policy o darle permisos deja un evento: CreateRole, UpdateAssumeRolePolicy, AttachRolePolicy. EventBridge lo recibe y llama a una función que revisa el rol.</p>
 <p>La función pregunta: ¿confía en Azure DevOps?, ¿falta el sub?, ¿tiene un asterisco?, ¿es administrador? Si algo falla, avisa. El atacante todavía no lo ha usado.</p>
+<p class="nt key"><b>Idea clave:</b> IAM Access Analyzer ayuda a empezar: lista los roles que confían en alguien de fuera, también en un proveedor OIDC. Pero marca igual los bien acotados que los abiertos; mirar el sub sigue siendo tarea tuya.</p>
 <p class="nt warn"><b>Atención:</b> Los eventos de IAM llegan a EventBridge solo en us-east-1, y hace falta un trail activo. Una regla en otra región no avisa nunca, y tampoco da error.</p></section>
 <section class="st"><h3><span>Paso 6 · Solución</span>Alerta temprana 2: alguien usa un rol inseguro</h3>
 <p>Arreglar todos los roles lleva semanas. Mientras tanto, haz una lista de los inseguros y avisa cada vez que alguien asuma uno.</p>

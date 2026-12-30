@@ -1306,6 +1306,38 @@
           "lessons": [
             "pipedetectar"
           ]
+        },
+        {
+          "id": "aws-toolkit-issuer",
+          "type": "page",
+          "url": "https://github.com/aws/aws-toolkit-azure-devops/issues/614",
+          "lessons": [
+            "pipetoken"
+          ]
+        },
+        {
+          "id": "ado-environments",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/environments?view=azure-devops",
+          "lessons": [
+            "pipecierre"
+          ]
+        },
+        {
+          "id": "inspector-ecr-duration",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/inspector/latest/user/scanning_resources_configure_duration_setting_ecr.html",
+          "lessons": [
+            "pipeimagen"
+          ]
+        },
+        {
+          "id": "access-analyzer-api",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/access-analyzer/latest/APIReference/Welcome.html",
+          "lessons": [
+            "pipedetectar"
+          ]
         }
       ]
     }
