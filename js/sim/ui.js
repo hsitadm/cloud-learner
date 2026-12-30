@@ -325,6 +325,8 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
     active: false,
     open(id) {
       SIMUI.active = true; document.body.classList.add('simmode'); first = true;
+      const pl = id === 'pipeline' || (id || '').startsWith('pipeline-'); PLUI.active = pl;
+      if (pl) { PLUI.open(id.slice(9)); applyUI(); return; }
       if (id === 'merge' || (id || '').startsWith('merge-')) { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#chips').innerHTML = `<span class="chip a">@@assign · @@append · @@remove</span><span class="chip b">▶ ${esc(u('simTag'))}</span>`; openMerge((id || '').slice(6)); applyUI(); return; }
       if (id === 'revisor') { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#trkn').textContent = ''; openReviewer(); applyUI(); return; }
       if (id === 'diseno') { $('#crumb').innerHTML = `<b>${esc(u('simCrumb'))}</b>`; $('#trkn').textContent = ''; openDesigner(); applyUI(); return; }
@@ -336,16 +338,16 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
       $('#trkn').textContent = '';
       $('#dots').innerHTML = `<div class="simpre"><b class="simpl">${esc(u('simChT'))}</b>${Object.keys(D.challenges).map(p => `<a class="chip q${mode && mode.k === 'ch' && mode.id === p ? ' on' : ''}" href="#sim/reto-${p}">${esc(u('simCh_' + p + '_t'))}</a>`).join('')}</div>
 <div class="simpre"><b class="simpl">${esc(u('simPresets'))}</b>${Object.keys(D.presets).map(p => `<a class="chip${mode && mode.k === 'preset' && mode.id === p ? ' on' : ''}" href="#sim/${p}">${esc(u('simPre_' + p))}</a>`).join('')}</div>
-<div class="simpre"><a class="chip" href="#sim">${esc(u('simFree'))}</a><a class="chip" href="#sim/merge">${esc(u('simMg_go'))} →</a><a class="chip q" href="#sim/diseno">${esc(u('dz_t'))} →</a><a class="chip q" href="#sim/revisor">${esc(u('rv_t'))} →</a></div>`;
+<div class="simpre"><a class="chip" href="#sim">${esc(u('simFree'))}</a><a class="chip" href="#sim/merge">${esc(u('simMg_go'))} →</a><a class="chip q" href="#sim/pipeline">${esc(u('plT'))} →</a><a class="chip q" href="#sim/diseno">${esc(u('dz_t'))} →</a><a class="chip q" href="#sim/revisor">${esc(u('rv_t'))} →</a></div>`;
       document.title = `${$('#title').textContent} · Cloud Learner`;
       update(); applyUI();
     },
-    close() { SIMUI.active = false; document.body.classList.remove('simmode'); },
+    close() { SIMUI.active = false; PLUI.active = false; document.body.classList.remove('simmode'); },
     key() { return false; }
   };
   const setReq = r => { st.req = { ...D.base().req, ...r }; if (D.actions[st.req.action].bucket && !r.resourceAccount) st.req.resourceAccount = st.req.account; };
   $('#step').addEventListener('change', e => {
-    if (!SIMUI.active) return;
+    if (!SIMUI.active || PLUI.active) return;
     const t = e.target, k = t.dataset.k;
     if (t.dataset.m || t.dataset.rv) return;
     if (k === 'mpreset') { if (t.value) location.hash = 'sim/merge-' + t.value; return; }
@@ -363,7 +365,7 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
     update();
   });
   function onClick(e) {
-    if (!SIMUI.active) return;
+    if (!SIMUI.active || PLUI.active) return;
     const b0 = e.target.closest('button');
     if (b0 && (b0.dataset.a === 'rvbad' || b0.dataset.a === 'rvgood')) { rvText = JSON.stringify(RV().samples[b0.dataset.a === 'rvbad' ? 'bad' : 'good'], null, 2); rvForm(); rvRender(); return; }
     if (b0 && b0.dataset.a === 'rvsim') { const r = RV().review(rvText); if (!r.doc || r.errors.length) return; D.policies.MiSCP = { type: 'scp', doc: r.doc }; st = D.base(); st.attach.root.push('MiSCP'); st.sel = 'root'; mode = null; location.hash = 'sim'; return; }
@@ -381,7 +383,7 @@ ${ck('regulated', 'dz_regulated')}${ck('sandbox', 'dz_sandbox')}${ck('onprem', '
   $('#check').addEventListener('click', onClick);
   // Clic en un nodo del mapa: elegirlo para editar sus políticas.
   $('#dia').addEventListener('click', e => {
-    if (!SIMUI.active || !st || !mode && !st) return;
+    if (!SIMUI.active || PLUI.active || !st || !mode && !st) return;
     const g = e.target.closest && e.target.closest('g.ent[data-id^="nd-"]'); if (!g) return;
     st.sel = g.dataset.id.slice(3); update();
     const pn = document.querySelector('#step select[data-k="sel"]'); if (pn) pn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

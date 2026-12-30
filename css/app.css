@@ -537,3 +537,7 @@ body.vcert .app,body.vcert .mnav,body.vcert #menu,body.vcert .prog{display:none!
  #check .tbl table:not(.simmx) td,#check .tbl table:not(.simmx) th{border:0;padding:2px 0;overflow-wrap:anywhere}
  #check .tbl table:not(.simmx) td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--muted);font-size:10.5px;text-transform:uppercase}
 }
+/* Simulador de pipelines (#sim/pipeline) */
+.plg{flex-direction:column;gap:7px}.plg label{align-items:flex-start;font-family:inherit;font-size:13px;line-height:1.35}.plg label input{margin-top:3px;flex:none}.plg label small{display:block;color:var(--muted);font-size:11.5px}.plg label:has(:disabled){opacity:.5;cursor:not-allowed}
+@media(min-width:861px){.plt tr[aria-current] td:first-child{box-shadow:inset 4px 0 0 var(--k8s)}}
+@media(max-width:860px){#check .tbl .plt tr[aria-current]{border-color:var(--k8s)!important}}
