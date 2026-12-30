@@ -52,7 +52,7 @@ function paint(sc,fresh,quick){if(quick){sv.classList.add('qk');clearTimeout(qkT
  clearTimeout(sortT);if(fresh||quick)sortNow();else sortT=setTimeout(sortNow,900);
  lastScene={sc,by};lk.style.opacity=0;pk.style.opacity=0;clearTimeout(lineT);lineT=setTimeout(drawLinks,quick?0:fresh?Math.min(ENTER,1500):650);
  const kinds=new Set((sc.f||[]).map(f=>f[3]||'req'));
- $('#leg').innerHTML=['req','heavy','hc','bad','atk'].filter(k=>kinds.has(k)).map(k=>`<span><i class="${k}"></i>${U_('leg_'+k)}</span>`).join('')}
+ $('#leg').innerHTML=['req','heavy','hc','bad','atk'].filter(k=>kinds.has(k)).map(k=>{const cs=k==='req'?[...new Set((sc.f||[]).filter(f=>!f[3]).map(f=>f[4]||''))]:[''];return`<span>${cs.map(c=>`<i class="${k}${c?' ln-'+c:''}"></i>`).join('')}${U_('leg_'+k)}</span>`}).join('')}
 const HEX=e=>{const[x,y]=P(e.x,e.y),a=e.s*UX,b=e.s*UY,Y=y-(e.z||0),H=e.h;return[[x,Y-b-H],[x+a,Y-H],[x+a,Y],[x,Y+b],[x-a,Y],[x-a,Y-H]]};
 const INP=(p,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))c=!c}return c};
 function hitsOf(d,ex,bl){const m=d.match(/M([-\d.]+) ([-\d.]+)L([-\d.]+) ([-\d.]+)/).slice(1).map(Number);let n=0;bl.forEach(e=>{if(ex.has(e.id))return;const poly=HEX(e);for(let t=.08;t<.93;t+=.06){if(INP([m[0]+(m[2]-m[0])*t,m[1]+(m[3]-m[1])*t],poly)){n++;break}}});return n}
@@ -64,11 +64,11 @@ function route(p,q,by,sc){const bl=sc.e.filter(e=>e.t==='block'),sl=sc.e.filter(
  for(const[x,y]of opts){if(x===y)continue;const d2=link(by[x],by[y]);if(!hitsOf(d2,ex(x,y),bl))return[x,y,d2]}return[p,q,d]}
 function drawLinks(){if(!lastScene)return;const{sc,by}=lastScene;let a='';const seenL=new Set(),F=[];
  (sc.l||[]).forEach(([p,q,dd])=>{if(!by[p]||!by[q])return;const[x,y,d]=route(p,q,by,sc);if(seenL.has(x+'>'+y))return;seenL.add(x+'>'+y);a+=`<path d="${d}" class="lnk ${dd||''}" ${dd?'':'marker-end="url(#arw)"'}/>`});
- (sc.f||[]).forEach(([p,q,n,k])=>{if(!by[p]||!by[q])return;k=k||'';const[x,y,d]=route(p,q,by,sc),key=x+'>'+y+k;if(seenL.has(key))return;seenL.add(key);a+=`<path d="${d}" class="lnk ${k}" ${k==='hc'?'':'marker-end="url(#arw)"'}/>`;
+ (sc.f||[]).forEach(([p,q,n,k,c])=>{if(!by[p]||!by[q])return;k=k||'';const[x,y,d]=route(p,q,by,sc),key=x+'>'+y+k;if(seenL.has(key))return;seenL.add(key);a+=`<path d="${d}" class="lnk ${k}${c&&!k?' ln-'+c:''}" ${k==='hc'?'':'marker-end="url(#arw)"'}/>`;
   // health check responde conforme o alvo: morto/congelado não responde; com selo de erro responde "não"; senão "sim"
-  const T=by[q],ans=k!=='hc'?'':T.st==='dead'?'none':(T.b&&T.b[1]==='bad')?'no':'yes';F.push({d,n,k,ans})});
+  const T=by[q],ans=k!=='hc'?'':T.st==='dead'?'none':(T.b&&T.b[1]==='bad')?'no':'yes';F.push({d,n,k,ans,c:k?'':c})});
  lk.innerHTML=a;pkStop();pk.innerHTML='';lk.style.opacity=1;pk.style.opacity=0;
- if(RM.matches){F.forEach(f=>{const P=pkPath(f.d),L=P.getTotalLength(),end=pkEnd(f.k,L);for(let i=0;i<f.n;i++){const pt=P.getPointAtLength(end*(i+.5)/f.n),g=pkEl(f.k);g.classList.add('pkst');g.setAttribute('transform',`translate(${f1(pt.x)},${f1(pt.y)})`)}});pk.style.opacity=1}
+ if(RM.matches){F.forEach(f=>{const P=pkPath(f.d),L=P.getTotalLength(),end=pkEnd(f.k,L);for(let i=0;i<f.n;i++){const pt=P.getPointAtLength(end*(i+.5)/f.n),g=pkEl(f.k,f.c);g.classList.add('pkst');g.setAttribute('transform',`translate(${f1(pt.x)},${f1(pt.y)})`)}});pk.style.opacity=1}
  else{lk.querySelectorAll('path.lnk:not(.d):not(.hc)').forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition=`stroke-dashoffset .55s cubic-bezier(.4,0,.2,1) ${i*70}ms`;p.getBoundingClientRect();p.style.strokeDashoffset=0});const n=lk.querySelectorAll('path').length;pkStart(F);setTimeout(()=>{pk.style.opacity=1},Math.min(1200,n*70+420))}
  if(paused)sv.pauseAnimations()}
 /* ---------- tráfego: pacotes em velocidade constante, chegada com anel, health check vai e volta ----------
@@ -78,18 +78,19 @@ function drawLinks(){if(!lastScene)return;const{sc,by}=lastScene;let a='';const 
    "processam" um instante no destino e voltam preenchidos. Pausa com o botão Pausar, fora da tela e com a aba oculta. */
 const PSPD={req:125,heavy:80,hc:165,bad:115,atk:140},PK={fl:[],ps:[],raf:0,last:0,vis:true};
 const pkShape=k=>k==='heavy'?'<rect x="-5.5" y="-5.5" width="11" height="11" rx="2" class="pk"/>':k==='bad'?'<circle r="6" class="pk bad"/><path d="M-2.5-2.5l5 5M2.5-2.5l-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>':k==='atk'?'<path d="M0-7.5 7.5 0 0 7.5-7.5 0Z" class="pk atk"/>':k==='hc'?'<circle r="6" class="pk hc"/>':'<circle r="5.5" class="pk"/>';
-function pkEl(k){const g=document.createElementNS(NS,'g');g.setAttribute('class','pkt '+(k||'req'));g.innerHTML=pkShape(k);pk.appendChild(g);return g}
+// c: color del carril (5.º dato del flujo). Solo en flujos normales: ataque y bloqueo conservan el suyo.
+function pkEl(k,c){const g=document.createElementNS(NS,'g');g.setAttribute('class','pkt '+(k||'req')+(c?' ln-'+c:''));g.innerHTML=pkShape(k);pk.appendChild(g);return g}
 function pkPath(d){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','pkp');pk.appendChild(p);return p}
 const pkEnd=(k,L)=>Math.max(8,L-(k==='hc'?7:14));                 // para antes da ponta da seta
 function pkStop(){cancelAnimationFrame(PK.raf);PK.raf=0;PK.fl=[];PK.ps=[]}
 function pkStart(F){pkStop();PK.fl=F.map(f=>{const P=pkPath(f.d),L=P.getTotalLength(),end=pkEnd(f.k,L),sp=PSPD[f.k||'req'];return{...f,P,end,sp,rate:f.n/(end/sp),acc:Math.random()}});
- PK.fl.forEach(f=>{for(let i=0;i<f.n;i++)PK.ps.push({f,d:f.end*(i+Math.random()*.4)/f.n,back:false,hold:0,el:pkEl(f.k)})});
+ PK.fl.forEach(f=>{for(let i=0;i<f.n;i++)PK.ps.push({f,d:f.end*(i+Math.random()*.4)/f.n,back:false,hold:0,el:pkEl(f.k,f.c)})});
  if(PK.fl.length){PK.last=performance.now();pkPaint();PK.raf=requestAnimationFrame(pkTick)}}
 function pkBurst(pt,kind){const g=document.createElementNS(NS,'g');g.setAttribute('class','fx fx-'+kind);g.setAttribute('transform',`translate(${f1(pt.x)},${f1(pt.y)})`);
  g.innerHTML=kind==='fail'?'<circle r="6" class="fx-ring"/><path d="M-3.4-3.4l6.8 6.8M3.4-3.4l-6.8 6.8" class="fx-x"/>':'<circle r="5.5" class="fx-ring"/>';pk.appendChild(g);setTimeout(()=>g.remove(),700)}
 function pkPaint(){for(const p of PK.ps){const f=p.f,pt=f.P.getPointAtLength(p.back?f.end-p.d:p.d);p.el.setAttribute('transform',`translate(${f1(pt.x)},${f1(pt.y)})`)}}
 function pkTick(t){const dt=Math.min(.05,(t-PK.last)/1000);PK.last=t;PK.raf=requestAnimationFrame(pkTick);if(paused||document.hidden||!PK.vis)return;
- for(const f of PK.fl){f.acc+=dt*f.rate;while(f.acc>=1){f.acc--;PK.ps.push({f,d:Math.random()*f.sp*.05,back:false,hold:0,el:pkEl(f.k)})}}
+ for(const f of PK.fl){f.acc+=dt*f.rate;while(f.acc>=1){f.acc--;PK.ps.push({f,d:Math.random()*f.sp*.05,back:false,hold:0,el:pkEl(f.k,f.c)})}}
  const keep=[];for(const p of PK.ps){const f=p.f;
   if(p.hold>0){p.hold-=dt;if(p.hold>0){keep.push(p);continue}p.el.classList.remove('held');if(p.wait){pkBurst(f.P.getPointAtLength(f.end),'fail');p.el.remove();continue}p.el.classList.add('back')}
   p.d+=f.sp*dt;
