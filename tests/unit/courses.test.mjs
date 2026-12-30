@@ -39,10 +39,15 @@ test('las etiquetas de las escenas de pipelines existen', () => {
 
 test('en pipelines, todo paso de ataque usa el flujo "atk" y el siguiente ataque queda bloqueado', () => {
   for (const id of w.LESSON_ORDER.filter(x => course(x) === 'pipelines')) {
-    const i = S[id].steps.findIndex(s => s.k === 'ataque'), atk = S[id].steps[i].s().f;
+    const st = S[id].steps, i = st.findIndex(s => s.k === 'problema') + 1, atk = st[i].s().f;
+    assert.equal(st[i].k, 'ataque', `${id}: después de "problema" va el ataque`);
     assert.ok(atk.length && atk.every(f => f[3] === 'atk'), `${id}: ataque`);
-    const same = S[id].steps[i + 2].s().f;
-    assert.ok(same.some(f => f[3] === 'bad') && !same.some(f => f[3] === 'atk'), `${id}: mismo ataque`);
+    // Otros pasos de ataque (catálogo de puertas de entrada) también muestran un ataque que pasa.
+    for (const s of st.filter(s => s.k === 'ataque')) assert.ok(s.s().f.some(f => f[3] === 'atk'), `${id}: ataque sin flujo atk`);
+    // En el mismo ataque un tramo queda bloqueado, y ningún ataque sale de la pieza que bloquea.
+    const same = st[i + 2].s().f, stop = same.filter(f => f[3] === 'bad').map(f => f[1]);
+    assert.ok(stop.length, `${id}: mismo ataque`);
+    assert.ok(!same.some(f => stop.includes(f[0]) && f[3] === 'atk'), `${id}: el ataque sigue después del bloqueo`);
   }
 });
 

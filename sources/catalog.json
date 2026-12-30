@@ -196,6 +196,11 @@
   },
   "pipelines": {
     "topics": {
+      "PIPELINE_ANALOGY": {
+        "name": "Building and courier analogy for pipeline identity and least privilege",
+        "status": "covered",
+        "lesson": "pipeedificio"
+      },
       "PIPELINE_JOURNEY": {
         "name": "From commit to production: branch policies, tests, one image, approvals",
         "status": "covered",
@@ -214,7 +219,8 @@
       },
       "PIPELINE_ATTACKS": {
         "name": "Common attacks on pipelines (OWASP CI/CD Top 10, MITRE T1677)",
-        "status": "planned"
+        "status": "covered",
+        "lesson": "pipeataques"
       },
       "PIPELINE_ADO_CONTROLS": {
         "name": "Service connection permissions, approvals and checks, branch control, required templates",

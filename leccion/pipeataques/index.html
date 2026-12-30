@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo atacan un pipeline — Cloud Learner</title>
+<meta name="description" content="Las cinco puertas de entrada más comunes, qué busca quien entra y por qué proteger main no basta. Lección del módulo visual e interactivo de pipelines seguros de Azure DevOps a AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/pipeataques/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeataques/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeataques/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Cómo atacan un pipeline">
+<meta property="og:description" content="Las cinco puertas de entrada más comunes, qué busca quien entra y por qué proteger main no basta.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/pipeataques/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cómo atacan un pipeline">
+<meta name="twitter:description" content="Las cinco puertas de entrada más comunes, qué busca quien entra y por qué proteger main no basta.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cómo atacan un pipeline","description":"Las cinco puertas de entrada más comunes, qué busca quien entra y por qué proteger main no basta.","url":"https://hsitadm.github.io/cloud-learner/leccion/pipeataques/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Empezar desde cero · <a href="../../en/lesson/pipeataques/" hreflang="en">English version</a></p>
+<h1>Cómo atacan un pipeline</h1>
+<p class="lede">Las cinco puertas de entrada más comunes, qué busca quien entra y por qué proteger main no basta.</p>
+<p class="chips"><span>14 min</span><span>Intermedio</span><span>13 pasos</span></p>
+<a class="cta" href="../../?lang=es#pipeataques-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Reconocer cinco formas de entrar</li><li>Entender por qué una rama sin revisar es peligrosa</li><li>Ver qué hace una dependencia maliciosa</li><li>Seguir el mismo ataque con y sin control de rama</li><li>Saber qué no frena ese control</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Cinco puertas hacia el mismo sitio</h3>
+<p>Tres entran por el pipeline: una cuenta robada, un archivo envenenado y una dependencia maliciosa. La cuarta es una conexión abierta a todos: agranda el daño de las otras.</p>
+<p>La quinta, una llave filtrada, ni siquiera pasa por el pipeline. Vamos una por una.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Qué busca quien entra</h3>
+<p>Mientras corre, un pipeline tiene a mano credenciales para entrar en AWS, secretos y la imagen que se va a publicar.</p>
+<p>No hace falta romper nada. Basta con conseguir que el pipeline ejecute una orden del atacante: la ejecutará con sus propios permisos.</p>
+<p class="nt key"><b>Idea clave:</b> OWASP y MITRE llaman a esto Poisoned Pipeline Execution: ejecución de un pipeline envenenado.</p></section>
+<section class="st"><h3><span>Paso 3 · Ataque</span>Puerta 1: la cuenta de una persona</h3>
+<p>Roban la cuenta de Ana. Intentan subir un cambio a main y no pueden: está protegida y exige revisión.</p>
+<p>Entonces crean una rama nueva. Ana puede hacerlo todos los días, así que nadie se extraña. Y el pipeline arranca.</p>
+<p class="nt warn"><b>Atención:</b> En Azure Repos, si el YAML no define trigger, el pipeline corre con cada subida a cualquier rama, salvo que se haya desactivado ese comportamiento.</p></section>
+<section class="st"><h3><span>Paso 4 · Ataque</span>Puerta 2: el archivo del pipeline</h3>
+<p>En esa rama cambian azure-pipelines.yml y agregan un paso: usar la conexión a AWS y enviar las credenciales afuera.</p>
+<p>Azure Pipelines usa el archivo de la rama que se subió, no el de main. El paso se ejecuta sin que nadie lo haya revisado.</p>
+<p class="nt key"><b>Idea clave:</b> El archivo del pipeline es código que se ejecuta. Merece la misma revisión que la aplicación, o más.</p></section>
+<section class="st"><h3><span>Paso 5 · Ataque</span>La variante discreta: no tocar el YAML</h3>
+<p>El equipo vigila azure-pipelines.yml. El atacante no lo toca: cambia test.sh, un script que el pipeline ejecuta en cada corrida.</p>
+<p>El resultado es el mismo. También sirven un Makefile, una prueba o la configuración de un linter.</p>
+<p class="nt warn"><b>Atención:</b> En una revisión, mira también los scripts y las pruebas. &quot;Solo cambié un test&quot; puede ser la puerta.</p></section>
+<section class="st"><h3><span>Paso 6 · Ataque</span>Puerta 3: código de otros</h3>
+<p>Tu código está revisado. Pero al construir, el pipeline descarga paquetes de internet, y uno fue secuestrado. Su código corre dentro de tu pipeline.</p>
+<p>Pasó de verdad. En septiembre de 2025, CISA alertó sobre Shai-Hulud: un gusano que afectó a más de 500 paquetes de npm. Buscaba credenciales, también las de AWS, y las usaba para infectar otros paquetes.</p>
+<p class="nt good"><b>Bueno saber:</b> CISA recomendó fijar versiones conocidas, cambiar las credenciales y exigir MFA resistente al phishing.</p></section>
+<section class="st"><h3><span>Paso 7 · Ataque</span>Puerta 5: una llave que quedó a la vista</h3>
+<p>Una llave de AWS aparece en un log, en un repositorio o en una captura. Quien la encuentra entra desde su propio equipo. Tu pipeline no se entera.</p>
+<p>Azure Pipelines intenta tapar los secretos en los logs, pero no lo garantiza. Si se imprime solo un trozo, ese trozo se ve.</p>
+<p class="nt key"><b>Idea clave:</b> La mejor defensa es no tener llave: con OIDC no hay nada permanente que filtrar.</p></section>
+<section class="st"><h3><span>Paso 8 · Problema</span>Mal: main protegida, conexión abierta</h3>
+<p>El equipo de la tienda hizo parte del trabajo: main exige revisión. Pero la conexión aws-web-prod acepta corridas de cualquier rama.</p>
+<p>En el día a día no se nota: los despliegues salen de main y todo funciona.</p>
+<p class="nt warn"><b>Atención:</b> La puerta 4 empeora esto: con &quot;Grant access permission to all pipelines&quot;, la conexión sirve a todos los pipelines del proyecto, también a los futuros. Microsoft no lo recomienda.</p></section>
+<section class="st"><h3><span>Paso 9 · Ataque</span>Una rama llega a producción</h3>
+<p>Con la cuenta de Ana suben una rama con el archivo envenenado. El pipeline corre, usa aws-web-prod y AWS le entrega el rol.</p>
+<p>AWS no se equivocó: el token dice aws-web-prod, y eso es lo que espera. No dice de qué rama viene.</p>
+<p class="nt warn"><b>Atención:</b> main sigue intacta y protegida. El ataque nunca pasó por ella.</p></section>
+<section class="st"><h3><span>Paso 10 · Solución</span>Bien: la conexión pregunta de qué rama vienes</h3>
+<p>Se agrega a aws-web-prod un control de rama (Branch control) que solo admite refs/heads/main. Y se autoriza solo al pipeline que la necesita.</p>
+<p>Ese control no vive en el YAML, sino en la conexión. Quien cambia el archivo no puede quitarlo.</p>
+</section>
+<section class="st"><h3><span>Paso 11 · Solución</span>El mismo ataque, otro final</h3>
+<p>La rama envenenada vuelve a arrancar el pipeline. Pero al llegar a la etapa que usa la conexión, el control ve que no es main y la etapa falla.</p>
+<p>No hay token, no hay rol y no hay producción.</p>
+<p class="nt key"><b>Idea clave:</b> El pipeline sí arrancó. Lo que ese paso tuviera a mano sin pasar por la conexión, como un secreto del propio pipeline, sigue en riesgo.</p></section>
+<section class="st"><h3><span>Paso 12 · Trade-off</span>Trade-off: lo que ese control no frena</h3>
+<p>Una dependencia secuestrada entra por main, dentro de un cambio aprobado. El control de rama la deja pasar, porque la rama es la correcta.</p>
+<p>Por eso hacen falta capas. Si todo lo demás falla, un rol con permisos mínimos decide si pierdes una aplicación o la cuenta entera.</p>
+<p class="nt warn"><b>Atención:</b> Ningún control cubre las cinco puertas. Desconfía de quien te venda uno solo.</p></section>
+<section class="st"><h3><span>Paso 13 · Resumen</span>Resumen: cada puerta y su freno</h3>
+<p>Las próximas lecciones montan estos frenos paso a paso.</p>
+
+<table><thead><tr><th>Puerta</th><th>Primer freno</th></tr></thead><tbody><tr><td>Cuenta robada</td><td>MFA resistente al phishing</td></tr><tr><td>Archivo o script envenenado</td><td>Revisión, y control de rama en la conexión</td></tr><tr><td>Dependencia maliciosa</td><td>Versiones fijas y escaneo</td></tr><tr><td>Conexión abierta</td><td>Autorizar cada pipeline por separado</td></tr><tr><td>Llave filtrada</td><td>OIDC en vez de llaves</td></tr><tr><td>Si algo pasa igual</td><td>Rol con permisos mínimos</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#pipeataques-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/pipetoken/" rel="prev">Lección anterior: La identidad: OIDC, token y rol</a></nav>
+</main>
+</body>
+</html>

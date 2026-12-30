@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El edificio y el mensajero — Cloud Learner</title>
+<meta name="description" content="Toda la idea del módulo en una historia, antes de los términos técnicos: quién entra, con qué llave y qué puertas abre. Lección del módulo visual e interactivo de pipelines seguros de Azure DevOps a AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/pipeedificio/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeedificio/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeedificio/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="El edificio y el mensajero">
+<meta property="og:description" content="Toda la idea del módulo en una historia, antes de los términos técnicos: quién entra, con qué llave y qué puertas abre.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/pipeedificio/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="El edificio y el mensajero">
+<meta name="twitter:description" content="Toda la idea del módulo en una historia, antes de los términos técnicos: quién entra, con qué llave y qué puertas abre.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"El edificio y el mensajero","description":"Toda la idea del módulo en una historia, antes de los términos técnicos: quién entra, con qué llave y qué puertas abre.","url":"https://hsitadm.github.io/cloud-learner/leccion/pipeedificio/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT7M","educationalLevel":"Principiante","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Empezar desde cero · <a href="../../en/lesson/pipeedificio/" hreflang="en">English version</a></p>
+<h1>El edificio y el mensajero</h1>
+<p class="lede">Toda la idea del módulo en una historia, antes de los términos técnicos: quién entra, con qué llave y qué puertas abre.</p>
+<p class="chips"><span>7 min</span><span>Principiante</span><span>8 pasos</span></p>
+<a class="cta" href="../../?lang=es#pipeedificio-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Entender el problema sin saber de nube</li><li>Separar dos preguntas: quién entra y qué abre</li><li>Ver por qué una llave maestra es peligrosa</li><li>Relacionar la historia con las piezas reales</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>Un edificio y una empresa de mensajería</h3>
+<p>Imagina un edificio de oficinas. Es AWS: ahí funcionan tus aplicaciones. Una empresa de mensajería, Azure DevOps, les lleva cada versión nueva.</p>
+<p>Cada entrega la hace un mensajero. Ese mensajero es el pipeline: recibe instrucciones escritas y las cumple al pie de la letra.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Un pase, una recepción y una llave prestada</h3>
+<p>El mensajero no tiene llave del edificio. Llega con un pase del día, firmado por su empresa. La recepción lo revisa y le presta una llave.</p>
+<p>La llave deja de funcionar al rato. Si alguien la copia, mañana no le sirve.</p>
+<p class="nt key"><b>Idea clave:</b> Nadie guarda una llave permanente. Esa es la primera buena práctica.</p></section>
+<section class="st"><h3><span>Paso 3 · Concepto</span>Las dos preguntas que lo deciden todo</h3>
+<p>Primera: ¿quién puede entrar? La recepción tiene una lista. Segunda: ¿qué puertas abre la llave que le prestan?</p>
+<p>Son cosas distintas. Una lista estricta con una llave maestra es peligrosa. Una llave limitada con una lista abierta, también.</p>
+</section>
+<section class="st"><h3><span>Paso 4 · Problema</span>Mal: un pase para todos y una llave maestra</h3>
+<p>Para ahorrar trabajo, todos los mensajeros usan el mismo pase. Y a cualquiera le prestan la llave que abre todas las oficinas.</p>
+<p>Es cómodo, y las entregas nunca se atrasan. Por eso nadie pide cambiarlo.</p>
+<p class="nt warn"><b>Atención:</b> Es lo que pasa cuando muchos pipelines comparten una conexión y un rol de administrador.</p></section>
+<section class="st"><h3><span>Paso 5 · Ataque</span>Engañan a un solo mensajero</h3>
+<p>Alguien cambia las instrucciones del mensajero de la tienda: &quot;de paso, entra en todas las oficinas&quot;. Él las cumple.</p>
+<p>La recepción ve un pase auténtico y le presta la llave maestra. Un solo engaño abre la tienda, los pagos y los reportes.</p>
+<p class="nt warn"><b>Atención:</b> Nadie forzó una puerta. Para el edificio fue una entrega más.</p></section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Bien: un pase y una llave para cada uno</h3>
+<p>Cada mensajero tiene su propio pase, a su nombre. La recepción le presta una llave que abre una sola oficina: la de su entrega.</p>
+<p>Las entregas siguen igual de rápidas. Cambió lo que puede salir mal.</p>
+</section>
+<section class="st"><h3><span>Paso 7 · Solución</span>El mismo engaño, otro final</h3>
+<p>Vuelven a engañar al mensajero de la tienda. Entra en la tienda, pero su llave no abre ni pagos ni reportes.</p>
+<p>Hay daño, pero en un solo lugar. Y como el pase lleva su nombre, se sabe por dónde empezar a buscar.</p>
+<p class="nt key"><b>Idea clave:</b> Esta parte limita el daño. Para que tampoco entren en la tienda, hay que revisar las instrucciones del mensajero: lo verás en las próximas lecciones.</p></section>
+<section class="st"><h3><span>Paso 8 · Resumen</span>Resumen: la historia con sus nombres reales</h3>
+<p>Cuando un término técnico te pierda, vuelve a esta tabla.</p>
+
+<table><thead><tr><th>En la historia</th><th>En la realidad</th></tr></thead><tbody><tr><td>Las instrucciones</td><td>El código y el archivo del pipeline</td></tr><tr><td>El mensajero</td><td>El pipeline</td></tr><tr><td>Su identificación en la empresa</td><td>La service connection</td></tr><tr><td>El pase del día</td><td>El token OIDC</td></tr><tr><td>La recepción</td><td>AWS STS</td></tr><tr><td>La lista de quién entra</td><td>La trust policy</td></tr><tr><td>La llave y sus puertas</td><td>El rol IAM y sus permisos</td></tr><tr><td>Un piso y una oficina</td><td>Un clúster EKS y un namespace</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#pipeedificio-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/pipeviaje/" rel="next">Siguiente lección: El viaje de un cambio</a></nav>
+</main>
+</body>
+</html>
