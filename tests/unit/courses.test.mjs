@@ -7,7 +7,7 @@ import { loadSite, ROOT } from '../tools/load.mjs';
 import { mainText } from '../../scripts/watch-sources.mjs';
 
 const w = loadSite(['data/meta.js', 'data/scenes.js', 'i18n/labels.js', 'i18n/es.js', 'i18n/en.js']);
-const calls = [], H = new Proxy({}, { get: (_, k) => (...a) => { if (k === 'tl') calls.push(a[0]); return k === 'at' ? [0, 0] : k === 'tl' ? a[0] : { id: a[0] }; } });
+const calls = [], H = new Proxy({}, { get: (_, k) => (...a) => { if (k === 'tl') calls.push(a[0]); return k === 'at' ? [0, 0] : k === 'tl' ? a[0] : { id: a[0], c: a[3] }; } });
 const S = w.buildScenes(H);
 const course = id => w.COURSES.find(c => c.mods.includes(S[id].mod))?.id;
 
