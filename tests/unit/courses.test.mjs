@@ -51,6 +51,15 @@ test('en pipelines, todo paso de ataque usa el flujo "atk" y el siguiente ataque
   }
 });
 
+test('en pipelines, cada llave lleva el color de la puerta que abre y ninguna se repite', () => {
+  // [lección, paso, prefijo de la llave, prefijo de la puerta]
+  for (const [id, n, key, door] of [['pipeedificio', 6, 'k', 'o'], ['pipepiezas', 10, 'i', 'k'], ['pipepiezas', 10, 'c', 'k']]) {
+    const e = S[id].steps[n - 1].s().e, col = k => [0, 1, 2].map(i => e.find(b => b.id === k + i).c);
+    assert.equal(new Set(col(key)).size, 3, `${id}-${n}: llaves del mismo color`);
+    assert.deepEqual(col(key), col(door), `${id}-${n}: la llave no coincide con su puerta`);
+  }
+});
+
 test('el motor de fuentes lee solo el contenido principal de Microsoft Learn', () => {
   const page = n => `<html><nav>menú ${n}</nav><main id="main" role="main"><h1>Approvals</h1><p>texto</p></main><footer>${n}</footer></html>`;
   assert.equal(mainText(page(1)), 'Approvals texto');
