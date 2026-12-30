@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerrar la puerta en Azure DevOps — Cloud Learner</title>
+<meta name="description" content="Cuatro candados para la conexión hacia AWS, en qué orden actúan y quién no debería tener la llave de esos candados. Lección del módulo visual e interactivo de pipelines seguros de Azure DevOps a AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/leccion/pipecierre/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipecierre/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipecierre/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Cerrar la puerta en Azure DevOps">
+<meta property="og:description" content="Cuatro candados para la conexión hacia AWS, en qué orden actúan y quién no debería tener la llave de esos candados.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/leccion/pipecierre/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cerrar la puerta en Azure DevOps">
+<meta name="twitter:description" content="Cuatro candados para la conexión hacia AWS, en qué orden actúan y quién no debería tener la llave de esos candados.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cerrar la puerta en Azure DevOps","description":"Cuatro candados para la conexión hacia AWS, en qué orden actúan y quién no debería tener la llave de esos candados.","url":"https://hsitadm.github.io/cloud-learner/leccion/pipecierre/","inLanguage":"es","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermedio","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../?lang=es">Cloud Learner</a> / Empezar desde cero · <a href="../../en/lesson/pipecierre/" hreflang="en">English version</a></p>
+<h1>Cerrar la puerta en Azure DevOps</h1>
+<p class="lede">Cuatro candados para la conexión hacia AWS, en qué orden actúan y quién no debería tener la llave de esos candados.</p>
+<p class="chips"><span>14 min</span><span>Intermedio</span><span>13 pasos</span></p>
+<a class="cta" href="../../?lang=es#pipecierre-1">▶ Abrir la lección interactiva</a>
+<p><small>Esta es la versión en texto. La lección interactiva tiene el diagrama animado de cada paso.</small></p>
+<h2>Vas a aprender</h2>
+<ul><li>Saber dónde viven los controles y por qué importa</li><li>Limitar la conexión por pipeline y por rama</li><li>Pedir una aprobación que valga</li><li>Obligar a usar una plantilla</li><li>Proteger a los propios controles</li></ul>
+<h2>Paso a paso</h2>
+<section class="st"><h3><span>Paso 1 · Contexto</span>La conexión es la puerta</h3>
+<p>En la historia del edificio, el pase lo emite la empresa de mensajería. Aquí esa empresa es Azure DevOps, y decide a qué mensajero le da el pase.</p>
+<p>AWS solo ve el nombre de la conexión. Todo lo demás (qué pipeline, qué rama, quién aprobó) hay que comprobarlo antes, de este lado.</p>
+</section>
+<section class="st"><h3><span>Paso 2 · Concepto</span>Los controles no van en el YAML</h3>
+<p>Ana puede cambiar el archivo del pipeline: es parte de su trabajo. Si el control estuviera ahí, un atacante con su cuenta lo borraría.</p>
+<p>Por eso Azure DevOps guarda los controles en la conexión. Se configuran en la web, en Approvals and checks. Editar el YAML no los cambia.</p>
+<p class="nt key"><b>Idea clave:</b> Regla práctica: el control que protege a un archivo no puede estar dentro de ese archivo.</p></section>
+<section class="st"><h3><span>Paso 3 · Solución</span>Candado 1: qué pipeline puede usarla</h3>
+<p>En la seguridad de la conexión, elige acceso restringido y agrega solo el pipeline web. Los demás necesitan un permiso explícito.</p>
+<p>La opción contraria se llama Open access: sirve a todos los pipelines del proyecto. Es la puerta 4 de la lección anterior.</p>
+<p class="nt warn"><b>Atención:</b> Cuando un pipeline nuevo pide permiso, aparece un botón Permit. Pulsarlo sin mirar es abrir la puerta.</p></section>
+<section class="st"><h3><span>Paso 4 · Solución</span>Candado 2: de qué rama viene</h3>
+<p>Agrega Branch control con la rama permitida: refs/heads/main. El nombre va completo; escribir solo main no sirve.</p>
+<p>Pide además que la rama esté protegida. Así, si alguien quita todas las políticas de main, la conexión deja de aceptarla.</p>
+<p class="nt warn"><b>Atención:</b> Para este control, &quot;protegida&quot; significa que la rama tiene al menos una política. No garantiza que esa política exija revisión: compruébalo tú.</p></section>
+<section class="st"><h3><span>Paso 5 · Solución</span>Candado 3: quién dice que sí</h3>
+<p>Agrega Approvals con las personas que pueden aprobar un paso a producción. Configúralo para que nadie apruebe sus propias corridas.</p>
+<p>Si pones un grupo, basta con que apruebe una persona del grupo. Si nadie responde a tiempo, la etapa se omite y no se despliega.</p>
+<p class="nt key"><b>Idea clave:</b> Una aprobación vale lo que mira quien aprueba. En las instrucciones, dile qué revisar: qué cambió, de qué rama y si cambió el archivo del pipeline.</p></section>
+<section class="st"><h3><span>Paso 6 · Solución</span>Candado 4: la plantilla obligatoria</h3>
+<p>Una plantilla define el esqueleto del pipeline: escanear, construir, desplegar. Vive en otro repositorio, que el equipo de la tienda no puede cambiar.</p>
+<p>Con Required template, la conexión solo se abre si el pipeline extiende esa plantilla. Un YAML que se la salte no obtiene acceso.</p>
+<p class="nt good"><b>Bueno saber:</b> Fija la plantilla a una etiqueta, como refs/tags/v1. Así un cambio en ella no llega a todos sin que lo decidas.</p></section>
+<section class="st"><h3><span>Paso 7 · Concepto</span>En qué orden actúan</h3>
+<p>Primero van los controles automáticos: la rama y la plantilla. Después, la aprobación de una persona.</p>
+<p>Es un buen orden. Lo que viene de una rama equivocada se rechaza solo, y Luis no recibe avisos que no debería ni considerar.</p>
+<p class="nt key"><b>Idea clave:</b> Tienen que cumplirse todos los controles de todos los recursos que usa la etapa. Uno que falle la detiene.</p></section>
+<section class="st"><h3><span>Paso 8 · Problema</span>Mal: todo el equipo administra la conexión</h3>
+<p>Los cuatro candados están puestos. Pero, para no estorbar, todo el equipo es administrador de aws-web-prod.</p>
+<p>Quien administra la conexión también administra sus controles: puede desactivarlos o saltarse una aprobación.</p>
+<p class="nt warn"><b>Atención:</b> Pasa sin querer: quien crea una conexión queda como su administrador automáticamente.</p></section>
+<section class="st"><h3><span>Paso 9 · Ataque</span>No fuerzan los candados: los desactivan</h3>
+<p>Roban la cuenta de Ana, que es administradora de la conexión. El atacante abre Approvals and checks y los desactiva desde el menú de cada control.</p>
+<p>Después sube su rama envenenada. Ya no hay nada que la detenga, y llega a producción.</p>
+<p class="nt warn"><b>Atención:</b> Si la saltan con Bypass check, queda registrado quién lo hizo. Pero el registro no detiene nada: alguien tiene que mirarlo.</p></section>
+<section class="st"><h3><span>Paso 10 · Solución</span>Bien: pocos administran, y no son quienes despliegan</h3>
+<p>Dos personas de plataforma administran la conexión. El equipo de la tienda despliega como siempre, porque el permiso lo tiene su pipeline, no cada persona.</p>
+<p>Reparte también el rol User con cuidado. Una página de Microsoft dice que ese rol puede gestionar los controles y otra habla solo de administradores. Ante la duda, trátalo como si pudiera.</p>
+</section>
+<section class="st"><h3><span>Paso 11 · Solución</span>El mismo ataque, otro final</h3>
+<p>Con la cuenta de Ana, el atacante intenta quitar los controles. No puede: solo tiene lectura.</p>
+<p>Prueba con la rama envenenada. El control de rama la rechaza. Tiene una cuenta y no le alcanza.</p>
+<p class="nt key"><b>Idea clave:</b> Separar funciones es esto: la cuenta que cambia el código no puede cambiar los controles.</p></section>
+<section class="st"><h3><span>Paso 12 · Trade-off</span>Trade-off: hay otro token que no pasa por aquí</h3>
+<p>Cada job recibe su propio token para Azure DevOps. No abre AWS, pero si su alcance es toda la organización, puede leer repositorios de otros proyectos.</p>
+<p>Los candados de la conexión no lo tocan. Se limita en la configuración de pipelines, con dos opciones: Limit job authorization scope to current project y Protect access to repositories in YAML pipelines.</p>
+<p class="nt warn"><b>Atención:</b> La segunda viene activada en organizaciones y proyectos creados después de mayo de 2020. Si los tuyos son anteriores, compruébalo.</p></section>
+<section class="st"><h3><span>Paso 13 · Resumen</span>Resumen: lista para revisar una conexión</h3>
+<p>Diez minutos por conexión. Empieza por las de producción.</p>
+
+<table><thead><tr><th>Revisa</th><th>Debe decir</th></tr></thead><tbody><tr><td>Pipelines autorizados</td><td>Solo los que la usan</td></tr><tr><td>Branch control</td><td>refs/heads/main, y rama protegida</td></tr><tr><td>Approvals</td><td>Otra persona, nunca quien lanzó la corrida</td></tr><tr><td>Required template</td><td>La plantilla del equipo de plataforma</td></tr><tr><td>Administradores</td><td>Pocos, y no quienes despliegan</td></tr><tr><td>Token del job</td><td>Limitado al proyecto</td></tr></tbody></table></section>
+<a class="cta" href="../../?lang=es#pipecierre-1">▶ Abrir la lección interactiva</a>
+<nav class="pn"><a href="../../leccion/pipeataques/" rel="prev">Lección anterior: Cómo atacan un pipeline</a></nav>
+</main>
+</body>
+</html>

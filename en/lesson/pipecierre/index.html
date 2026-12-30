@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locking the door in Azure DevOps — Cloud Learner</title>
+<meta name="description" content="Four locks for the connection to AWS, the order they act in, and who should not hold the key to those locks. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipecierre/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipecierre/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipecierre/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Locking the door in Azure DevOps">
+<meta property="og:description" content="Four locks for the connection to AWS, the order they act in, and who should not hold the key to those locks.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipecierre/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Locking the door in Azure DevOps">
+<meta name="twitter:description" content="Four locks for the connection to AWS, the order they act in, and who should not hold the key to those locks.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Locking the door in Azure DevOps","description":"Four locks for the connection to AWS, the order they act in, and who should not hold the key to those locks.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipecierre/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT14M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipecierre/" hreflang="es">Versión en español</a></p>
+<h1>Locking the door in Azure DevOps</h1>
+<p class="lede">Four locks for the connection to AWS, the order they act in, and who should not hold the key to those locks.</p>
+<p class="chips"><span>14 min</span><span>Intermediate</span><span>13 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipecierre-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Know where checks live and why it matters</li><li>Limit the connection by pipeline and by branch</li><li>Ask for an approval that means something</li><li>Require a template</li><li>Protect the checks themselves</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>The connection is the door</h3>
+<p>In the building story, the courier firm issues the pass. Here that firm is Azure DevOps, and it decides which courier gets one.</p>
+<p>AWS only sees the name of the connection. Everything else (which pipeline, which branch, who approved) has to be checked before that, on this side.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>Checks do not go in the YAML</h3>
+<p>Ana can change the pipeline file: it is part of her job. If the check were in there, an attacker with her account would delete it.</p>
+<p>That is why Azure DevOps keeps checks on the connection. You set them on the web, under Approvals and checks. Editing the YAML does not change them.</p>
+<p class="nt key"><b>Key idea:</b> Rule of thumb: the check that protects a file cannot be inside that file.</p></section>
+<section class="st"><h3><span>Step 3 · Solution</span>Lock 1: which pipeline can use it</h3>
+<p>In the connection's security settings, choose restricted access and add only the web pipeline. The others need explicit permission.</p>
+<p>The opposite option is called Open access: it serves every pipeline in the project. That is door 4 from the previous lesson.</p>
+<p class="nt warn"><b>Watch out:</b> When a new pipeline asks for permission, a Permit button appears. Pressing it without looking is opening the door.</p></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Lock 2: which branch it comes from</h3>
+<p>Add Branch control with the allowed branch: refs/heads/main. Use the full name; writing just main does not work.</p>
+<p>Also require the branch to be protected. That way, if someone removes every policy from main, the connection stops accepting it.</p>
+<p class="nt warn"><b>Watch out:</b> For this check, &quot;protected&quot; means the branch has at least one policy. It does not guarantee that the policy requires a review: check that yourself.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Lock 3: who says yes</h3>
+<p>Add Approvals with the people who can approve a move to production. Set it so that nobody approves their own runs.</p>
+<p>If you add a group, one person from the group is enough. If nobody answers in time, the stage is skipped and nothing is deployed.</p>
+<p class="nt key"><b>Key idea:</b> An approval is worth what the approver looks at. In the instructions, tell them what to review: what changed, from which branch, and whether the pipeline file changed.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Lock 4: the required template</h3>
+<p>A template defines the pipeline's skeleton: scan, build, deploy. It lives in another repository, which the shop team cannot change.</p>
+<p>With Required template, the connection only opens if the pipeline extends that template. A YAML that skips it gets no access.</p>
+<p class="nt good"><b>Good to know:</b> Pin the template to a tag, such as refs/tags/v1. That way a change to it does not reach everyone unless you decide so.</p></section>
+<section class="st"><h3><span>Step 7 · Concept</span>The order they act in</h3>
+<p>Automatic checks go first: the branch and the template. Then comes a person's approval.</p>
+<p>It is a good order. Whatever comes from the wrong branch is rejected by itself, and Luis gets no requests he should not even consider.</p>
+<p class="nt key"><b>Key idea:</b> Every check on every resource the stage uses must pass. A single failure stops it.</p></section>
+<section class="st"><h3><span>Step 8 · Problem</span>Wrong: the whole team administers the connection</h3>
+<p>All four locks are in place. But, to keep things easy, the whole team is an administrator of aws-web-prod.</p>
+<p>Whoever administers the connection also administers its checks: they can disable them or bypass an approval.</p>
+<p class="nt warn"><b>Watch out:</b> It happens by accident: whoever creates a connection becomes its administrator automatically.</p></section>
+<section class="st"><h3><span>Step 9 · Attack</span>They do not force the locks: they disable them</h3>
+<p>Ana's account is stolen, and she administers the connection. The attacker opens Approvals and checks and disables each one from its menu.</p>
+<p>Then they push their poisoned branch. Nothing is left to stop it, and it reaches production.</p>
+<p class="nt warn"><b>Watch out:</b> If they use Bypass check, there is a record of who did it. But a record stops nothing: someone has to look at it.</p></section>
+<section class="st"><h3><span>Step 10 · Solution</span>Right: few administer it, and they are not the ones who deploy</h3>
+<p>Two people from the platform team administer the connection. The shop team deploys as always, because the permission belongs to its pipeline, not to each person.</p>
+<p>Hand out the User role carefully too. One Microsoft page says that role can manage the checks, and another mentions only administrators. When in doubt, treat it as if it could.</p>
+</section>
+<section class="st"><h3><span>Step 11 · Solution</span>The same attack, a different ending</h3>
+<p>With Ana's account, the attacker tries to remove the checks. They cannot: it is read only.</p>
+<p>They try the poisoned branch. Branch control rejects it. They have one account, and it is not enough.</p>
+<p class="nt key"><b>Key idea:</b> This is separation of duties: the account that changes the code cannot change the checks.</p></section>
+<section class="st"><h3><span>Step 12 · Trade-off</span>Trade-off: there is another token that does not come through here</h3>
+<p>Every job gets its own token for Azure DevOps. It does not open AWS, but if its scope is the whole organization, it can read repositories from other projects.</p>
+<p>The connection's locks do not affect it. You limit it in the pipeline settings, with two options: Limit job authorization scope to current project and Protect access to repositories in YAML pipelines.</p>
+<p class="nt warn"><b>Watch out:</b> The second is on by default for organizations and projects created after May 2020. If yours are older, check it.</p></section>
+<section class="st"><h3><span>Step 13 · Summary</span>Summary: a checklist for reviewing a connection</h3>
+<p>Ten minutes per connection. Start with the production ones.</p>
+
+<table><thead><tr><th>Check</th><th>It should say</th></tr></thead><tbody><tr><td>Authorized pipelines</td><td>Only the ones that use it</td></tr><tr><td>Branch control</td><td>refs/heads/main, and protected branch</td></tr><tr><td>Approvals</td><td>Someone else, never whoever started the run</td></tr><tr><td>Required template</td><td>The platform team's template</td></tr><tr><td>Administrators</td><td>Few, and not the ones who deploy</td></tr><tr><td>Job token</td><td>Limited to the project</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipecierre-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipeataques/" rel="prev">Previous lesson: How pipelines get attacked</a></nav>
+</main>
+</body>
+</html>

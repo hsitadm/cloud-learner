@@ -117,7 +117,7 @@ Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ata
 | 3 | `pipepiezas` Las piezas: Azure DevOps y AWS | ✅ | Organización y proyecto, el YAML, agentes, service connection, trust policy y permissions policy, ECR y EKS, un carril por aplicación |
 | 4 | `pipetoken` La identidad: OIDC, token y rol | ✅ | Llave permanente vs. token, `iss`, `aud` y `sub`, proveedor OIDC, duración de las credenciales, `StringEquals` vs. `StringLike`, comodines, el cambio de emisor de 2027 |
 | 5 | `pipeataques` Cómo atacan un pipeline | ✅ | Cuenta robada, pipeline envenenado, dependencia maliciosa, conexión abierta, llave filtrada |
-| 6 | Cerrar la puerta en Azure DevOps | Planificada | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
+| 6 | `pipecierre` Cerrar la puerta en Azure DevOps | ✅ | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
 | 7 | Una imagen confiable | Planificada | Dependencias, escaneo, digest y firmas |
 | 8 | Permisos en AWS y EKS | Planificada | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
 | 9 | Detectar y responder | Planificada | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
