@@ -66,8 +66,8 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p class="nt key"><b>Idea clave:</b> Decide el límite antes: por ejemplo, ninguna falla crítica que ya tenga arreglo.</p></section>
 <section class="st"><h3><span>Paso 5 · Concepto</span>Una imagen limpia no lo es para siempre</h3>
 <p>Cada semana se descubren fallas en software que ya estaba publicado. Con el escaneo continuo, Inspector vuelve a mirar cuando aparece una que afecta a tu imagen, y avisa.</p>
-<p>Pero la vigilancia tiene un plazo. En cuentas que activaron el escaneo desde el 15 de octubre de 2026 es de 7 días por defecto; en las anteriores, de 14 o 90.</p>
-<p class="nt warn"><b>Atención:</b> Revisa ese plazo en Inspector. Pasado el tiempo, los hallazgos se cierran: un tablero en verde puede ser una imagen que ya nadie mira.</p></section>
+<p>Pero la vigilancia tiene un plazo. En cuentas que activaron el escaneo desde el 15 de octubre de 2026 es de 7 días por defecto; en las anteriores, de 14 o 90. Si la imagen corre en un clúster EKS o ECS, el plazo se renueva, salvo en imágenes multiarquitectura.</p>
+<p class="nt warn"><b>Atención:</b> Las cuentas que activaron el escaneo antes del 16 de mayo de 2024 cuentan desde la última descarga, no desde el uso: ahí una imagen que sigue corriendo puede quedar sin vigilar. Al vencer, sus hallazgos se cierran.</p></section>
 <section class="st"><h3><span>Paso 6 · Solución</span>Freno 3: que nadie pise una etiqueta</h3>
 <p>Activa las etiquetas inmutables en ECR. Si alguien sube otra imagen con la etiqueta web:1.5, ECR la rechaza.</p>
 <p>Y despliega por digest: web@sha256:7f3a… Así el clúster ejecuta exactamente lo que se probó.</p>

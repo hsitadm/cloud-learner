@@ -66,8 +66,8 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p class="nt key"><b>Key idea:</b> Set the limit beforehand: for example, no critical flaw that already has a fix.</p></section>
 <section class="st"><h3><span>Step 5 · Concept</span>A clean image is not clean forever</h3>
 <p>Every week flaws are found in software that was already published. With continuous scanning, Inspector looks again when one that affects your image shows up, and warns you.</p>
-<p>But the watch has a time limit. For accounts that turned scanning on from October 15, 2026, it is 7 days by default; for earlier ones, 14 or 90.</p>
-<p class="nt warn"><b>Watch out:</b> Check that limit in Inspector. After it, findings are closed: a green dashboard can be an image nobody watches anymore.</p></section>
+<p>But the watch has a time limit. For accounts that turned scanning on from October 15, 2026, it is 7 days by default; for earlier ones, 14 or 90. If the image is running in an EKS or ECS cluster, the clock restarts, except for multi-architecture images.</p>
+<p class="nt warn"><b>Watch out:</b> Accounts that turned scanning on before May 16, 2024 count from the last pull, not from use: there, an image that is still running can end up unwatched. When the time runs out, its findings are closed.</p></section>
 <section class="st"><h3><span>Step 6 · Solution</span>Brake 3: nobody overwrites a tag</h3>
 <p>Turn on immutable tags in ECR. If someone pushes another image with the web:1.5 tag, ECR rejects it.</p>
 <p>And deploy by digest: web@sha256:7f3a… That way the cluster runs exactly what was tested.</p>

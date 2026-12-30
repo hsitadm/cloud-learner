@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detect and respond — Cloud Learner</title>
+<meta name="description" content="An attack through the pipeline looks like a normal deployment. Here you learn to notice the difference in time and what to do, in which order. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipedetectar/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipedetectar/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipedetectar/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Detect and respond">
+<meta property="og:description" content="An attack through the pipeline looks like a normal deployment. Here you learn to notice the difference in time and what to do, in which order.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipedetectar/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Detect and respond">
+<meta name="twitter:description" content="An attack through the pipeline looks like a normal deployment. Here you learn to notice the difference in time and what to do, in which order.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Detect and respond","description":"An attack through the pipeline looks like a normal deployment. Here you learn to notice the difference in time and what to do, in which order.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipedetectar/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Advanced","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipedetectar/" hreflang="es">Versión en español</a></p>
+<h1>Detect and respond</h1>
+<p class="lede">An attack through the pipeline looks like a normal deployment. Here you learn to notice the difference in time and what to do, in which order.</p>
+<p class="chips"><span>15 min</span><span>Advanced</span><span>13 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipedetectar-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Know what each side records</li><li>Get warned when an insecure role is born</li><li>Get warned when an insecure role is used</li><li>Compare an attack with and without alerts</li><li>Contain in the right order</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>The attack looks like a deployment</h3>
+<p>With Ana's account, the attacker uses the same connection, the same role and the same hours. In the logs it looks like any other Tuesday.</p>
+<p>Waiting for something to &quot;look odd&quot; does not work. You have to decide beforehand what should never happen, and get warned when it does.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>Three different views</h3>
+<p>The Azure DevOps audit log says who changed a connection or a check. CloudTrail says who assumed a role and what they did in AWS.</p>
+<p>GuardDuty does not wait for a rule of yours: it looks for unusual behavior in the account and, with EKS Protection, inside the clusters.</p>
+<p class="nt key"><b>Key idea:</b> None of them sees everything. The start is in Azure DevOps and the consequences in AWS: you need both sides.</p></section>
+<section class="st"><h3><span>Step 3 · Solution</span>First, turn the audit log on</h3>
+<p>The Azure DevOps audit log is off by default. You turn it on in the organization settings, and it is only available if the organization uses Microsoft Entra ID.</p>
+<p>It keeps 90 days and then deletes. Send a copy to your security tool with audit streaming: you can create alerts there too.</p>
+<p class="nt warn"><b>Watch out:</b> It records when someone disables a check (CheckConfiguration.Disabled). Its list of events has none for &quot;an approval was bypassed&quot;: you see that in the run.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>The entry is written down</h3>
+<p>Every time a pipeline gets into AWS, CloudTrail stores an AssumeRoleWithWebIdentity event. It says which identity the token carried, which role it asked for and from which address.</p>
+<p>That answers the first question of any incident: which connection did they use, and since when?</p>
+</section>
+<section class="st"><h3><span>Step 5 · Solution</span>Early alert 1: a role that is born insecure</h3>
+<p>Creating a role, changing its trust policy or giving it permissions leaves an event: CreateRole, UpdateAssumeRolePolicy, AttachRolePolicy. EventBridge receives it and calls a function that reviews the role.</p>
+<p>The function asks: does it trust Azure DevOps? is the sub missing? does it have an asterisk? is it an administrator? If something is wrong, it warns you. The attacker has not used it yet.</p>
+<p class="nt key"><b>Key idea:</b> IAM Access Analyzer helps you start: it lists the roles that trust someone outside, including an OIDC provider. But it flags well-scoped ones the same as open ones; looking at the sub is still your job.</p>
+<p class="nt warn"><b>Watch out:</b> IAM events reach EventBridge only in us-east-1, and you need an active trail. A rule in another Region never warns you, and gives no error either.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Early alert 2: someone uses an insecure role</h3>
+<p>Fixing every role takes weeks. Meanwhile, make a list of the insecure ones and get warned every time someone assumes one.</p>
+<p>The alert pays off twice. It detects an attack, and it shows you who depends on that role, which is what you need to know to close it.</p>
+<p class="nt warn"><b>Watch out:</b> These events come from STS and are recorded in the Region where the call was made. Put the rule in every Region you use.</p></section>
+<section class="st"><h3><span>Step 7 · Concept</span>Few alerts, and ones that matter</h3>
+<p>Choose what is almost never normal. A pipeline role creating users or keys. A disabled check. Many rejections in a row. An entry from a place never seen before.</p>
+<p>If an alert goes off every day, the team stops looking at it. Tune it or remove it.</p>
+<p class="nt key"><b>Key idea:</b> Every alert needs three things: who receives it, what they check and what they do. Without that it is noise.</p></section>
+<section class="st"><h3><span>Step 8 · Problem</span>Wrong: record everything and look at nothing</h3>
+<p>The shop has CloudTrail on and stores everything. There are no rules, and nobody is in charge of looking.</p>
+<p>They feel safe: &quot;we have the logs&quot;. Logs help you tell what happened, not stop it.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Attack</span>The first warning is the bill</h3>
+<p>The attacker gets in with the pipeline's role and creates an IAM user with its own key. It is all recorded, and nobody reads it.</p>
+<p>Weeks later a huge bill arrives. By then they no longer need the pipeline: they have their own way in.</p>
+</section>
+<section class="st"><h3><span>Step 10 · Solution</span>Right: a rule, a person and a plan</h3>
+<p>A rule warns if a pipeline role tries to create users or keys. The warning reaches whoever is on call, with the name of the role and the connection.</p>
+<p>The plan is written and tested. Nobody decides at three in the morning what gets closed first.</p>
+</section>
+<section class="st"><h3><span>Step 11 · Solution</span>The same attack, a different ending</h3>
+<p>The attacker tries to create their user. The ceiling from the previous lesson rejects it, and that rejection sets off the alert.</p>
+<p>Whoever is on call closes the connection and revokes the role's sessions. The attacker had no time to settle in.</p>
+<p class="nt key"><b>Key idea:</b> Preventing and detecting help each other: the rejection stops, and also warns.</p></section>
+<section class="st"><h3><span>Step 12 · Solution</span>Responding: the door first, then the keys</h3>
+<p>1. Disable the service connection. 2. Revoke the role's sessions. The other way round does not work: if the door is still open, the attacker asks for another key and walks back in.</p>
+<p>3. Look for what they left: users, keys, roles, images, workloads in the cluster. 4. Reopen only with the locks in place.</p>
+<p class="nt warn"><b>Watch out:</b> Revoking sessions does not affect any IAM users they created: their keys are long-lived. That is why step 3 is not optional.</p></section>
+<section class="st"><h3><span>Step 13 · Summary</span>Summary: from the warning to the close</h3>
+<p>Rehearse this plan once with a test role. Whatever fails in the rehearsal will not fail in the incident.</p>
+
+<table><thead><tr><th>Moment</th><th>What to have ready</th></tr></thead><tbody><tr><td>Before</td><td>Azure DevOps audit log on, and copied</td></tr><tr><td>Before</td><td>Alert for roles born insecure</td></tr><tr><td>During</td><td>Alert for insecure roles in use</td></tr><tr><td>During</td><td>Alert for access created by a pipeline</td></tr><tr><td>Contain</td><td>Close the connection, then revoke</td></tr><tr><td>After</td><td>Look for leftover users, keys and images</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipedetectar-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipepermisos/" rel="prev">Previous lesson: Permissions in AWS and EKS</a></nav>
+</main>
+</body>
+</html>
