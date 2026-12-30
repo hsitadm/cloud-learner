@@ -369,7 +369,7 @@ pipeviaje:{min:11,lvl:'beg',mod:10,steps:[
 ]},
 
 /* ---------- Pipelines 2: las piezas ---------- */
-pipepiezas:{min:13,lvl:'beg',mod:10,steps:[
+pipepiezas:{min:13,lvl:'beg',mod:11,steps:[
 {k:'contexto',s:()=>({e:[blk('ado',...at(-11,-14),'blue','Azure DevOps',{ic:'loop',s:2.3,h:36,b:[tl('ppBuildsDeploys')]}),blk('tk',...at(8,-14),'yellow',tl('ppSignedToken'),{ic:'key',s:1.9,h:30,b:['OIDC','ok']}),blk('aws',...at(27,-14),'orange','AWS',{ic:'cloud',s:2.3,h:36,b:[tl('ppRunsApps')]})],f:[['ado','tk',1],['tk','aws',1]]})},
 {k:'conceito',s:()=>({e:[blk('og',...at(-13,-14),'violet',tl('ppOrg'),{ic:'org',s:2,h:32,b:['mi-org']}),blk('pj',...at(5,-14),'blue',tl('ppProject'),{ic:'ou',s:2,h:32,b:[tl('ppShop')]}),RX.t('r1','up',tl('ppRepos'),'orange','log',[tl('ppCode')]),RX.t('r2','mid','pipelines','violet','loop',[tl('ppSteps')]),RX.t('r3','dn',tl('ppConns'),'yellow','link',[tl('ppIdentities')])],f:[['og','pj',1],['pj','r1',1],['pj','r2',1],['pj','r3',1]]})},
 {k:'conceito',s:()=>({e:[blk('dev',...at(-13,-14),'orange','Ana',{ic:'user',s:1.9,h:30}),blk('git',...at(5,-14),'orange',tl('ppRepo')+' web',{ic:'log',s:2.1,h:32}),RX.t('f1','up',tl('ppAppCode'),'blue','web',null),RX.t('f2','dn','azure-pipelines.yml','red','pol',[tl('ppRunsWhatItSays'),'bad'])],f:[['dev','git',1],['git','f1',1],['git','f2',1]]})},
@@ -387,7 +387,7 @@ pipepiezas:{min:13,lvl:'beg',mod:10,steps:[
 ]},
 
 /* ---------- Pipelines 3: la identidad (OIDC, token y rol) ---------- */
-pipetoken:{min:13,lvl:'int',mod:10,steps:[
+pipetoken:{min:13,lvl:'int',mod:11,steps:[
 {k:'contexto',s:()=>({e:[blk('ky',...at(-9,-14),'red',tl('ppAccessKey'),{ic:'key',s:2.1,h:32,b:[tl('ppNoExpiry'),'bad']}),RX.t('k1','up',tl('ppVars'),'yellow','log',[tl('ppACopy')]),RX.t('k2','mid',tl('ppLaptop'),'yellow','term',[tl('ppACopy')]),RX.t('k3','dn',tl('ppChat'),'red','web',[tl('ppWhoHasIt'),'bad'])],f:[['ky','k1',1],['ky','k2',1],['ky','k3',1]]})},
 {k:'conceito',s:()=>({e:[blk('ado',...at(-13,-14),'blue','Azure DevOps',{ic:'loop',s:2.2,h:34,b:[tl('ppIssues')]}),blk('tk',...at(5,-14),'yellow',tl('ppSignedToken'),{ic:'key',s:2.1,h:32,b:[tl('ppShortLife'),'ok']}),blk('sts',...at(25,-14),'violet','AWS STS',{ic:'shield',s:2.2,h:34,b:[tl('ppChecks')]})],f:[['ado','tk',1],['tk','sts',1]]})},
 {k:'conceito',s:()=>({e:[blk('tk',...at(-5,-14),'yellow','token',{ic:'key',s:2.2,h:34,b:[tl('ppSigned'),'ok']}),RX.t('c1','up','iss','blue','globe',[tl('ppWhoSigned')]),RX.t('c2','mid','aud','violet','web',[tl('ppForWhat')]),RX.t('c3','dn','sub','green','user',[tl('ppWhichConn'),'ok'])],f:[['tk','c1',1],['tk','c2',1],['tk','c3',1]]})},
@@ -407,7 +407,7 @@ pipetoken:{min:13,lvl:'int',mod:10,steps:[
 
 
 /* ---------- Pipelines 4: cómo atacan un pipeline ---------- */
-pipeataques:{min:14,lvl:'int',mod:10,steps:[
+pipeataques:{min:14,lvl:'int',mod:12,steps:[
 {k:'contexto',s:()=>({e:[blk('d1',...at(-11,-28),'red',tl('ppStolen'),{ic:'user',s:1.9,h:28,b:['1','bad']}),blk('d2',...at(-11,-14),'red',tl('ppPoisoned'),{ic:'pol',s:1.9,h:28,b:['2','bad']}),blk('d3',...at(-11,0),'red',tl('ppDep'),{ic:'box',s:1.9,h:28,b:['3','bad']}),blk('pl',...at(5,-14),'violet','pipeline',{ic:'loop',s:2.1,h:32}),blk('cx',...at(19,-14),'red',tl('ppConn'),{ic:'link',s:2,h:30,b:['4 · '+tl('ppOpen'),'bad']}),blk('aws',...at(32,-14),'orange','AWS',{ic:'cloud',s:2.1,h:32}),blk('ky',...at(19,2),'red',tl('ppLeakedKey'),{ic:'key',s:1.9,h:28,b:['5','bad']})],f:[['d1','pl',1,'atk'],['d2','pl',1,'atk'],['d3','pl',1,'atk'],['pl','cx',1,'atk'],['cx','aws',1,'atk'],['ky','aws',1,'atk']]})},
 {k:'conceito',s:()=>({e:[blk('pl',...at(-7,-14),'violet','pipeline',{ic:'loop',s:2.2,h:34,b:[tl('ppRunning')]}),RX.t('w1','up',tl('ppCreds'),'yellow','key',[tl('ppIntoAws')]),RX.t('w2','mid',tl('ppSecrets'),'yellow','lock',[tl('ppVars')]),RX.t('w3','dn',tl('ppImage'),'blue','box',[tl('ppWhatShips')])],f:[['pl','w1',1],['pl','w2',1],['pl','w3',1]]})},
 {k:'ataque',s:()=>({e:[blk('dev',...at(-13,-14),'red','Ana',{ic:'user',s:2,h:30,b:[tl('ppStolen'),'bad']}),blk('mn',...at(5,-25),'green','main',{ic:'lock',s:2,h:30,b:[tl('ppProtected'),'ok']}),blk('br',...at(5,-3),'red',tl('ppNewBranch'),{ic:'log',s:2,h:30,b:[tl('ppNoReview'),'bad']}),blk('pl',...at(24,-3),'red','pipeline',{ic:'loop',s:2.1,h:32,b:[tl('ppStarts'),'bad']})],f:[['dev','mn',1,'bad'],['dev','br',1,'atk'],['br','pl',1,'atk']]})},
@@ -428,7 +428,7 @@ pipeataques:{min:14,lvl:'int',mod:10,steps:[
 ]},
 
 /* ---------- Pipelines 6: cerrar la puerta en Azure DevOps ---------- */
-pipecierre:{min:14,lvl:'int',mod:10,steps:[
+pipecierre:{min:14,lvl:'int',mod:13,steps:[
 {k:'contexto',s:()=>({e:[blk('pl',...at(-9,-14),'violet','pipeline',{ic:'loop',s:2.2,h:34,b:[tl('peMessenger')]}),blk('cx',...at(9,-14),'yellow',tl('ppConn'),{ic:'link',s:2.4,h:38,b:['aws-web-prod']}),blk('aws',...at(27,-14),'orange','AWS',{ic:'cloud',s:2.2,h:34,b:[tl('ppProd')]})],f:[['pl','cx',1],['cx','aws',1]]})},
 {k:'conceito',s:()=>({e:[blk('dev',...at(-13,-14),'orange','Ana',{ic:'user',s:2,h:30}),blk('ym',...at(9,-25),'yellow','YAML',{ic:'pol',s:2.2,h:34,b:[tl('pcCanEdit'),'bad']}),blk('lk',...at(9,-3),'green',tl('pcChecks'),{ic:'lock',s:2.2,h:34,b:[tl('pcOutsideYaml'),'ok']}),blk('cx',...at(29,-3),'yellow',tl('ppConn'),{ic:'link',s:2.1,h:32})],f:[['dev','ym',1],['dev','lk',1,'bad'],['lk','cx',1]]})},
 {k:'solucao',s:()=>({e:[blk('p1',...at(-11,-25),'violet','pipeline web',{ic:'loop',s:2,h:30,b:[tl('pcOnList'),'ok']}),blk('p2',...at(-11,-3),'grey','pipeline demo',{ic:'loop',s:2,h:30,b:[tl('pcNotOnList')]}),blk('lk',...at(9,-14),'green',tl('pcLock')+' 1',{ic:'lock',s:2.2,h:34,b:[tl('pcWhichPipe'),'ok']}),blk('cx',...at(27,-14),'yellow',tl('ppConn'),{ic:'link',s:2.1,h:32})],f:[['p1','lk',1],['p2','lk',1,'bad'],['lk','cx',1]]})},
@@ -450,7 +450,7 @@ pipecierre:{min:14,lvl:'int',mod:10,steps:[
 ]},
 
 /* ---------- Pipelines 7: una imagen confiable ---------- */
-pipeimagen:{min:14,lvl:'int',mod:10,steps:[
+pipeimagen:{min:14,lvl:'int',mod:13,steps:[
 {k:'contexto',s:()=>({e:[blk('im',...at(-7,-14),'blue',tl('ppImage'),{ic:'box',s:2.4,h:38,b:['web:1.5']}),RX.t('l1','up',tl('ppAppCode'),'orange','web',[tl('piYours'),'ok']),RX.t('l2','mid',tl('piDeps'),'yellow','box',[tl('piOthers')]),RX.t('l3','dn',tl('piBase'),'yellow','srv',[tl('piOthers')])],f:[['im','l1',1],['im','l2',1],['im','l3',1]]})},
 {k:'conceito',s:()=>({e:[blk('tg',...at(-9,-14),'yellow','web:1.5',{ic:'pol',s:2.3,h:36,b:[tl('piTag')]}),blk('d1',...at(17,-25),'blue',tl('piMonday'),{ic:'box',s:2.3,h:36,b:['sha256:7f3a…']}),blk('d2',...at(17,-3),'violet',tl('piTuesday'),{ic:'box',s:2.3,h:36,b:['sha256:c91e…']})],f:[['tg','d2',1]],l:[['tg','d1','d']]})},
 {k:'solucao',s:()=>({e:[blk('np',...at(-15,-14),'grey','npmjs.com',{ic:'globe',s:2,h:30,b:[tl('piPublic')]}),blk('fd',...at(0,-14),'green',tl('piFeed'),{ic:'db',s:2.1,h:32,b:[tl('piKeepsCopy'),'ok']}),blk('lk',...at(15,-14),'green','package-lock.json',{ic:'lock',s:2.1,h:32,b:[tl('piExact'),'ok']}),blk('pl',...at(31,-14),'violet','pipeline',{ic:'loop',s:2.1,h:32,b:['npm ci']})],f:[['np','fd',1],['fd','lk',1],['lk','pl',1]]})},
@@ -472,7 +472,7 @@ pipeimagen:{min:14,lvl:'int',mod:10,steps:[
 ]},
 
 /* ---------- Pipelines 8: permisos en AWS y EKS ---------- */
-pipepermisos:{min:15,lvl:'adv',mod:10,steps:[
+pipepermisos:{min:15,lvl:'adv',mod:13,steps:[
 {k:'contexto',s:()=>({e:[blk('pl',...at(-11,-14),'red','pipeline',{ic:'loop',s:2.2,h:34,b:[tl('pmInside'),'bad']}),blk('rl',...at(7,-14),'yellow',tl('ppRole'),{ic:'key',s:2.3,h:36,b:[tl('peWhichDoors')]}),blk('aws',...at(27,-14),'grey','AWS',{ic:'cloud',s:2.3,h:36,b:[tl('pmHowMuch'),'bad']})],f:[['pl','rl',1,'atk']],l:[['rl','aws','d']]})},
 {k:'solucao',s:()=>({e:[blk('p1',...at(-13,-25),LANE[1],tl('pmBuildJob'),{ic:'loop',s:2.1,h:32}),blk('p2',...at(-13,-3),LANE[0],tl('pmDeployJob'),{ic:'loop',s:2.1,h:32}),blk('k1',...at(6,-25),LANE[1],tl('ppRole')+' 1',{ic:'key',s:2.1,h:32,b:[tl('peOnly')+' ECR','ok']}),blk('k2',...at(6,-3),LANE[0],tl('ppRole')+' 2',{ic:'key',s:2.1,h:32,b:[tl('peOnly')+' EKS','ok']}),blk('o1',...at(26,-25),LANE[1],'Amazon ECR',{ic:'db',s:2.1,h:32}),blk('o2',...at(26,-3),LANE[0],'Amazon EKS',{ic:'srv',s:2.1,h:32})],f:[1,2].flatMap(i=>[['p'+i,'k'+i,1,'',LANE[2-i]],['k'+i,'o'+i,1,'',LANE[2-i]]])})},
 {k:'solucao',s:()=>({e:[blk('rl',...at(-7,-14),LANE[1],tl('pmBuildRole'),{ic:'key',s:2.2,h:34,b:['ecr:PutImage']}),RX.t('r1','up',tl('ppRepo')+' web',LANE[1],'db',[tl('pmCanPush'),'ok']),RX.t('r2','mid',tl('ppRepo')+' '+tl('ppPay'),'grey','db',[tl('pmNoPermission')]),RX.t('r3','dn','login ECR',LANE[1],'key',['Resource: *'])],f:[['rl','r1',1,'',LANE[1]],['rl','r2',1,'bad'],['rl','r3',1,'',LANE[1]]]})},
@@ -493,7 +493,7 @@ pipepermisos:{min:15,lvl:'adv',mod:10,steps:[
 ]},
 
 /* ---------- Pipelines 9: detectar y responder ---------- */
-pipedetectar:{min:15,lvl:'adv',mod:10,steps:[
+pipedetectar:{min:15,lvl:'adv',mod:14,steps:[
 {k:'contexto',s:()=>({e:[blk('n',...at(-11,-25),'blue',tl('pdNormal'),{ic:'loop',s:2.2,h:34,b:['Ana']}),blk('a',...at(-11,-3),'red',tl('attacker'),{ic:'loop',s:2.2,h:34,b:[tl('ppStolen'),'bad']}),blk('ct',...at(9,-14),'grey','AWS',{ic:'cloud',s:2.3,h:36,b:['aws-web-prod']}),blk('q',...at(27,-14),'grey',tl('pdSameRecord'),{ic:'log',s:2.2,h:34,b:[tl('pdWhich'),'bad']})],f:[['n','ct',1],['a','ct',1,'atk'],['ct','q',1]]})},
 {k:'conceito',s:()=>({e:[blk('at',...at(-9,-14),'violet','pipeline',{ic:'loop',s:2.2,h:34}),RX.t('c1','up',tl('pdAdoAudit'),'blue','log',[tl('pdWhoChanged')]),RX.t('c2','mid','CloudTrail','yellow','log',[tl('pdWhoEntered')]),RX.t('c3','dn','GuardDuty','green','shield',[tl('pdUnusual')])],f:[['at','c1',1],['at','c2',1],['at','c3',1]]})},
 {k:'solucao',s:()=>({e:[blk('ev',...at(-13,-14),'violet',tl('pcDisabled'),{ic:'lock',s:2.1,h:32,b:['CheckConfiguration.Disabled','bad']}),blk('au',...at(4,-14),'blue',tl('pdAdoAudit'),{ic:'log',s:2.2,h:34,b:[tl('pdTurnOn'),'ok']}),blk('d',...at(24,-25),'grey',tl('pd90'),{ic:'cal',s:2.1,h:32,b:[tl('pdDeleted'),'bad']}),blk('st',...at(24,-3),'green',tl('pdStream'),{ic:'db',s:2.1,h:32,b:[tl('pdKept'),'ok']})],f:[['ev','au',1],['au','st',1]],l:[['au','d','d']]})},
@@ -513,7 +513,7 @@ pipedetectar:{min:15,lvl:'adv',mod:10,steps:[
 {k:'resumo',s:()=>({e:[blk('p',...at(-15,-14),'violet',tl('pdBefore'),{ic:'key',s:2.2,h:34,b:[tl('pdRoleChanges')]}),blk('d',...at(1,-14),'green',tl('pdDuring'),{ic:'web',s:2.2,h:34,b:[tl('pdAlert')]}),blk('c',...at(17,-14),'green',tl('pdContain'),{ic:'lock',s:2.2,h:34,b:[tl('pdDoorFirst'),'ok']}),blk('l',...at(33,-14),'blue',tl('pdAfter'),{ic:'shield',s:2.2,h:34,b:[tl('pdHunt'),'ok']})],f:[['p','d',1],['d','c',1],['c','l',1]]})}
 ]},
 
-pipecaso:{min:15,lvl:'adv',mod:10,steps:[
+pipecaso:{min:15,lvl:'adv',mod:15,steps:[
 /* Un solo mapa para toda la lección (mismos ids): v = avisos, k = candados, s = una conexión y un rol por aplicación, g = clúster que verifica; a = ataque: 'r' rama, 'd' dependencia. El ataque siempre entra por la tienda (carril 0). */
 ...(()=>{const Y=[-28,-14,0],N=()=>[tl('ppShop'),tl('ppPay'),tl('ppRep')],
  M=({v,k,s,g,a})=>{const st=a==='r'&&k,pass=a&&!st,hit=i=>pass&&(!s||!i),bg=(x,y)=>x?[tl(x),y]:null,
@@ -602,4 +602,4 @@ casos:{min:14,lvl:'adv',mod:9,steps:[
 };};
 window.LESSON_ORDER=['nube','org','scp','rcp','recetas','politicascodigo','declarativas','backupia','controltower','identidad','delegado','perimetro','segcentral','operativas','ous','cuentas','observabilidad','red','iamataques','iamsesiones','iamminimo','costos','detectivos','casos','pipeedificio','pipeviaje','pipepiezas','pipetoken','pipeataques','pipecierre','pipeimagen','pipepermisos','pipedetectar','pipecaso'];
 /* Módulos (pestañas del sitio). mods: índices de TXT.*.mods; name, tab y ref: claves de ui; ref usa la fecha de data/meta.js. */
-window.COURSES=[{id:'gobierno',name:'course',tab:'tabLearn',ref:'refVer',mods:[0,1,2,3,4,5,6,7,8,9]},{id:'pipelines',name:'coursePipe',tab:'tabPipe',ref:'refVerPipe',mods:[10]}];
+window.COURSES=[{id:'gobierno',name:'course',tab:'tabLearn',ref:'refVer',mods:[0,1,2,3,4,5,6,7,8,9]},{id:'pipelines',name:'coursePipe',tab:'tabPipe',ref:'refVerPipe',mods:[10,11,12,13,14,15]}];

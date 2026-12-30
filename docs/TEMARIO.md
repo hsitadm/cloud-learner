@@ -110,18 +110,18 @@ De Azure DevOps a AWS, desde cero. Verificado contra la documentación oficial d
 
 Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ataque**. Las piezas son las mismas y se reacomodan, así se ve qué cambió y hasta dónde llega el ataque en cada caso.
 
-| # | Lección | Estado | Qué enseña |
-|---|---|---|---|
-| 1 | `pipeedificio` El edificio y el mensajero | ✅ | La idea completa con una analogía: pase, recepción, llave temporal, llave maestra vs. una llave por oficina, y la tabla de equivalencias |
-| 2 | `pipeviaje` El viaje de un cambio | ✅ | Desplegar a mano, qué es un pipeline, rama, pull request y main, construir y probar, una sola imagen, aprobación antes de producción |
-| 3 | `pipepiezas` Las piezas: Azure DevOps y AWS | ✅ | Organización y proyecto, el YAML, agentes, service connection, trust policy y permissions policy, ECR y EKS, un carril por aplicación |
-| 4 | `pipetoken` La identidad: OIDC, token y rol | ✅ | Llave permanente vs. token, `iss`, `aud` y `sub`, proveedor OIDC, duración de las credenciales, `StringEquals` vs. `StringLike`, comodines, por qué el cambio de emisor de 2027 no afecta a AWS |
-| 5 | `pipeataques` Cómo atacan un pipeline | ✅ | Cuenta robada, pipeline envenenado, dependencia maliciosa, conexión abierta, llave filtrada |
-| 6 | `pipecierre` Cerrar la puerta en Azure DevOps | ✅ | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
-| 7 | `pipeimagen` Una imagen confiable | ✅ | Dependencias, escaneo, digest y firmas |
-| 8 | `pipepermisos` Permisos en AWS y EKS | ✅ | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
-| 9 | `pipedetectar` Detectar y responder | ✅ | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
-| 10 | `pipecaso` El caso completo | ✅ | Del pipeline inseguro al seguro en un solo mapa: ver, cerrar, separar y verificar, con los ataques repetidos después de cada capa, y cómo retirar un rol amplio sin detener despliegues |
+| # | Sección | Lección | Estado | Qué enseña |
+|---|---|---|---|---|
+| 1 | 01. Antes de empezar | `pipeedificio` El edificio y el mensajero | ✅ | La idea completa con una analogía: pase, recepción, llave temporal, llave maestra vs. una llave por oficina, y la tabla de equivalencias |
+| 2 | 01. Antes de empezar | `pipeviaje` El viaje de un cambio | ✅ | Desplegar a mano, qué es un pipeline, rama, pull request y main, construir y probar, una sola imagen, aprobación antes de producción |
+| 3 | 02. Piezas e identidad | `pipepiezas` Las piezas: Azure DevOps y AWS | ✅ | Organización y proyecto, el YAML, agentes, service connection, trust policy y permissions policy, ECR y EKS, un carril por aplicación |
+| 4 | 02. Piezas e identidad | `pipetoken` La identidad: OIDC, token y rol | ✅ | Llave permanente vs. token, `iss`, `aud` y `sub`, proveedor OIDC, duración de las credenciales, `StringEquals` vs. `StringLike`, comodines, por qué el cambio de emisor de 2027 no afecta a AWS |
+| 5 | 03. Los ataques | `pipeataques` Cómo atacan un pipeline | ✅ | Cuenta robada, pipeline envenenado, dependencia maliciosa, conexión abierta, llave filtrada |
+| 6 | 04. Proteger cada capa | `pipecierre` Cerrar la puerta en Azure DevOps | ✅ | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
+| 7 | 04. Proteger cada capa | `pipeimagen` Una imagen confiable | ✅ | Dependencias, escaneo, digest y firmas |
+| 8 | 04. Proteger cada capa | `pipepermisos` Permisos en AWS y EKS | ✅ | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
+| 9 | 05. Vigilar y reaccionar | `pipedetectar` Detectar y responder | ✅ | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
+| 10 | 06. Todo junto | `pipecaso` El caso completo | ✅ | Del pipeline inseguro al seguro en un solo mapa: ver, cerrar, separar y verificar, con los ataques repetidos después de cada capa, y cómo retirar un rol amplio sin detener despliegues |
 
 **Cambio del 01/07/2027, resuelto:** ese día Microsoft retira el emisor `vstoken.dev.azure.com` para las conexiones hacia Azure. AWS [confirmó con Microsoft](https://github.com/aws/aws-toolkit-azure-devops/issues/614) que las conexiones hacia AWS no cambian. La lección 4 lo explica en su paso 11, y el motor semanal vigila las dos páginas (`ado-issuer-retirement`, `aws-toolkit-issuer`).
 

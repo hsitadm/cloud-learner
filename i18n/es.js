@@ -657,7 +657,7 @@ window.TXT.es.les.politicascodigo.quiz=[
 {q:'Un usuario recibe "with an explicit deny in a service control policy". ¿Qué significa?',o:['Le falta un Allow en IAM','Una SCP tiene un Deny que aplica a esa acción','La cuenta está suspendida','El servicio no existe en esa región'],ok:1,e:'El mensaje indica un Deny explícito en una SCP; si está disponible, incluye el ARN de la política.'}];
 
 /* ========== Módulo: Pipelines seguros ========== */
-window.TXT.es.mods[10]='Empezar desde cero';
+window.TXT.es.mods.push('Antes de empezar','Piezas e identidad','Los ataques','Proteger cada capa','Vigilar y reaccionar','Todo junto');
 Object.assign(window.TXT.es.les,{
 pipeviaje:{t:'El viaje de un cambio',lede:'Qué pasa desde que alguien corrige un error hasta que los clientes lo ven, y qué controles tiene que cruzar por el camino.',
 ml:['Quién despliega','Controles','Alcance del ataque','Resultado'],
