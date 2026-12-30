@@ -1019,7 +1019,8 @@
           "type": "page",
           "url": "https://docs.aws.amazon.com/eks/latest/userguide/access-policies.html",
           "lessons": [
-            "pipepiezas"
+            "pipepiezas",
+            "pipepermisos"
           ]
         },
         {
@@ -1174,6 +1175,70 @@
           "url": "https://learn.microsoft.com/en-us/azure/devops/artifacts/concepts/upstream-sources?view=azure-devops",
           "lessons": [
             "pipeimagen"
+          ]
+        },
+        {
+          "id": "eks-access-policy-permissions",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/access-policy-permissions.html",
+          "lessons": [
+            "pipepermisos"
+          ]
+        },
+        {
+          "id": "eks-access-entries",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html",
+          "lessons": [
+            "pipepermisos"
+          ]
+        },
+        {
+          "id": "eks-kubeconfig",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html",
+          "lessons": [
+            "pipepermisos"
+          ]
+        },
+        {
+          "id": "eks-rbac-hardening",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/rbac-hardening.html",
+          "lessons": [
+            "pipepermisos"
+          ]
+        },
+        {
+          "id": "eks-bp-tenant-isolation",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eks/latest/best-practices/tenant-isolation.html",
+          "lessons": [
+            "pipepermisos"
+          ]
+        },
+        {
+          "id": "ecr-push-iam",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-push-iam.html",
+          "lessons": [
+            "pipepermisos"
+          ]
+        },
+        {
+          "id": "orgs-scps-pipelines",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "lessons": [
+            "pipepermisos"
+          ]
+        },
+        {
+          "id": "k8s-secrets",
+          "type": "page",
+          "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+          "lessons": [
+            "pipepermisos"
           ]
         }
       ]

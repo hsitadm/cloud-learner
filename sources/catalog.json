@@ -236,7 +236,8 @@
       },
       "PIPELINE_AWS_EKS": {
         "name": "One role per application and environment, namespace access and guardrail SCP",
-        "status": "planned"
+        "status": "covered",
+        "lesson": "pipepermisos"
       },
       "PIPELINE_DETECTION": {
         "name": "Early alerts for insecure roles and incident response",
