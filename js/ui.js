@@ -4,7 +4,14 @@
    que precisam ser carregados nesta ordem: geometry → content → renderer → ui. */
 /* ---------- UI ---------- */
 
-function refLine(){const r=window.K8S_REF;if(!r)return'';const d=new Date(r.checked+'T12:00:00').toLocaleDateString(LANG==='es'?'es':'en-US',{day:'numeric',month:'short',year:'numeric'});return`<p class="refv">${esc(U_('refVer').replace('{v}',r.version).replace('{d}',d))} <a href="${r.source}" target="_blank" rel="noopener">${esc(U_('refSrc'))}</a></p><p class="refv exp">${esc(U_('expNote'))}</p>`}
+/* ---------- Módulos (pestañas): cada uno tiene su menú, su numeración y su progreso ----------
+   window.COURSES (data/scenes.js) dice qué secciones (`mod`) forman cada módulo; CRS es el que está abierto.
+   Las lecciones de un módulo van seguidas en LESSON_ORDER (lo verifica tests/unit/courses.test.mjs). */
+const COURSES=window.COURSES,crsOf=mi=>COURSES.find(c=>c.mods.includes(mi)),modNo=mi=>String(crsOf(mi).mods.indexOf(mi)+1).padStart(2,'0');
+let CRS=COURSES[0];const LASTL={}; // última posición abierta en cada módulo
+const crsLes=()=>L.filter(l=>CRS.mods.includes(l.mod)),crsDone=()=>crsLes().filter(l=>DONE.has(l.id)).length;
+const crsEnds=()=>{const ls=crsLes();return[L.indexOf(ls[0]),L.indexOf(ls[ls.length-1])]};
+function refLine(){const r=(window.K8S_REF||{})[CRS.id];if(!r)return'';const d=new Date(r.checked+'T12:00:00').toLocaleDateString(LANG==='es'?'es':'en-US',{day:'numeric',month:'short',year:'numeric'});return`<p class="refv">${esc(U_(CRS.ref).replace('{d}',d))} <a href="${r.source}" target="_blank" rel="noopener">${esc(U_('refSrc'))}</a></p><p class="refv exp">${esc(U_('expNote'))}</p>`}
 /** Recolhe/mostra o menu lateral em telas largas (≥ 1280 px); a escolha fica salva (k8s-side).
     Fechar: alça com seta na borda direita do menu (#sideH). Abrir: botão ☰ do topo (#menu). */
 const WIDE=()=>matchMedia('(min-width:1280px)').matches;
@@ -22,27 +29,27 @@ let DONE=new Set();try{DONE=new Set(JSON.parse(localStorage.getItem('cl-done')||
 const openMods=new Set();
 const FOLD=c=>`<svg class="fold" viewBox="0 0 20 16"><path d="M1.5 3.2c0-.9.7-1.7 1.7-1.7h4.4l1.8 2h7.4c.9 0 1.7.7 1.7 1.7v8c0 .9-.8 1.7-1.7 1.7H3.2c-1 0-1.7-.8-1.7-1.7Z" fill="${c}" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 const DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4"/></svg>',DOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>';
-const buildSide=()=>{const li0=cur?cur[0]:-1,mods=TX().mods,cnt=mi=>{const ls=L.filter(l=>l.mod===mi);return[ls.filter(l=>DONE.has(l.id)).length,ls.length]};
+const buildSide=()=>{const li0=cur?cur[0]:-1,mods=CRS.mods,name=mi=>TX().mods[mi],tot=crsLes().length,dn=crsDone(),cnt=mi=>{const ls=L.filter(l=>l.mod===mi);return[ls.filter(l=>DONE.has(l.id)).length,ls.length]};
  if(cur)openMods.add(L[cur[0]].mod);
- side.innerHTML=`<div class="th">${FOLD('var(--ink)')}${U_('course')}<span>${L.length} ${U_('lessons')}</span></div>`+mods.map((m,mi)=>{const[d,t]=cnt(mi);return`<details data-m="${mi}" ${openMods.has(mi)?'open':''}><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>${FOLD(FOLDC[mi%6])}${String(mi+1).padStart(2,'0')}. ${esc(m)}<span>${d}/${t}</span></summary><div class="lsl">${L.map((l,li)=>l.mod===mi?`<button class="les ${li===li0?'on':''} ${DONE.has(l.id)?'done':''}" type="button" data-i="${li}" ${li===li0?'aria-current="page"':''}>${DONE.has(l.id)?DOCK:DOC}<span>${esc(l.title)}</span></button>`:'').join('')}</div></details>`}).join('')+
- `<div class="card progc"><div class="ph">${U_('progress')}<span>${DONE.size} / ${L.length}</span></div><div class="pbar"><i style="width:${DONE.size/L.length*100}%"></i></div><ul>${mods.map((m,mi)=>{const[d,t]=cnt(mi);return`<li><b style="--p:${d/t*100}%"></b><em class="pl">${esc(m)}</em><span>${d}/${t}</span></li>`}).join('')}</ul></div>`+refLine()+`<div class="sidecred">${document.querySelector('.bar .credit').outerHTML}</div>`;
+ side.innerHTML=`<div class="th">${FOLD('var(--ink)')}${U_(CRS.name)}<span>${tot} ${U_('lessons')}</span></div>`+mods.map(mi=>{const m=name(mi);const[d,t]=cnt(mi);return`<details data-m="${mi}" ${openMods.has(mi)?'open':''}><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>${FOLD(FOLDC[mi%6])}${modNo(mi)}. ${esc(m)}<span>${d}/${t}</span></summary><div class="lsl">${L.map((l,li)=>l.mod===mi?`<button class="les ${li===li0?'on':''} ${DONE.has(l.id)?'done':''}" type="button" data-i="${li}" ${li===li0?'aria-current="page"':''}>${DONE.has(l.id)?DOCK:DOC}<span>${esc(l.title)}</span></button>`:'').join('')}</div></details>`}).join('')+
+ `<div class="card progc"><div class="ph">${U_('progress')}<span>${dn} / ${tot}</span></div><div class="pbar"><i style="width:${dn/tot*100}%"></i></div><ul>${mods.map(mi=>{const m=name(mi),[d,t]=cnt(mi);return`<li><b style="--p:${d/t*100}%"></b><em class="pl">${esc(m)}</em><span>${d}/${t}</span></li>`}).join('')}</ul></div>`+refLine()+`<div class="sidecred">${document.querySelector('.bar .credit').outerHTML}</div>`;
  side.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const m=+d.dataset.m;d.open?openMods.add(m):openMods.delete(m)}));buildRail(mods,cnt,li0)};
 /* ---------- Menu recolhido: coluna de ícones + submenu por módulo ---------- */
 const FOLDC=['#7fb0ea','#8cc97a','#f0a868','#e58a7f','#ab95e2','#e3c25a'];
 let FLY=-1;
 function buildRail(mods,cnt,li0){
- const r=$('#rail');if(!r)return;const curMod=li0>=0?L[li0].mod:-1,R=2*Math.PI*15,pd=DONE.size/L.length;
+ const r=$('#rail');if(!r)return;const curMod=li0>=0?L[li0].mod:-1,R=2*Math.PI*15,tot=crsLes().length,dn=crsDone(),pd=dn/tot;
  r.setAttribute('aria-label',U_('sideShow'));
  r.innerHTML=`<button type="button" class="rb top" id="railOpen" data-tip="${esc(U_('sideShow'))} ( [ )" aria-label="${esc(U_('sideShow'))}" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 5 5-5 5M13 7l5 5-5 5"/></svg></button><hr>`+
-  mods.map((m,mi)=>{const[d,t]=cnt(mi),tip=`${String(mi+1).padStart(2,'0')}. ${m} · ${d}/${t}`;return`<button type="button" class="rb${mi===curMod?' cur':''}${mi===FLY?' open':''}" data-m="${mi}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" aria-haspopup="true" aria-expanded="${mi===FLY}">${FOLD(FOLDC[mi%6])}<small>${String(mi+1).padStart(2,'0')}</small>${d===t?'<i class="ok" aria-hidden="true">✓</i>':d?`<i aria-hidden="true">${d}/${t}</i>`:''}</button>`}).join('')+
-  `<hr><div class="ring" data-tip="${esc(U_('railProg').replace('{d}',DONE.size).replace('{t}',L.length))}" tabindex="0" role="img" aria-label="${esc(U_('railProg').replace('{d}',DONE.size).replace('{t}',L.length))}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--green3)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pd*R).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 18 18)"/></svg><b>${DONE.size}/${L.length}</b></div>`;
+  mods.map(mi=>{const m=TX().mods[mi],[d,t]=cnt(mi),tip=`${modNo(mi)}. ${m} · ${d}/${t}`;return`<button type="button" class="rb${mi===curMod?' cur':''}${mi===FLY?' open':''}" data-m="${mi}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" aria-haspopup="true" aria-expanded="${mi===FLY}">${FOLD(FOLDC[mi%6])}<small>${modNo(mi)}</small>${d===t?'<i class="ok" aria-hidden="true">✓</i>':d?`<i aria-hidden="true">${d}/${t}</i>`:''}</button>`}).join('')+
+  `<hr><div class="ring" data-tip="${esc(U_('railProg').replace('{d}',dn).replace('{t}',tot))}" tabindex="0" role="img" aria-label="${esc(U_('railProg').replace('{d}',dn).replace('{t}',tot))}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--green3)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pd*R).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 18 18)"/></svg><b>${dn}/${tot}</b></div>`;
  if(FLY>=0){$('#fly').setAttribute('data-instant','');openFly(FLY,false)}
  sideLabels();
 }
 function openFly(mi,focus=true){
  const f=$('#fly'),b=$(`#rail .rb[data-m="${mi}"]`);if(!f||!b)return;FLY=mi;
  const li0=cur?cur[0]:-1,ls=L.map((l,li)=>[l,li]).filter(([l])=>l.mod===mi),d=ls.filter(([l])=>DONE.has(l.id)).length;
- f.innerHTML=`<div class="fh">${FOLD(FOLDC[mi%6])}<b>${String(mi+1).padStart(2,'0')}. ${esc(TX().mods[mi])}</b><span>${d}/${ls.length}</span></div><div class="fl" role="menu">`+
+ f.innerHTML=`<div class="fh">${FOLD(FOLDC[mi%6])}<b>${modNo(mi)}. ${esc(TX().mods[mi])}</b><span>${d}/${ls.length}</span></div><div class="fl" role="menu">`+
   ls.map(([l,li])=>`<button type="button" role="menuitem" class="les ${li===li0?'on':''} ${DONE.has(l.id)?'done':''}" data-i="${li}" ${li===li0?'aria-current="page"':''}>${DONE.has(l.id)?DOCK:DOC}<span>${esc(l.title)}</span></button>`).join('')+
   `</div><div class="ff"><span>${esc(U_('flyEsc'))}</span><button type="button" class="lk" data-full="${mi}">${esc(U_('flyAll'))}</button></div>`;
  f.hidden=false;
@@ -72,16 +79,16 @@ const MI={u:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2
 const micon=l=>{l=l.toLowerCase();const k=l.includes('usu')?'u':l.includes('req')?'r':l.includes('cpu')?'c':l.includes('erro')||l.includes('fora')?'e':l.includes('node')||l.includes('servid')?'s':l.includes('pod')||l.includes('contain')||l.includes('endpoint')||l.includes('pront')||l.includes('desej')?'p':l.includes('vers')||l.includes('ip')?'v':l.includes('disp')?'t':'o';return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${MI[k]}</svg>`};
 function parse(){const m=/^#([a-z]+)-(\d+)$/.exec(location.hash);let li=0,si=0;if(m){const k=L.findIndex(l=>l.id===m[1]);if(k>=0){li=k;si=Math.min(Math.max(+m[2]-1,0),L[k].steps.length-1)}}return[li,si]}
 let PEND=null; // posição pedida por go() antes do hashchange chegar (teclas rápidas)
-const go=(li,si)=>{PEND=[li,si];location.hash=window._lastLesson=`${L[li].id}-${si+1}`};
+const go=(li,si)=>{PEND=[li,si];location.hash=`${L[li].id}-${si+1}`};
 let VIEW='learn';
-function setView(v){if(v!=='sim'&&window.SIMUI&&SIMUI.active)SIMUI.close();VIEW=v;document.querySelectorAll('#tabs button').forEach(b=>{b.querySelector('span').textContent=U_(b.dataset.v==='sim'?'tabSim':'tabLearn');b.setAttribute('aria-current',b.dataset.v===v||(v==='learn'&&b.dataset.v==='learn')?'page':'false')})}
+function setView(v){if(v!=='sim'&&window.SIMUI&&SIMUI.active)SIMUI.close();VIEW=v;document.querySelectorAll('#tabs button').forEach(b=>{const c=COURSES.find(x=>x.id===b.dataset.v);b.querySelector('span').textContent=U_(c?c.tab:'tabSim');b.setAttribute('aria-current',(c?v==='learn'&&c===CRS:b.dataset.v===v)?'page':'false')})}
 /** Simulador de evaluación: se carga bajo demanda la primera vez que se abre. */
-function openSim(id){setView('sim');cur=null;buildSide();window.K8S_load(['data/sim.js','js/sim/engine.js','js/sim/merge.js','js/sim/designer.js','js/sim/reviewer.js','js/sim/ui.js'],()=>{if(VIEW==='sim'&&window.SIMUI){SIMUI.open(id);setView('sim')}})}
-function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='sim'||hv.startsWith('sim/')){openSim(hv.slice(4));return}if(VIEW==='sim')cur=null;setView('learn');$('#svw')._u=0;if(/^[a-z]+-\d+$/.test(hv))window._lastLesson=hv;const[li,si]=parse(),les=L[li],st=les.steps[si],fresh=!cur||cur[0]!==li;cur=[li,si];
+function openSim(id){CRS=COURSES[0];setView('sim');cur=null;buildSide();window.K8S_load(['data/sim.js','js/sim/engine.js','js/sim/merge.js','js/sim/designer.js','js/sim/reviewer.js','js/sim/ui.js'],()=>{if(VIEW==='sim'&&window.SIMUI){SIMUI.open(id);setView('sim')}})}
+function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='sim'||hv.startsWith('sim/')){openSim(hv.slice(4));return}if(VIEW==='sim')cur=null;const[li,si]=parse(),les=L[li];const c0=CRS;CRS=crsOf(les.mod);if(c0!==CRS)closeFly();LASTL[CRS.id]=`${les.id}-${si+1}`;setView('learn');$('#svw')._u=0;const[cF,cL]=crsEnds(),st=les.steps[si],fresh=!cur||cur[0]!==li;cur=[li,si];
  if(si===les.steps.length-1&&!DONE.has(les.id)){DONE.add(les.id);try{localStorage.setItem('cl-done',JSON.stringify([...DONE]))}catch(e){}}buildSide();
- $('#prog').textContent=`${U_('lesson')} ${li+1} ${U_('of')} ${L.length}`;
+ $('#prog').textContent=`${U_('lesson')} ${li-cF+1} ${U_('of')} ${cL-cF+1}`;
  const inMod=L.filter(l=>l.mod===les.mod),pos=inMod.indexOf(les)+1;
- $('#crumb').innerHTML=`${String(les.mod+1).padStart(2,'0')}. ${TX().mods[les.mod]} <span style="margin:0 6px">/</span> <b>${U_('lesson')} ${pos} ${U_('of')} ${inMod.length}</b>`;
+ $('#crumb').innerHTML=`${modNo(les.mod)}. ${TX().mods[les.mod]} <span style="margin:0 6px">/</span> <b>${U_('lesson')} ${pos} ${U_('of')} ${inMod.length}</b>`;
  $('#title').textContent=les.title;$('#lede').textContent=les.lede;
  $('#chips').innerHTML=`<span class="chip a">◷ ${les.min} min</span><span class="chip b">▮ ${les.lvl}</span><span class="chip c">☰ ${les.steps.length} ${U_('steps')}</span>`+(les.quiz?`<a class="chip q" href="#${les.id}-${les.steps.length}">✓ ${les.quiz.length} · ${esc(U_('qGo'))}</a>`:'');
  $('#mets').innerHTML=les.ml.map((lb,i)=>{let v=st.m[i]||'—',t='';if(v[0]==='!'){t='bad';v=v.slice(1)}else if(v[0]==='+'){t='ok';v=v.slice(1)}return`<div class="met ${t}"><small>${micon(lb)}${esc(lb)}</small><b>${esc(v)}</b></div>`}).join('');
@@ -97,14 +104,14 @@ function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='sim'||hv.star
   (st.cmd?`<div class="cmd"><code>${esc(st.cmd)}</code>${window.K8STERM&&K8STERM.has(les.id)?`<button type="button" id="runT" title="${esc(K8STERM.T().run)}">▶</button>`:''}<button type="button" id="copy">${U_('copy')}</button></div>`:'');
  requestAnimationFrame(fitDia);
  $('#cap').innerHTML=st.c?`<small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4M4 4h12l-2 4 2 4H4"/></svg>${U_('inDiagram')}</small>${esc(st.c)}`:'';renderQuiz(les,si===les.steps.length-1);$('#learn').innerHTML=les.goals.map(([g,at])=>`<li class="${si+1>=at?'ok':''}"><i>${si+1>=at?'✓':''}</i>${esc(g)}</li>`).join('');
- const last=si===les.steps.length-1,end=last&&li===L.length-1,nl=end?U_('end'):last?`${U_('nextLesson')}: ${L[li+1].title}`:`${U_('next')}: ${les.steps[si+1].n}`;
- ['#prev','#prev2'].forEach(q=>$(q).disabled=li===0&&si===0);['#next','#next2'].forEach(q=>$(q).disabled=end);
+ const last=si===les.steps.length-1,end=last&&li===cL,nl=end?U_('end'):last?`${U_('nextLesson')}: ${L[li+1].title}`:`${U_('next')}: ${les.steps[si+1].n}`;
+ ['#prev','#prev2'].forEach(q=>$(q).disabled=li===cF&&si===0);['#next','#next2'].forEach(q=>$(q).disabled=end);
  $('#nextL').textContent=nl;$('#nextL2').textContent=nl;
  document.title=`${les.title} · Cloud Learner`;applyUI();
  // folheando: passo pedido < 350 ms depois do anterior → desenha pronto, sem entrada nem câmera
  const tNow=performance.now(),quick=tNow-(window._lastPaint||-1e9)<350;window._lastPaint=tNow;
  paint(st.s(),fresh,quick);}
-function step(d){const[li,si]=PEND||cur;let a=li,b=si+d;if(b>=L[a].steps.length){if(a<L.length-1){a++;b=0}else return}if(b<0){if(a>0){a--;b=L[a].steps.length-1}else return}go(a,b)}
+function step(d){const[li,si]=PEND||cur,[cF,cL]=crsEnds();let a=li,b=si+d;if(b>=L[a].steps.length){if(a<cL){a++;b=0}else return}if(b<0){if(a>cF){a--;b=L[a].steps.length-1}else return}go(a,b)}
 const drawer=o=>{side.classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
 const replay=()=>{const[li,si]=cur;paint(L[li].steps[si].s(),true)};
 const togglePause=()=>{paused=!paused;paused?sv.pauseAnimations():sv.unpauseAnimations();$('#pauseI').setAttribute('d',paused?'M7 4l13 8-13 8z':'M9 5v14M15 5v14');applyUI()};
@@ -122,13 +129,13 @@ function applyUI(){document.documentElement.lang=LANG==='es'?'es':'en';document.
  $('#pauseL').textContent=U_(paused?'resume':'pause');$('#pause').setAttribute('aria-label',U_(paused?'resume':'pause'));$('#langB b').textContent=LANG.toUpperCase();
  document.querySelectorAll('#langM button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===LANG));if(typeof motionUI==='function')motionUI()}
 function setLang(l){if(l===LANG)return;try{localStorage.setItem('cl-lang',l)}catch(e){}window.K8S_loadLang(l,()=>{if(!window.TXT[l]||!window.TXT[l].les)return;LANG=l;buildL();cur=null;show()})}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='learn'){location.hash=window._lastLesson||`${L[0].id}-1`}else location.hash=v});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=COURSES.find(x=>x.id===b.dataset.v);location.hash=c?LASTL[c.id]||`${L.find(l=>c.mods.includes(l.mod)).id}-1`:b.dataset.v});
 $('#langB').addEventListener('click',e=>{e.stopPropagation();const m=$('#langM');m.toggleAttribute('data-instant',e.detail===0);m.hidden=!m.hidden});
 $('#langM').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);$('#langM').hidden=true}});
 document.addEventListener('click',()=>{$('#langM').hidden=true});
 const q=$('#q'),sres=$('#sres');
 function search(){const t=q.value.trim().toLowerCase();if(!t){sres.hidden=true;return}const out=[];
- L.forEach((l,li)=>{if(l.title.toLowerCase().includes(t))out.push([li,0,l.title,TX().mods[l.mod]]);l.steps.forEach((st,si)=>{if(out.length>=10)return;const hay=[st.h,st.n,...st.p,st.key||'',st.good||'',st.warn||''].join(' ').toLowerCase();if(hay.includes(t))out.push([li,si,st.h,l.title+' · '+U_('step')+' '+(si+1)])})});
+ L.forEach((l,li)=>{if(l.title.toLowerCase().includes(t))out.push([li,0,l.title,U_(crsOf(l.mod).name)+' · '+TX().mods[l.mod]]);l.steps.forEach((st,si)=>{if(out.length>=10)return;const hay=[st.h,st.n,...st.p,st.key||'',st.good||'',st.warn||''].join(' ').toLowerCase();if(hay.includes(t))out.push([li,si,st.h,l.title+' · '+U_('step')+' '+(si+1)])})});
  sres.innerHTML=out.length?out.slice(0,10).map(([li,si,a,b])=>`<button type="button" data-li="${li}" data-si="${si}">${esc(a)}<small>${esc(b)}</small></button>`).join(''):`<p>${U_('noResults')}</p>`;sres.hidden=false}
 q.addEventListener('input',search);q.addEventListener('focus',search);
 sres.addEventListener('mousedown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();go(+b.dataset.li,+b.dataset.si);q.value='';sres.hidden=true;q.blur()}});

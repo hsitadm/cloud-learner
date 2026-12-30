@@ -103,3 +103,25 @@ Respondes el tamaño de la empresa, los equipos, si hay datos regulados, experim
 ## Revisor de SCP (`#sim/revisor`)
 
 Pegas una SCP y revisa la sintaxis (Version, Principal y NotPrincipal no soportados, Action/NotAction, operadores), el tamaño frente al máximo de 10.240 caracteres (sin espacios, como la consola, y con espacios, como la CLI) y los errores frecuentes al operar SCP: Deny de `*` sin condición, Deny sin excepción para un rol de emergencia, bloqueo de regiones con `Action: "*"` que rompe los servicios globales y filtro por `aws:SourceIp` sin `aws:ViaAWSService`. La SCP se puede probar en el simulador. Motor: `js/sim/reviewer.js`.
+
+# Temario: Pipelines seguros
+
+De Azure DevOps a AWS, desde cero. Verificado contra la documentación oficial de Microsoft y AWS el 30/12/2026 (fuentes en [`sources/sources.json`](../sources/sources.json), módulo `pipelines`).
+
+Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ataque**. Las piezas son las mismas y se reacomodan, así se ve qué cambió y hasta dónde llega el ataque en cada caso.
+
+| # | Lección | Estado | Qué enseña |
+|---|---|---|---|
+| 1 | `pipeviaje` El viaje de un cambio | ✅ | Desplegar a mano, qué es un pipeline, rama, pull request y main, construir y probar, una sola imagen, aprobación antes de producción |
+| 2 | `pipepiezas` Las piezas: Azure DevOps y AWS | ✅ | Organización y proyecto, el YAML, agentes, service connection, trust policy y permissions policy, ECR y EKS, un carril por aplicación |
+| 3 | La identidad: OIDC, token y rol | Planificada | Qué lleva el token, condiciones de la trust policy, credenciales temporales |
+| 4 | Cómo atacan un pipeline | Planificada | Cuenta robada, pipeline envenenado, dependencia maliciosa, conexión abierta, llave filtrada |
+| 5 | Cerrar la puerta en Azure DevOps | Planificada | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
+| 6 | Una imagen confiable | Planificada | Dependencias, escaneo, digest y firmas |
+| 7 | Permisos en AWS y EKS | Planificada | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
+| 8 | Detectar y responder | Planificada | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
+| 9 | Caso completo | Planificada | Del pipeline inseguro al seguro, de principio a fin |
+
+**Antes de escribir la lección 3:** Microsoft [retira el emisor `vstoken.dev.azure.com`](https://learn.microsoft.com/azure/devops/pipelines/release/convert-service-connections) el 01/07/2027. La documentación no aclara cómo afecta a las conexiones hacia AWS.
+
+Después: un simulador para activar controles y probar ataques, y retos de “¿qué está mal aquí?”.

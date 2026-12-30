@@ -36,10 +36,11 @@ async function get(url) {
     await new Promise(r => setTimeout(r, 2000 * (i + 1)));
   }
 }
-// Texto principal de una página de la documentación de AWS (sin menú, scripts ni pie).
+// Texto principal de una página de la documentación de AWS o de Microsoft Learn (sin menú, scripts ni pie).
 export function mainText(html) {
   const m = /<div id="main-col-body">([\s\S]*?)(<awsdocs-page-footer|$)/.exec(html);
-  let t = m ? m[1] : html;
+  const learn = m ? null : /<main\b[^>]*>([\s\S]*?)<\/main>/.exec(html);
+  let t = m ? m[1] : learn ? learn[1] : html;
   t = t.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
   t = t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
   return t.replace(/\s+/g, ' ').trim();

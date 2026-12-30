@@ -193,5 +193,48 @@
         "lesson": "politicascodigo"
       }
     }
+  },
+  "pipelines": {
+    "topics": {
+      "PIPELINE_JOURNEY": {
+        "name": "From commit to production: branch policies, tests, one image, approvals",
+        "status": "covered",
+        "lesson": "pipeviaje"
+      },
+      "PIPELINE_PIECES": {
+        "name": "Azure DevOps and AWS components, and how a service connection reaches an IAM role",
+        "status": "covered",
+        "lesson": "pipepiezas"
+      },
+      "PIPELINE_IDENTITY": {
+        "name": "OIDC token, trust policy conditions and temporary credentials",
+        "status": "planned",
+        "note": "Microsoft retira el emisor vstoken.dev.azure.com el 01/07/2027 (ado-issuer-retirement). La documentación no aclara el efecto en las conexiones hacia AWS: confirmarlo antes de escribir la lección."
+      },
+      "PIPELINE_ATTACKS": {
+        "name": "Common attacks on pipelines (OWASP CI/CD Top 10, MITRE T1677)",
+        "status": "planned"
+      },
+      "PIPELINE_ADO_CONTROLS": {
+        "name": "Service connection permissions, approvals and checks, branch control, required templates",
+        "status": "planned"
+      },
+      "PIPELINE_TRUSTED_IMAGE": {
+        "name": "Dependencies, scanning, digest and signatures",
+        "status": "planned"
+      },
+      "PIPELINE_AWS_EKS": {
+        "name": "One role per application and environment, namespace access and guardrail SCP",
+        "status": "planned"
+      },
+      "PIPELINE_DETECTION": {
+        "name": "Early alerts for insecure roles and incident response",
+        "status": "planned"
+      },
+      "PIPELINE_CASE": {
+        "name": "End-to-end case: from an insecure pipeline to a secure one",
+        "status": "planned"
+      }
+    }
   }
 }

@@ -918,6 +918,92 @@
           ]
         }
       ]
+    },
+    "pipelines": {
+      "name": "Pipelines seguros",
+      "sources": [
+        {
+          "id": "ado-key-concepts",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/key-pipelines-concepts?view=azure-devops",
+          "lessons": [
+            "pipeviaje",
+            "pipepiezas"
+          ]
+        },
+        {
+          "id": "ado-branch-policies",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies?view=azure-devops",
+          "lessons": [
+            "pipeviaje"
+          ]
+        },
+        {
+          "id": "ado-approvals-checks",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/approvals?view=azure-devops",
+          "lessons": [
+            "pipeviaje",
+            "pipepiezas"
+          ]
+        },
+        {
+          "id": "ado-agents",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops",
+          "lessons": [
+            "pipepiezas"
+          ]
+        },
+        {
+          "id": "ado-security-overview",
+          "type": "page",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/security/overview?view=azure-devops",
+          "lessons": [
+            "pipeviaje",
+            "pipepiezas"
+          ]
+        },
+        {
+          "id": "ado-service-connections",
+          "type": "page",
+          "url": "https://learn.microsoft.com/azure/devops/pipelines/library/service-endpoints",
+          "lessons": [
+            "pipepiezas"
+          ]
+        },
+        {
+          "id": "ado-issuer-retirement",
+          "type": "page",
+          "url": "https://learn.microsoft.com/azure/devops/pipelines/release/convert-service-connections",
+          "lessons": []
+        },
+        {
+          "id": "aws-ado-oidc",
+          "type": "page",
+          "url": "https://aws.amazon.com/blogs/modernizing-with-aws/how-to-federate-into-aws-from-azure-devops-using-openid-connect",
+          "lessons": [
+            "pipepiezas"
+          ]
+        },
+        {
+          "id": "ecr-tag-mutability",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html",
+          "lessons": [
+            "pipeviaje"
+          ]
+        },
+        {
+          "id": "eks-access-policies",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/access-policies.html",
+          "lessons": [
+            "pipepiezas"
+          ]
+        }
+      ]
     }
   }
 }

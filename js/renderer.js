@@ -52,7 +52,7 @@ function paint(sc,fresh,quick){if(quick){sv.classList.add('qk');clearTimeout(qkT
  clearTimeout(sortT);if(fresh||quick)sortNow();else sortT=setTimeout(sortNow,900);
  lastScene={sc,by};lk.style.opacity=0;pk.style.opacity=0;clearTimeout(lineT);lineT=setTimeout(drawLinks,quick?0:fresh?Math.min(ENTER,1500):650);
  const kinds=new Set((sc.f||[]).map(f=>f[3]||'req'));
- $('#leg').innerHTML=['req','heavy','hc','bad'].filter(k=>kinds.has(k)).map(k=>`<span><i class="${k}"></i>${U_('leg_'+k)}</span>`).join('')}
+ $('#leg').innerHTML=['req','heavy','hc','bad','atk'].filter(k=>kinds.has(k)).map(k=>`<span><i class="${k}"></i>${U_('leg_'+k)}</span>`).join('')}
 const HEX=e=>{const[x,y]=P(e.x,e.y),a=e.s*UX,b=e.s*UY,Y=y-(e.z||0),H=e.h;return[[x,Y-b-H],[x+a,Y-H],[x+a,Y],[x,Y+b],[x-a,Y],[x-a,Y-H]]};
 const INP=(p,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))c=!c}return c};
 function hitsOf(d,ex,bl){const m=d.match(/M([-\d.]+) ([-\d.]+)L([-\d.]+) ([-\d.]+)/).slice(1).map(Number);let n=0;bl.forEach(e=>{if(ex.has(e.id))return;const poly=HEX(e);for(let t=.08;t<.93;t+=.06){if(INP([m[0]+(m[2]-m[0])*t,m[1]+(m[3]-m[1])*t],poly)){n++;break}}});return n}
@@ -76,8 +76,8 @@ function drawLinks(){if(!lastScene)return;const{sc,by}=lastScene;let a='';const 
    Pacotes nascem continuamente (taxa = densidade ÷ tempo de viagem), param antes da ponta da seta e, ao chegar,
    deixam um anel verde (ou um estouro vermelho com X, nos fluxos de erro). Health checks (hc) vão vazados,
    "processam" um instante no destino e voltam preenchidos. Pausa com o botão Pausar, fora da tela e com a aba oculta. */
-const PSPD={req:125,heavy:80,hc:165,bad:115},PK={fl:[],ps:[],raf:0,last:0,vis:true};
-const pkShape=k=>k==='heavy'?'<rect x="-5.5" y="-5.5" width="11" height="11" rx="2" class="pk"/>':k==='bad'?'<circle r="6" class="pk bad"/><path d="M-2.5-2.5l5 5M2.5-2.5l-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>':k==='hc'?'<circle r="6" class="pk hc"/>':'<circle r="5.5" class="pk"/>';
+const PSPD={req:125,heavy:80,hc:165,bad:115,atk:140},PK={fl:[],ps:[],raf:0,last:0,vis:true};
+const pkShape=k=>k==='heavy'?'<rect x="-5.5" y="-5.5" width="11" height="11" rx="2" class="pk"/>':k==='bad'?'<circle r="6" class="pk bad"/><path d="M-2.5-2.5l5 5M2.5-2.5l-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>':k==='atk'?'<path d="M0-7.5 7.5 0 0 7.5-7.5 0Z" class="pk atk"/>':k==='hc'?'<circle r="6" class="pk hc"/>':'<circle r="5.5" class="pk"/>';
 function pkEl(k){const g=document.createElementNS(NS,'g');g.setAttribute('class','pkt '+(k||'req'));g.innerHTML=pkShape(k);pk.appendChild(g);return g}
 function pkPath(d){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','pkp');pk.appendChild(p);return p}
 const pkEnd=(k,L)=>Math.max(8,L-(k==='hc'?7:14));                 // para antes da ponta da seta
@@ -95,7 +95,7 @@ function pkTick(t){const dt=Math.min(.05,(t-PK.last)/1000);PK.last=t;PK.raf=requ
   p.d+=f.sp*dt;
   if(p.d>=f.end){if(f.k==='hc'&&!p.back){if(f.ans==='none'){if(!p.wait){p.wait=1;p.d=f.end;p.hold=.6;p.el.classList.add('held');keep.push(p);continue}pkBurst(f.P.getPointAtLength(f.end),'fail');p.el.remove();continue}
     p.back=true;p.d=0;p.hold=.25;p.el.classList.add('held');if(f.ans==='no')p.el.classList.add('no');keep.push(p);continue}
-   pkBurst(f.P.getPointAtLength(p.back?0:f.end),f.k==='bad'||f.ans==='no'?'fail':'ok');p.el.remove();continue}
+   pkBurst(f.P.getPointAtLength(p.back?0:f.end),f.k==='bad'||f.ans==='no'?'fail':f.k==='atk'?'atk':'ok');p.el.remove();continue}
   keep.push(p)}
  PK.ps=keep;pkPaint()}
 if(window.IntersectionObserver)new IntersectionObserver(es=>{PK.vis=es[0].isIntersecting;PK.last=performance.now()}).observe(sv);

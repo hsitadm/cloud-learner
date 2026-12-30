@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The journey of a change — Cloud Learner</title>
+<meta name="description" content="What happens from the moment someone fixes a bug until customers see it, and which checks it has to get through on the way. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeviaje/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeviaje/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeviaje/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="The journey of a change">
+<meta property="og:description" content="What happens from the moment someone fixes a bug until customers see it, and which checks it has to get through on the way.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipeviaje/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The journey of a change">
+<meta name="twitter:description" content="What happens from the moment someone fixes a bug until customers see it, and which checks it has to get through on the way.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The journey of a change","description":"What happens from the moment someone fixes a bug until customers see it, and which checks it has to get through on the way.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipeviaje/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT11M","educationalLevel":"Beginner","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Starting from zero · <a href="../../../leccion/pipeviaje/" hreflang="es">Versión en español</a></p>
+<h1>The journey of a change</h1>
+<p class="lede">What happens from the moment someone fixes a bug until customers see it, and which checks it has to get through on the way.</p>
+<p class="chips"><span>11 min</span><span>Beginner</span><span>11 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipeviaje-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Understand what a pipeline is and what problem it solves</li><li>Recognize branch, pull request and main</li><li>Follow an image from testing to production</li><li>See what happens with no checks</li><li>Recognize a secure journey</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Before: everyone deployed by hand</h3>
+<p>Ana, Luis and Eva work on an online shop. Each one copies their own version to production from their computer.</p>
+<p>One day the shop breaks. Which version is running? Who uploaded it? Nobody knows for sure.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>A robot that always deploys the same way</h3>
+<p>A pipeline is a list of automatic steps: build, test and deploy. Nobody copies files to production any more: Ana saves her code in a repository and the pipeline does the rest.</p>
+<p>It does the same thing every time and keeps a record of each run.</p>
+<p class="nt key"><b>Key idea:</b> The pipeline holds permissions that people no longer need. That also makes it a target for attackers.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>Branch, pull request and main</h3>
+<p>Ana works on a branch, which is her copy of the code. When she finishes, she opens a pull request: &quot;I want to bring this change into main&quot;.</p>
+<p>main is the official version. In Azure DevOps you protect it with branch policies: changes come in only through a pull request, and someone else has to approve them. Very few people should be allowed to bypass that rule.</p>
+<p class="nt warn"><b>Watch out:</b> Check the option that lets requestors approve their own changes. If it is on, the review can mean nothing.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>Build, test and package</h3>
+<p>When the change reaches main, the pipeline starts. It runs the tests, looks for known vulnerabilities and packages the application into an image.</p>
+<p>If the tests fail, the journey ends there. The bug never reaches customers.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Concept</span>One image for the whole journey</h3>
+<p>The image is stored in Amazon ECR, the AWS image registry. The same image that was tested is the one that goes to production: nothing gets rebuilt.</p>
+<p>In ECR you can turn on immutable tags: if someone tries to push another image with the web:1.5 tag, ECR rejects it.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>A pause before production</h3>
+<p>The change is deployed to the test environment first. If all goes well, the pipeline stops and waits: an authorized person approves the move to production.</p>
+<p>In Azure DevOps that pause is called an approval. It is configured outside the pipeline file, so whoever edits the pipeline cannot remove it.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Problem</span>Wrong: the shortcut</h3>
+<p>The shop is in a hurry. They remove the review and the approval: anything that reaches main goes to production within minutes.</p>
+<p>It works, and everyone is happy. It is a very common mistake, because nobody notices until someone takes advantage of it.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Attack</span>Ana's account is stolen</h3>
+<p>Someone gets hold of Ana's password and pushes a change to main. Nobody reviews it. The pipeline builds and deploys it like any other.</p>
+<p>Within minutes, the attacker's code is in production. And everything they added to the pipeline ran with the pipeline's permissions.</p>
+<p class="nt warn"><b>Watch out:</b> The pipeline did not fail: it did exactly what it was told.</p></section>
+<section class="st"><h3><span>Step 9 · Solution</span>Right: the same journey, with two gates</h3>
+<p>The checks come back: someone else reviews before main, and someone else approves before production. Production also accepts only what comes from main.</p>
+<p>The journey takes a little longer. In return, no single person can take a change to production.</p>
+</section>
+<section class="st"><h3><span>Step 10 · Solution</span>The same attack, a different ending</h3>
+<p>Ana's account is stolen again. The attacker creates a branch and opens a pull request, but needs someone else to approve it.</p>
+<p>Luis sees a strange change and asks about it. The attack stays on a branch.</p>
+<p class="nt key"><b>Key idea:</b> Checks do not stop an account from being stolen. They stop a single stolen account from being enough to reach production.</p></section>
+<section class="st"><h3><span>Step 11 · Summary</span>Summary: every stop has its check</h3>
+<p>A good pipeline is fast, and suspicious too. These are the stops on the journey.</p>
+
+<table><thead><tr><th>Stop</th><th>Check</th></tr></thead><tbody><tr><td>Branch → main</td><td>Pull request reviewed by someone else</td></tr><tr><td>Build</td><td>Tests and scan; if they fail, it stops</td></tr><tr><td>Image</td><td>Just one, with an immutable tag</td></tr><tr><td>Test → production</td><td>Approval, and only from main</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipeviaje-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipepiezas/" rel="next">Next lesson: The pieces: Azure DevOps and AWS</a></nav>
+</main>
+</body>
+</html>
