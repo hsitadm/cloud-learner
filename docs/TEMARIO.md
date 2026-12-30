@@ -125,4 +125,8 @@ Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ata
 
 **Cambio del 01/07/2027, resuelto:** ese día Microsoft retira el emisor `vstoken.dev.azure.com` para las conexiones hacia Azure. AWS [confirmó con Microsoft](https://github.com/aws/aws-toolkit-azure-devops/issues/614) que las conexiones hacia AWS no cambian. La lección 4 lo explica en su paso 11, y el motor semanal vigila las dos páginas (`ado-issuer-retirement`, `aws-toolkit-issuer`).
 
-Después: un simulador para activar controles y probar ataques, y retos de “¿qué está mal aquí?”.
+## Simulador de pipelines (`#sim/pipeline`)
+
+Once controles que se encienden y apagan, y seis ataques: rama cambiada, dependencia maliciosa, apagar los candados, llave filtrada, conexión de otro proyecto e imagen cambiada. El mapa muestra dónde se detiene el ataque elegido; la tabla compara los seis. Tres escenarios y tres retos con un máximo de controles. Motor: `js/sim/pipeline.js`. Se abre con la pestaña Simulador desde el módulo de Pipelines, o desde el simulador de políticas.
+
+Después: retos de “¿qué está mal aquí?”.

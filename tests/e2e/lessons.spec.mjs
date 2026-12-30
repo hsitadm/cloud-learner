@@ -28,7 +28,7 @@ test('en el celular el texto no se parte ni las tablas se recortan', async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page, 'nube-1', 'es');
   const steps = await allSteps(page), squeezed = [];
-  for (const h of [...steps.filter(x => /-(1|2|\d{2})$/.test(x) || /resum/.test(x)), 'sim', 'sim/perimeter', 'sim/merge', 'sim/diseno', 'sim/revisor']) {
+  for (const h of [...steps.filter(x => /-(1|2|\d{2})$/.test(x) || /resum/.test(x)), 'sim', 'sim/perimeter', 'sim/merge', 'sim/diseno', 'sim/revisor', 'sim/pipeline', 'sim/pipeline-reto-p3']) {
     await go(page, h);
     if (h.startsWith('sim')) await page.waitForTimeout(600);
     const fit = await page.evaluate(textFit);

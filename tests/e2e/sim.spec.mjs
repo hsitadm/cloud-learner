@@ -1,6 +1,6 @@
 // Simulador de evaluación (#sim): escenarios, cambio de políticas y retos.
 import { test, expect } from '@playwright/test';
-import { open } from './helpers.mjs';
+import { open, go } from './helpers.mjs';
 
 test('escenario de regiones: bloquea en el Root; al quitar la SCP, se permite', async ({ page }) => {
   const errors = await open(page, 'sim/regions');
@@ -106,5 +106,38 @@ test('revisor de SCP: detecta errores, corrige con el ejemplo bueno y lo prueba 
   await page.locator('button[data-a="rvsim"]').click();
   await expect(page.locator('#check .simov')).toContainText('MiSCP');
   expect(await page.evaluate(() => window.__audit())).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('simulador de pipelines: un reto se resuelve, el mapa cambia y no se mezcla con el de políticas', async ({ page }) => {
+  const errors = await open(page, 'pipecaso-1');
+  await page.locator('#tabs button[data-v="sim"]').click();
+  await expect(page).toHaveURL(/#sim\/pipeline$/);
+  await expect(page.locator('#title')).toHaveText('Simulador de pipelines');
+  await expect(page.locator('#side .th')).toContainText('Pipelines seguros');
+  await expect(page.locator('#check')).toContainText('daño amplio');
+  await go(page, 'sim/pipeline-reto-p2');
+  await expect(page.locator('input[data-plc]:checked')).toHaveCount(0);
+  await page.locator('input[data-plc="noAdmin"]').check();
+  await expect(page.locator('.simdone')).toHaveCount(0);
+  await page.locator('input[data-plc="perApp"]').check();
+  await expect(page.locator('.simdone')).toBeVisible();
+  await expect(page.locator('#check')).not.toContainText('✗');
+  await page.locator('#check button[data-pla="key"]').click();
+  await expect(page.locator('#dia g.ent[data-id="at"]')).toHaveCount(1);
+  await go(page, 'sim/pipeline-reto-p1');
+  await expect(page.locator('input[data-plc="oidc"]')).toBeDisabled();
+  await go(page, 'sim');
+  await expect(page.locator('#title')).toHaveText('Simulador de políticas');
+  await expect(page.locator('#side .th')).toContainText('Gobierno Cloud AWS');
+  await page.locator('#step select[data-k="action"]').selectOption({ index: 1 });
+  await expect(page.locator('#title')).toHaveText('Simulador de políticas');
+  expect(errors).toEqual([]);
+});
+
+test('simulador de pipelines en inglés', async ({ page }) => {
+  const errors = await open(page, 'sim/pipeline-door', 'en');
+  await expect(page.locator('#title')).toHaveText('Pipeline simulator');
+  await expect(page.locator('#check')).toContainText('wide damage');
   expect(errors).toEqual([]);
 });

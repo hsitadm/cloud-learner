@@ -83,7 +83,7 @@ const go=(li,si)=>{PEND=[li,si];location.hash=`${L[li].id}-${si+1}`};
 let VIEW='learn';
 function setView(v){if(v!=='sim'&&window.SIMUI&&SIMUI.active)SIMUI.close();VIEW=v;document.querySelectorAll('#tabs button').forEach(b=>{const c=COURSES.find(x=>x.id===b.dataset.v);b.querySelector('span').textContent=U_(c?c.tab:'tabSim');b.setAttribute('aria-current',(c?v==='learn'&&c===CRS:b.dataset.v===v)?'page':'false')})}
 /** Simulador de evaluación: se carga bajo demanda la primera vez que se abre. */
-function openSim(id){CRS=COURSES[0];setView('sim');cur=null;buildSide();window.K8S_load(['data/sim.js','js/sim/engine.js','js/sim/merge.js','js/sim/designer.js','js/sim/reviewer.js','js/sim/ui.js'],()=>{if(VIEW==='sim'&&window.SIMUI){SIMUI.open(id);setView('sim')}})}
+function openSim(id){CRS=COURSES.find(c=>c.id===(/^pipeline(-|$)/.test(id)?'pipelines':'gobierno'));setView('sim');cur=null;buildSide();window.K8S_load(['data/sim.js','js/sim/engine.js','js/sim/merge.js','js/sim/designer.js','js/sim/reviewer.js','js/sim/pipeline.js','js/sim/pipeline-ui.js','js/sim/ui.js'],()=>{if(VIEW==='sim'&&window.SIMUI){SIMUI.open(id);setView('sim')}})}
 function show(){PEND=null;const hv=location.hash.slice(1);if(hv==='sim'||hv.startsWith('sim/')){openSim(hv.slice(4));return}if(VIEW==='sim')cur=null;const[li,si]=parse(),les=L[li];const c0=CRS;CRS=crsOf(les.mod);if(c0!==CRS)closeFly();LASTL[CRS.id]=`${les.id}-${si+1}`;setView('learn');$('#svw')._u=0;const[cF,cL]=crsEnds(),st=les.steps[si],fresh=!cur||cur[0]!==li;cur=[li,si];
  if(si===les.steps.length-1&&!DONE.has(les.id)){DONE.add(les.id);try{localStorage.setItem('cl-done',JSON.stringify([...DONE]))}catch(e){}}buildSide();
  $('#prog').textContent=`${U_('lesson')} ${li-cF+1} ${U_('of')} ${cL-cF+1}`;
@@ -129,7 +129,7 @@ function applyUI(){document.documentElement.lang=LANG==='es'?'es':'en';document.
  $('#pauseL').textContent=U_(paused?'resume':'pause');$('#pause').setAttribute('aria-label',U_(paused?'resume':'pause'));$('#langB b').textContent=LANG.toUpperCase();
  document.querySelectorAll('#langM button').forEach(b=>b.setAttribute('aria-checked',b.dataset.l===LANG));if(typeof motionUI==='function')motionUI()}
 function setLang(l){if(l===LANG)return;try{localStorage.setItem('cl-lang',l)}catch(e){}window.K8S_loadLang(l,()=>{if(!window.TXT[l]||!window.TXT[l].les)return;LANG=l;buildL();cur=null;show()})}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=COURSES.find(x=>x.id===b.dataset.v);location.hash=c?LASTL[c.id]||`${L.find(l=>c.mods.includes(l.mod)).id}-1`:b.dataset.v});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=COURSES.find(x=>x.id===b.dataset.v);location.hash=c?LASTL[c.id]||`${L.find(l=>c.mods.includes(l.mod)).id}-1`:CRS.id==='pipelines'?'sim/pipeline':b.dataset.v}); // desde Pipelines, su simulador
 $('#langB').addEventListener('click',e=>{e.stopPropagation();const m=$('#langM');m.toggleAttribute('data-instant',e.detail===0);m.hidden=!m.hidden});
 $('#langM').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);$('#langM').hidden=true}});
 document.addEventListener('click',()=>{$('#langM').hidden=true});
