@@ -26,7 +26,7 @@ test-e2e: build
 	$(DEV) npm run test:e2e
 
 pages: build ## Genera las páginas estáticas por lección y el sitemap
-	$(DEV) node scripts/gen-lesson-pages.mjs
+	$(DEV) sh -c "node scripts/gen-lesson-pages.mjs && node scripts/stamp-assets.mjs"
 
 watch: build ## Revisa las fuentes oficiales y muestra las propuestas (no guarda nada)
 	$(DEV) node scripts/watch-sources.mjs

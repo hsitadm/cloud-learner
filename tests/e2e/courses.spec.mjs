@@ -10,7 +10,7 @@ test('la pestaña Pipelines seguros abre su menú y vuelve a donde estabas en Go
   await expect(page.locator('#title')).toHaveText('El viaje de un cambio');
   await expect(page.locator('#side .th')).toContainText('Pipelines seguros');
   await expect(page.locator('#side details')).toHaveCount(1);
-  await expect(page.locator('#side .les')).toHaveCount(2);
+  await expect(page.locator('#side .les')).toHaveCount(3);
   await expect(page.locator('#crumb')).toContainText('01. Empezar desde cero');
   await expect(page.locator('#tabs button[data-v="pipelines"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('#tabs button[data-v="gobierno"]')).toHaveAttribute('aria-current', 'false');
@@ -23,11 +23,11 @@ test('la pestaña Pipelines seguros abre su menú y vuelve a donde estabas en Go
 test('Anterior y Siguiente no saltan de un módulo a otro, y el progreso es por módulo', async ({ page }) => {
   await open(page, 'pipeviaje-1');
   await expect(page.locator('#prev')).toBeDisabled();
-  await go(page, 'pipepiezas-12');
+  await go(page, 'pipetoken-12');
   await expect(page.locator('#next')).toBeDisabled();
   await page.keyboard.press('ArrowRight');
-  await expect(page).toHaveURL(/#pipepiezas-12$/);
-  await expect(page.locator('#side .progc .ph')).toContainText('1 / 2');
+  await expect(page).toHaveURL(/#pipetoken-12$/);
+  await expect(page.locator('#side .progc .ph')).toContainText('1 / 3');
   await go(page, 'casos-6');
   await expect(page.locator('#side .progc .ph')).toContainText('/ 24');
   await expect(page.locator('#side .progc .ph')).not.toContainText('2 /');
@@ -55,4 +55,15 @@ test('las tres pestañas caben en un celular', async ({ page }) => {
   await open(page, 'pipeviaje-1');
   const over = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1 || [...document.querySelectorAll('#tabs span')].some(s => s.scrollWidth > s.clientWidth + 1));
   expect(over).toBe(false);
+});
+
+test('todo lo que se carga lleva la misma versión, también el simulador', async ({ page }) => {
+  const urls = [];
+  page.on('request', r => { const u = new URL(r.url()); if (/^\/(css|data|i18n|js)\//.test(u.pathname)) urls.push(u); });
+  await open(page, 'sim');
+  await expect(page.locator('#title')).not.toBeEmpty();
+  await expect.poll(() => urls.some(u => u.pathname === '/js/sim/ui.js')).toBe(true);
+  const v = new Set(urls.map(u => u.searchParams.get('v')));
+  expect([...v]).toHaveLength(1);
+  expect([...v][0]).toMatch(/^\w{10}$/);
 });

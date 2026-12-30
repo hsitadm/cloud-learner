@@ -38,7 +38,7 @@ test('las etiquetas de las escenas de pipelines existen', () => {
 });
 
 test('en pipelines, todo paso de ataque usa el flujo "atk" y el siguiente ataque queda bloqueado', () => {
-  for (const id of ['pipeviaje', 'pipepiezas']) {
+  for (const id of w.LESSON_ORDER.filter(x => course(x) === 'pipelines')) {
     const i = S[id].steps.findIndex(s => s.k === 'ataque'), atk = S[id].steps[i].s().f;
     assert.ok(atk.length && atk.every(f => f[3] === 'atk'), `${id}: ataque`);
     const same = S[id].steps[i + 2].s().f;

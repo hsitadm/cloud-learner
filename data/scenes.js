@@ -368,6 +368,25 @@ pipepiezas:{min:13,lvl:'beg',mod:10,steps:[
 {k:'resumo',s:()=>({e:[blk('pl',...at(-15,-14),'violet','pipeline',{ic:'loop',s:1.9,h:30,b:['1']}),blk('cx',...at(-1,-14),'yellow',tl('ppConn'),{ic:'link',s:1.9,h:30,b:['2']}),blk('rl',...at(14,-14),'violet',tl('ppRole'),{ic:'key',s:1.9,h:30,b:['3']}),blk('ns',...at(30,-14),'blue','namespace',{ic:'ou',s:1.9,h:30,b:['4']})],f:[['pl','cx',1],['cx','rl',1],['rl','ns',1]]})}
 ]},
 
+/* ---------- Pipelines 3: la identidad (OIDC, token y rol) ---------- */
+pipetoken:{min:13,lvl:'int',mod:10,steps:[
+{k:'contexto',s:()=>({e:[blk('ky',...at(-9,-14),'red',tl('ppAccessKey'),{ic:'key',s:2.1,h:32,b:[tl('ppNoExpiry'),'bad']}),RX.t('k1','up',tl('ppVars'),'yellow','log',[tl('ppACopy')]),RX.t('k2','mid',tl('ppLaptop'),'yellow','term',[tl('ppACopy')]),RX.t('k3','dn',tl('ppChat'),'red','web',[tl('ppWhoHasIt'),'bad'])],f:[['ky','k1',1],['ky','k2',1],['ky','k3',1]]})},
+{k:'conceito',s:()=>({e:[blk('ado',...at(-13,-14),'blue','Azure DevOps',{ic:'loop',s:2.2,h:34,b:[tl('ppIssues')]}),blk('tk',...at(5,-14),'yellow',tl('ppSignedToken'),{ic:'key',s:2.1,h:32,b:[tl('ppShortLife'),'ok']}),blk('sts',...at(25,-14),'violet','AWS STS',{ic:'shield',s:2.2,h:34,b:[tl('ppChecks')]})],f:[['ado','tk',1],['tk','sts',1]]})},
+{k:'conceito',s:()=>({e:[blk('tk',...at(-5,-14),'yellow','token',{ic:'key',s:2.2,h:34,b:[tl('ppSigned'),'ok']}),RX.t('c1','up','iss','blue','globe',[tl('ppWhoSigned')]),RX.t('c2','mid','aud','violet','web',[tl('ppForWhat')]),RX.t('c3','dn','sub','green','user',[tl('ppWhichConn'),'ok'])],f:[['tk','c1',1],['tk','c2',1],['tk','c3',1]]})},
+{k:'conceito',s:()=>({e:[blk('tk',...at(-15,-14),'yellow','token',{ic:'key',s:1.9,h:30}),blk('idp',...at(-1,-14),'blue',tl('ppIdp'),{ic:'globe',s:2,h:30,b:[tl('ppKnowSigner')]}),blk('tp',...at(14,-14),'violet','trust policy',{ic:'pol',s:2,h:30,b:['aud · sub']}),blk('rl',...at(30,-14),'green',tl('ppRole'),{ic:'key',s:2,h:30,b:[tl('ppAssumed'),'ok']})],f:[['tk','idp',1],['idp','tp',1],['tp','rl',1]]})},
+{k:'conceito',s:()=>({e:[blk('sts',...at(-13,-14),'violet','AWS STS',{ic:'shield',s:2,h:30}),blk('cr',...at(3,-14),'green',tl('ppCreds'),{ic:'key',s:2.1,h:32,b:[tl('temporary'),'ok']}),RX.t('d1','up',tl('ppDefault'),'green','cal',['1 h','ok']),RX.t('d2','mid',tl('ppMinTime'),'blue','cal',['15 min']),RX.t('d3','dn',tl('ppMaxTime'),'yellow','cal',['12 h'])],f:[['sts','cr',1],['cr','d1',1],['cr','d2',1],['cr','d3',1]]})},
+{k:'conceito',s:()=>({e:[blk('sb',...at(-9,-14),'yellow','sub',{ic:'user',s:2.1,h:32,b:['aws-web-prod']}),blk('eq',...at(17,-24),'green','StringEquals',{ic:'lock',s:2.2,h:32,b:[tl('ppExact'),'ok']}),blk('lk',...at(17,-6),'red','StringLike + *',{ic:'link',s:2.2,h:32,b:[tl('ppManyFit'),'bad']})],f:[['sb','eq',1],['sb','lk',1]]})},
+...(()=>{const T=(x,ok)=>[blk('c1',...at(-13,-24),'yellow','aws-web-prod',{ic:'link',s:2,h:30,b:[tl('ppProject')+' '+tl('ppShop')]}),blk('c2',...at(-13,-4),x?'red':'grey',tl('ppOtherConn'),{ic:'link',s:2,h:30,b:x?[tl('ppStolen'),'bad']:[tl('ppProject')+' demo']}),
+  blk('tp',...at(3,-14),x&&!ok?'red':ok?'green':'violet','trust policy',{ic:'pol',s:2.1,h:32,b:ok?['= aws-web-prod','ok']:['mi-org/*','bad']}),blk('rl',...at(17,-14),x&&!ok?'red':'violet',tl('ppRoleW')+' web',{ic:'key',s:2,h:30}),blk('prd',...at(31,-14),x&&!ok?'red':'blue',tl('ppProd'),{ic:'srv',s:2,h:30,b:x?(ok?[tl('ppSafe'),'ok']:[tl('ppCompromised'),'bad']):null})];
+ return[
+  {k:'problema',s:()=>({e:T(0,0),f:[['c1','tp',1],['tp','rl',1],['rl','prd',1]],l:[['c2','tp','d']]})},
+  {k:'ataque',s:()=>({e:T(1,0),f:[['c2','tp',1,'atk'],['tp','rl',1,'atk'],['rl','prd',1,'atk']],l:[['c1','tp','d']]})},
+  {k:'solucao',s:()=>({e:T(0,1),f:[['c1','tp',1],['tp','rl',1],['rl','prd',1]],l:[]})},
+  {k:'solucao',s:()=>({e:T(1,1),f:[['c1','tp',1],['c2','tp',2,'bad'],['tp','rl',1],['rl','prd',1]],l:[]})}]})(),
+{k:'contexto',s:()=>({e:[blk('t1',...at(-9,-25),'yellow',tl('ppToday'),{ic:'globe',s:2.1,h:32,b:['vstoken.dev.azure.com']}),blk('t2',...at(-9,-3),'blue','Microsoft Entra',{ic:'globe',s:2.1,h:32,b:[tl('ppFromDate')]}),blk('tp',...at(13,-14),'violet','trust policy',{ic:'pol',s:2.1,h:32,b:[tl('ppToReview'),'bad']}),blk('rl',...at(29,-14),'violet',tl('ppRole'),{ic:'key',s:2,h:30})],f:[['t1','tp',1],['tp','rl',1]],l:[['t2','tp','d']]})},
+{k:'resumo',s:()=>({e:[blk('tk',...at(-15,-14),'yellow','token',{ic:'key',s:1.9,h:30,b:['iss · aud · sub']}),blk('tp',...at(-1,-14),'green','trust policy',{ic:'pol',s:2,h:30,b:[tl('ppExact'),'ok']}),blk('rl',...at(14,-14),'violet',tl('ppRole'),{ic:'key',s:2,h:30,b:[tl('ppMinimum'),'ok']}),blk('cr',...at(30,-14),'green',tl('ppCreds'),{ic:'cal',s:2.1,h:32,b:['1 h','ok']})],f:[['tk','tp',1],['tp','rl',1],['rl','cr',1]]})}
+]},
+
 
 /* ---------- Lección 23: políticas como código ---------- */
 politicascodigo:{min:13,lvl:'adv',mod:3,steps:[
@@ -423,6 +442,6 @@ casos:{min:14,lvl:'adv',mod:9,steps:[
 {k:'resumo',s:()=>({e:[G.mg(['Organizations · billing','ok']),G.root([tl('baseline'),'ok']),G.ou(),G.acc(['✓','ok']),RX.t('a','up',tl('detect'),'blue','shield',['GuardDuty · Security Hub','ok']),RX.t('b','mid',tl('prevent'),'violet','lock',['SCP · RCP · declar.','ok']),RX.t('c','dn',tl('recover'),'green','db',['Backup · break-glass','ok'])],f:[['gr','go',1],['go','ga',1],['ga','a',1],['ga','b',1],['ga','c',1],['mg','gr',1]]})}
 ]}
 };};
-window.LESSON_ORDER=['nube','org','scp','rcp','recetas','politicascodigo','declarativas','backupia','controltower','identidad','delegado','perimetro','segcentral','operativas','ous','cuentas','observabilidad','red','iamataques','iamsesiones','iamminimo','costos','detectivos','casos','pipeviaje','pipepiezas'];
+window.LESSON_ORDER=['nube','org','scp','rcp','recetas','politicascodigo','declarativas','backupia','controltower','identidad','delegado','perimetro','segcentral','operativas','ous','cuentas','observabilidad','red','iamataques','iamsesiones','iamminimo','costos','detectivos','casos','pipeviaje','pipepiezas','pipetoken'];
 /* Módulos (pestañas del sitio). mods: índices de TXT.*.mods; name, tab y ref: claves de ui; ref usa la fecha de data/meta.js. */
 window.COURSES=[{id:'gobierno',name:'course',tab:'tabLearn',ref:'refVer',mods:[0,1,2,3,4,5,6,7,8,9]},{id:'pipelines',name:'coursePipe',tab:'tabPipe',ref:'refVerPipe',mods:[10]}];
