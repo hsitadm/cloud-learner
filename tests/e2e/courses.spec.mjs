@@ -2,13 +2,13 @@
 import { test, expect } from '@playwright/test';
 import { open, go } from './helpers.mjs';
 
-test('la pestaña Pipelines seguros abre su menú y vuelve a donde estabas en Gobierno', async ({ page }) => {
+test('la pestaña Pipelines Seguros abre su menú y vuelve a donde estabas en Gobierno', async ({ page }) => {
   const errors = await open(page, 'scp-3');
   await expect(page.locator('#side .th')).toContainText('Gobierno Cloud AWS');
   await expect(page.locator('#side .les')).toHaveCount(24);
   await page.locator('#tabs button[data-v="pipelines"]').click();
   await expect(page.locator('#title')).toHaveText('El edificio y el mensajero');
-  await expect(page.locator('#side .th')).toContainText('Pipelines seguros');
+  await expect(page.locator('#side .th')).toContainText('Pipelines Seguros');
   await expect(page.locator('#side details')).toHaveCount(6);
   await expect(page.locator('#side .les')).toHaveCount(10);
   await expect(page.locator('#crumb')).toContainText('01. Antes de empezar');

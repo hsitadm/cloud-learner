@@ -332,7 +332,7 @@ iamminimo:{min:13,lvl:'adv',mod:7,steps:[
 ]},
 
 
-/* ========== Módulo: Pipelines seguros ==========
+/* ========== Módulo: Pipelines Seguros ==========
    Firma del módulo: "mal → ataque → bien → mismo ataque". En esos cuatro pasos las piezas conservan su id,
    así el motor las mueve de una disposición a la otra. Flujo 'atk' = ataque que pasa; 'bad' = se bloquea. */
 

@@ -104,7 +104,7 @@ Respondes el tamaño de la empresa, los equipos, si hay datos regulados, experim
 
 Pegas una SCP y revisa la sintaxis (Version, Principal y NotPrincipal no soportados, Action/NotAction, operadores), el tamaño frente al máximo de 10.240 caracteres (sin espacios, como la consola, y con espacios, como la CLI) y los errores frecuentes al operar SCP: Deny de `*` sin condición, Deny sin excepción para un rol de emergencia, bloqueo de regiones con `Action: "*"` que rompe los servicios globales y filtro por `aws:SourceIp` sin `aws:ViaAWSService`. La SCP se puede probar en el simulador. Motor: `js/sim/reviewer.js`.
 
-# Temario: Pipelines seguros
+# Temario: Pipelines Seguros
 
 De Azure DevOps a AWS, desde cero. Verificado contra la documentación oficial de Microsoft y AWS el 30/12/2026 (fuentes en [`sources/sources.json`](../sources/sources.json), módulo `pipelines`).
 

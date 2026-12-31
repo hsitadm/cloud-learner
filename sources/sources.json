@@ -928,7 +928,7 @@
       ]
     },
     "pipelines": {
-      "name": "Pipelines seguros",
+      "name": "Pipelines Seguros",
       "sources": [
         {
           "id": "ado-key-concepts",

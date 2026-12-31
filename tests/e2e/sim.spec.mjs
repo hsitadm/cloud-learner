@@ -114,7 +114,7 @@ test('simulador de pipelines: un reto se resuelve, el mapa cambia y no se mezcla
   await page.locator('#tabs button[data-v="sim"]').click();
   await expect(page).toHaveURL(/#sim\/pipeline$/);
   await expect(page.locator('#title')).toHaveText('Simulador de pipelines');
-  await expect(page.locator('#side .th')).toContainText('Pipelines seguros');
+  await expect(page.locator('#side .th')).toContainText('Pipelines Seguros');
   await expect(page.locator('#check')).toContainText('daño amplio');
   await go(page, 'sim/pipeline-reto-p2');
   await expect(page.locator('input[data-plc]:checked')).toHaveCount(0);
