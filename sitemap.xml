@@ -390,6 +390,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipepermisos/"/>
   </url>
   <url>
+    <loc>https://hsitadm.github.io/cloud-learner/leccion/pipeorigen/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeorigen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeorigen/"/>
+  </url>
+  <url>
+    <loc>https://hsitadm.github.io/cloud-learner/en/lesson/pipeorigen/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeorigen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeorigen/"/>
+  </url>
+  <url>
     <loc>https://hsitadm.github.io/cloud-learner/leccion/pipedetectar/</loc>
     <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipedetectar/"/>

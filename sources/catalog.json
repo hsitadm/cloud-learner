@@ -249,6 +249,12 @@
         "name": "End-to-end case: from an insecure pipeline to a secure one",
         "status": "covered",
         "lesson": "pipecaso"
+      },
+      "PIPELINE_SOURCE_ALERTS": {
+        "name": "Early alerts at the source: Azure DevOps audit streaming and GitHub webhooks",
+        "status": "covered",
+        "note": "Nombres de eventos verificados el 02/01/2027. Por vigilar: la auditoría de Azure DevOps sigue en vista previa; los eventos environment.*_protection_rule de GitHub se describen como cambios hechos por la API, sin decir qué pasa con los hechos en la web.",
+        "lesson": "pipeorigen"
       }
     }
   }
