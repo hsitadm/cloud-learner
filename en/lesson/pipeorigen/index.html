@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warn at the source — Cloud Learner</title>
+<meta name="description" content="AWS sees the end of the attack. The beginning is in Azure DevOps or GitHub, and you can put an alarm there too. Lesson from the visual, interactive module on secure pipelines from Azure DevOps to AWS.">
+<meta name="author" content="Manchola">
+<link rel="canonical" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeorigen/">
+<link rel="icon" href="https://hsitadm.github.io/cloud-learner/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="https://hsitadm.github.io/cloud-learner/leccion/pipeorigen/">
+<link rel="alternate" hreflang="en" href="https://hsitadm.github.io/cloud-learner/en/lesson/pipeorigen/">
+<link rel="alternate" hreflang="x-default" href="https://hsitadm.github.io/cloud-learner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cloud Learner">
+<meta property="og:title" content="Warn at the source">
+<meta property="og:description" content="AWS sees the end of the attack. The beginning is in Azure DevOps or GitHub, and you can put an alarm there too.">
+<meta property="og:url" content="https://hsitadm.github.io/cloud-learner/en/lesson/pipeorigen/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Warn at the source">
+<meta name="twitter:description" content="AWS sees the end of the attack. The beginning is in Azure DevOps or GitHub, and you can put an alarm there too.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Warn at the source","description":"AWS sees the end of the attack. The beginning is in Azure DevOps or GitHub, and you can put an alarm there too.","url":"https://hsitadm.github.io/cloud-learner/en/lesson/pipeorigen/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Cloud Learner","url":"https://hsitadm.github.io/cloud-learner/"},"author":{"@type":"Person","name":"Manchola","url":"https://www.linkedin.com/in/hector-sandoval-78197178"},"license":"https://creativecommons.org/licenses/by/4.0/"}</script>
+<style>
+body{margin:0;background:#eaf0f5;color:#0e1a2b;font:16px/1.6 "Space Grotesk",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#1d4ed8}.bc{font-size:.85rem;color:#5a6a7c}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;margin:.4rem 0}.lede{color:#33445a}
+.chips span{display:inline-block;border:1.5px solid #0e1a2b;border-radius:99px;padding:.05rem .6rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#f8fbfd}
+.cta{display:inline-block;margin:1rem 0;padding:.7rem 1.1rem;background:#c4ece6;color:#0e1a2b;border:2px solid #0e1a2b;border-radius:10px;box-shadow:3px 3px 0 #0e1a2b;text-decoration:none;font-weight:700}
+.st{background:#f8fbfd;border:1.5px solid #d3dde7;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0}
+.st h3 span{display:block;font-size:.75rem;color:#5a6a7c;font-weight:400}
+.nt{border-left:4px solid #9bc47a;padding-left:.7rem}.nt.warn{border-color:#e6a23c}.nt.key{border-color:#8b7bd8}
+pre{background:#0e1a2b;color:#eaf0f5;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #d3dde7;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5a6a7c}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Cloud Learner</a> / Watch and react · <a href="../../../leccion/pipeorigen/" hreflang="es">Versión en español</a></p>
+<h1>Warn at the source</h1>
+<p class="lede">AWS sees the end of the attack. The beginning is in Azure DevOps or GitHub, and you can put an alarm there too.</p>
+<p class="chips"><span>13 min</span><span></span><span>13 steps</span></p>
+<a class="cta" href="../../../?lang=en#pipeorigen-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Understand why AWS finds out late</li><li>Recognize the same parts in Azure DevOps and GitHub</li><li>Choose the signals that matter</li><li>Get the warnings out of each platform</li><li>Watch the watcher too</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>The alarm is inside the house</h3>
+<p>You have alerts in AWS: they warn when someone uses a role. It is like an alarm in the living room. It goes off when the thief is already in.</p>
+<p>Before that, they opened the door, and that happened somewhere else: in Azure DevOps or in GitHub.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>Ten minutes earlier</h3>
+<p>10:00, someone removes the approval. 10:04, they change the pipeline file. 10:09, the pipeline runs. 10:10, AWS sees a role in use, like any other Tuesday.</p>
+<p>The strange signals are the first two, and AWS sees neither.</p>
+<p class="nt key"><b>Key idea:</b> The exact time is an example. The order is almost always this one: first the lock falls, then the key is used.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>The same parts, with another name</h3>
+<p>In Azure DevOps, the service connection holds the access, and its checks are the locks. In GitHub, an environment represents the destination and its protection rules are the locks.</p>
+<p>In both you can require a person to approve and the change to come from main. AWS hands over the role just the same.</p>
+<p class="nt warn"><b>Watch out:</b> In GitHub, required reviewers on private repositories depend on the plan: with Free, Pro or Team they only work on public ones. Check that yours applies them.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>Five signals that deserve a warning</h3>
+<p>They are infrequent changes, and they almost always matter. Each platform gives them its own name.</p>
+<p class="nt warn"><b>Watch out:</b> A change that loosens a rule without deleting it counts too: watch CheckConfiguration.Updated and repository_ruleset.update.</p>
+<table><thead><tr><th>Signal</th><th>Azure DevOps</th><th>GitHub</th></tr></thead><tbody><tr><td>A lock is removed</td><td>CheckConfiguration.Disabled, .Deleted</td><td>repository_ruleset.destroy, protected_branch.destroy</td></tr><tr><td>A rule is skipped</td><td>Not on its list: it shows in the run</td><td>protected_branch.policy_override</td></tr><tr><td>Permissions change</td><td>Security.ModifyPermission</td><td>org.update_member</td></tr><tr><td>A credential is born</td><td>Token.PatCreateEvent</td><td>personal_access_token.access_granted, public_key.create</td></tr><tr><td>Monitoring is turned off</td><td>AuditLog.StreamDisabledByUser</td><td>hook.destroy</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 5 · Solution</span>Azure DevOps: a continuous stream</h3>
+<p>With auditing on, you create an audit stream. It sends the events to Splunk, Azure Monitor Logs or Azure Event Grid. AWS is not on the list: from Event Grid, you forward them yourself.</p>
+<p>Events go out in groups, every half hour or less.</p>
+<p class="nt warn"><b>Watch out:</b> A fast attacker can finish before the warning arrives. That is why this alert goes along with the locks and does not replace them.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>GitHub: a signed message for every change</h3>
+<p>An organization webhook sends a message when a ruleset or a branch protection changes, or when a secret appears in the code. It is signed, and whoever receives it must check the signature.</p>
+<p>Amazon EventBridge can receive webhooks and verify their signature before accepting them.</p>
+<p class="nt key"><b>Key idea:</b> GitHub's audit log keeps 180 days, and only seven for Git events, such as pushes. Streaming all of it to S3 or another destination is a GitHub Enterprise feature.</p></section>
+<section class="st"><h3><span>Step 7 · Problem</span>Wrong: two logs nobody puts together</h3>
+<p>The shop has its audit log on one side and its AWS logs on another. Each team looks at its own, when it can.</p>
+<p>Nobody sees the full story, because it is split up.</p>
+</section>
+<section class="st"><h3><span>Step 8 · Attack</span>The lock falls and nobody notices</h3>
+<p>With an administrator's account, the attacker removes the approval, deploys their code and puts it back.</p>
+<p>The AWS team saw a normal deployment. The platform team found the change in the audit log three weeks later.</p>
+<p class="nt warn"><b>Watch out:</b> Putting the lock back is part of the attack: when someone looks at the configuration, everything seems in order.</p></section>
+<section class="st"><h3><span>Step 9 · Solution</span>Right: everything reaches the same place</h3>
+<p>Warnings from the source and from AWS reach the same tool. One rule joins them: a lock was removed and, within the next hour, the role it protected was used.</p>
+<p>Apart, they are a change and a deployment. Together, they are an incident.</p>
+</section>
+<section class="st"><h3><span>Step 10 · Solution</span>The same attack, and this time it shows</h3>
+<p>The attacker removes the approval and deploys. The two signals come together, and the person on call closes the access and revokes the role's sessions.</p>
+<p>The deployment may have started. The difference is how long it lasted: minutes, not weeks.</p>
+<p class="nt key"><b>Key idea:</b> Warning is not preventing. What prevents it is that this account cannot remove the lock: few administrators.</p></section>
+<section class="st"><h3><span>Step 11 · Solution</span>Who watches the watcher?</h3>
+<p>An attacker with permissions turns off the warnings first. Set an alert for that: AuditLog.StreamDisabledByUser in Azure DevOps, hook.destroy in GitHub.</p>
+<p>And another one for silence: if one day no events arrive, something broke or someone turned it off.</p>
+<p class="nt warn"><b>Watch out:</b> If they delete the webhook, that same webhook may not warn you. That is why you need the silence alert, in a place the platform administrator does not control.</p></section>
+<section class="st"><h3><span>Step 12 · Trade-off</span>Trade-off: what each platform does not give you</h3>
+<p>Azure DevOps requires Microsoft Entra ID for auditing, and still marks it as a preview. GitHub keeps full streaming for Enterprise. Check your plan before you design.</p>
+<p>More warnings is not better. Start with the five signals and add another only if someone will act on it.</p>
+</section>
+<section class="st"><h3><span>Step 13 · Summary</span>Summary: three layers that help each other</h3>
+<p>Test every warning: remove a lock in a test project and measure how long it takes to arrive.</p>
+
+<table><thead><tr><th>Layer</th><th>Where</th><th>What it does</th></tr></thead><tbody><tr><td>Prevent</td><td>Azure DevOps or GitHub</td><td>Locks, and few people who can remove them</td></tr><tr><td>Warn</td><td>Azure DevOps or GitHub</td><td>The five signals, to one place</td></tr><tr><td>Confirm</td><td>AWS</td><td>Which role was used, from where and what it did</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#pipeorigen-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/pipepermisos/" rel="prev">Previous lesson: Permissions in AWS and EKS</a><a href="../../../en/lesson/pipedetectar/" rel="next">Next lesson: Detect and respond</a></nav>
+</main>
+</body>
+</html>

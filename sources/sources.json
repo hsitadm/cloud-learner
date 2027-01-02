@@ -1256,7 +1256,8 @@
           "type": "page",
           "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/audit/auditing-events?view=azure-devops",
           "lessons": [
-            "pipedetectar"
+            "pipedetectar",
+            "pipeorigen"
           ]
         },
         {
@@ -1264,7 +1265,8 @@
           "type": "page",
           "url": "https://learn.microsoft.com/en-us/azure/devops/organizations/audit/auditing-streaming?view=azure-devops",
           "lessons": [
-            "pipedetectar"
+            "pipedetectar",
+            "pipeorigen"
           ]
         },
         {
@@ -1353,6 +1355,38 @@
           "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/manual-validation-v1?view=azure-pipelines",
           "lessons": [
             "pipecierre"
+          ]
+        },
+        {
+          "id": "gh-audit-events",
+          "type": "page",
+          "url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/audit-log-events-for-your-organization",
+          "lessons": [
+            "pipeorigen"
+          ]
+        },
+        {
+          "id": "gh-webhooks",
+          "type": "page",
+          "url": "https://docs.github.com/en/webhooks/webhook-events-and-payloads",
+          "lessons": [
+            "pipeorigen"
+          ]
+        },
+        {
+          "id": "gh-environments",
+          "type": "page",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+          "lessons": [
+            "pipeorigen"
+          ]
+        },
+        {
+          "id": "eventbridge-webhooks",
+          "type": "page",
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-webhook-sources.html",
+          "lessons": [
+            "pipeorigen"
           ]
         }
       ]

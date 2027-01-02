@@ -120,8 +120,9 @@ Cada lección repite el mismo recorrido: **mal → ataque → bien → mismo ata
 | 6 | 04. Proteger cada capa | `pipecierre` Cerrar la puerta en Azure DevOps | ✅ | Permisos por pipeline, approvals and checks, control de rama, plantilla obligatoria |
 | 7 | 04. Proteger cada capa | `pipeimagen` Una imagen confiable | ✅ | Dependencias, escaneo, digest y firmas |
 | 8 | 04. Proteger cada capa | `pipepermisos` Permisos en AWS y EKS | ✅ | Un rol por aplicación y ambiente, acceso por namespace, SCP de respaldo |
-| 9 | 05. Vigilar y reaccionar | `pipedetectar` Detectar y responder | ✅ | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
-| 10 | 06. Todo junto | `pipecaso` El caso completo | ✅ | Del pipeline inseguro al seguro en un solo mapa: ver, cerrar, separar y verificar, con los ataques repetidos después de cada capa, y cómo retirar un rol amplio sin detener despliegues |
+| 9 | 05. Vigilar y reaccionar | `pipeorigen` Avisar desde el origen | ✅ | Cinco señales en Azure DevOps y GitHub, cómo sacarlas de cada plataforma y unirlas con las de AWS |
+| 10 | 05. Vigilar y reaccionar | `pipedetectar` Detectar y responder | ✅ | Alertas tempranas de roles inseguros, contener y buscar lo que quedó |
+| 11 | 06. Todo junto | `pipecaso` El caso completo | ✅ | Del pipeline inseguro al seguro en un solo mapa: ver, cerrar, separar y verificar, con los ataques repetidos después de cada capa, y cómo retirar un rol amplio sin detener despliegues |
 
 **Cambio del 01/07/2027, resuelto:** ese día Microsoft retira el emisor `vstoken.dev.azure.com` para las conexiones hacia Azure. AWS [confirmó con Microsoft](https://github.com/aws/aws-toolkit-azure-devops/issues/614) que las conexiones hacia AWS no cambian. La lección 4 lo explica en su paso 11, y el motor semanal vigila las dos páginas (`ado-issuer-retirement`, `aws-toolkit-issuer`).
 
